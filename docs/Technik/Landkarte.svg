@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg65" width="1180" height="580" aria-label="Schichten von DojoDay: Oberfläche, Anwendungsschicht mit AppService, Spiellogik und Speicher in der WebView; Abgleich und Kalender rufen Rust-Befehle auf, die verschlüsseln, über WebDAV und CalDAV mit Servern sprechen und den Schlüsselspeicher nutzen; der Speicher schreibt über das SQL-Plugin in die SQLite-Datei." role="img" version="1.1" viewBox="0 0 1180 580" xmlns="http://www.w3.org/2000/svg">
+  <title id="title1">DojoDay-Landkarte</title>
+  <style id="style1">.page { fill: #ffffff; }
+  .frame-ts { fill: #e9ecf2; stroke: #c7ccd6; }
+.frame-rust { fill: #f2ece8; stroke: #c7ccd6; }
+.frame-group { fill: none; stroke: #c7ccd6; stroke-dasharray: 4 4; }
+.box { fill: #ffffff; stroke: #c7ccd6; }
+.box.key { stroke: #396cd8; stroke-width: 1.6; }
+.box.ext { fill: #f4f5f8; }
+.t-frame { font-weight: 600; font-size: 12px; font-family: "IBM Plex Mono", "DejaVu Sans Mono", monospace; fill: #5b6270; letter-spacing: 0.06em; text-transform: uppercase; }
+.t-title { font-weight: 600; font-size: 13.5px; font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; fill: #15181e; }
+.t-path { font-weight: 400; font-size: 11px; font-family: "IBM Plex Mono", "DejaVu Sans Mono", monospace; fill: #5b6270; }
+.t-detail { font-weight: 400; font-size: 11.5px; font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; fill: #5b6270; }
+.t-edge { font-weight: 500; font-size: 11px; font-family: "IBM Plex Mono", "DejaVu Sans Mono", monospace; fill: #5b6270; }
+.t-edge.accent { fill: #396cd8; }
+.edge { stroke: #5b6270; stroke-width: 1.4; fill: none; }
+.edge.accent { stroke: #396cd8; stroke-width: 2; }
+.mk { fill: #5b6270; }
+.mk.accent { fill: #396cd8; }</style>
+  <defs id="defs2">
+    <marker id="arrow" markerHeight="7" markerWidth="7" orient="auto-start-reverse" refX="9" refY="5" viewBox="0 0 10 10">
+      <path id="path1" class="mk" d="m0 0 10 5-10 5z"/>
+    </marker>
+    <marker id="arrow-accent" markerHeight="7" markerWidth="7" orient="auto-start-reverse" refX="9" refY="5" viewBox="0 0 10 10">
+      <path id="path2" class="mk accent" d="m0 0 10 5-10 5z"/>
+    </marker>
+  </defs>
+  <!-- Rahmen -->
+  <rect id="rect2" class="frame-ts" x="10" y="12" width="640" height="550" rx="10"/>
+  <text id="text2" class="t-frame" x="26" y="36">WebView · TypeScript und Svelte</text>
+  <rect id="rect3" class="frame-rust" x="680" y="12" width="320" height="550" rx="10"/>
+  <text id="text3" class="t-frame" x="696" y="36">Tauri-Prozess · Rust</text>
+  <text id="text4" class="t-frame" x="1030" y="36">Außerhalb der App</text>
+  <!-- Zeile 1: Oberfläche -->
+  <rect id="rect4" class="box" x="30" y="52" width="600" height="80" rx="6"/>
+  <text id="text5" class="t-title" x="46" y="74">Oberfläche</text>
+  <text id="text6" class="t-path" x="46" y="92">src/routes · src/lib/components · src/lib/i18n</text>
+  <text id="text7" class="t-detail" x="46" y="112">9 Seiten (Start, Neue Quest, Kampagnen, Einstellungen …), Formulare, Texte separat pro Sprache</text>
+  <!-- Zeile 2: Anwendungsschicht -->
+  <rect id="rect8" class="box" x="30" y="186" width="180" height="80" rx="6"/>
+  <text id="text9" class="t-title" x="46" y="208">Sitzung</text>
+  <text id="text10" class="t-path" x="46" y="226">session.svelte.ts</text>
+  <text id="text11" class="t-detail" x="46" y="246">hält Dienst, Anzeige, Übersetzer</text>
+  <rect id="rect11" class="box key" x="230" y="186" width="200" height="80" rx="6"/>
+  <text id="text12" class="t-title" x="246" y="208">AppService</text>
+  <text id="text13" class="t-path" x="246" y="226">app/appService.ts</text>
+  <text id="text14" class="t-detail" x="246" y="246">einzige Stelle, die schreibt</text>
+  <rect id="rect14" class="box" x="450" y="186" width="180" height="80" rx="6"/>
+  <text id="text15" class="t-title" x="466" y="208">Steuerung</text>
+  <text id="text16" class="t-path" x="466" y="226">syncController</text>
+  <text id="text17" class="t-path" x="466" y="242">calendarController</text>
+  <text id="text18" class="t-detail" x="466" y="258">wann wird abgeglichen</text>
+  <!-- Zeile 3: Spiellogik, Abgleich, Kalender -->
+  <rect id="rect18" class="box" x="29.98" y="323.98" width="349.88" height="118.04" rx="5.5244" stroke-width=".95971"/>
+  <text id="text19" class="t-title" x="46" y="346">Spiellogik</text>
+  <text id="text20" class="t-path" x="46" y="364">src/lib/domain · rein, ohne Tauri</text>
+  <text id="text21" class="t-path" x="46" y="388">events.ts game.ts hlc.ts</text>
+  <text id="text22" class="t-path" x="46" y="406">quests rituals recurring campaigns</text>
+  <text id="text23" class="t-path" x="46" y="424">reset xp schedule days lists profile</text>
+  <!-- Zeile 4: Speicher -->
+  <rect id="rect28" class="box" x="30" y="490" width="400" height="52" rx="6"/>
+  <text id="text29" class="t-title" x="46" y="512">Speicher</text>
+  <text id="text30" class="t-path" x="46" y="530">storage/eventStore.ts · sqliteEventStore.ts</text>
+  <!-- Rust -->
+  <g id="g69">
+    <rect id="rect30" class="box" x="695" y="324" width="115" height="52" rx="6"/>
+    <text id="text31" class="t-title" x="704.70654" y="346">Synchronisation</text>
+    <text id="text32" class="t-path" x="704.70654" y="364">sync.rs</text>
+  </g>
+  <rect id="rect32" class="box" x="695" y="404" width="115" height="52" rx="6"/>
+  <text id="text33" class="t-title" x="711" y="426">Kalender</text>
+  <text id="text34" class="t-path" x="711" y="444">caldav.rs</text>
+  <rect id="rect34" class="box" x="695" y="490" width="115" height="52" rx="6"/>
+  <text id="text35" class="t-title" x="711" y="512">SQL-Plugin</text>
+  <text id="text36" class="t-path" x="711" y="530">tauri-plugin-sql</text>
+  <g id="g77">
+    <rect id="rect36" class="box" x="859.5" y="244.25" width="115" height="52" rx="6"/>
+    <text id="text37" class="t-title" x="867.5" y="265.5">Verschlüsselung</text>
+    <text id="text38" class="t-path" x="867.5" y="283.5">crypto.rs</text>
+  </g>
+  <g id="g76" transform="translate(-10.5,1.75)">
+    <rect id="rect38" class="frame-group" x="860" y="314" width="135" height="154" rx="8"/>
+    <text id="text39" class="t-path" x="927" y="482" text-anchor="middle">gemeinsam genutzt</text>
+    <g id="g75">
+      <rect id="rect39" class="box" x="870" y="324" width="115" height="52" rx="6"/>
+      <text id="text40" class="t-title" x="886" y="346">HTTP</text>
+      <text id="text41" class="t-path" x="886" y="364">webdav.rs</text>
+    </g>
+    <g id="g74">
+      <rect id="rect41" class="box" x="870" y="404" width="115" height="52" rx="6"/>
+      <text id="text42" class="t-title" x="886" y="426">Schlüssel</text>
+      <text id="text43" class="t-path" x="886" y="444">secrets.rs</text>
+    </g>
+  </g>
+  <!-- Extern -->
+  <g id="g65">
+    <rect id="rect43" class="box ext" x="1030" y="256" width="140" height="52" rx="6"/>
+    <text id="text44" class="t-title" x="1046" y="278">WebDAV-Server</text>
+    <text id="text45" class="t-detail" x="1046" y="296">nur verschlüsselt</text>
+  </g>
+  <g id="g66">
+    <rect id="rect45" class="box ext" x="1030" y="336" width="140" height="52" rx="6"/>
+    <text id="text46" class="t-title" x="1046" y="358">CalDAV-Server</text>
+    <text id="text47" class="t-detail" x="1046" y="376">Termine im Klartext</text>
+  </g>
+  <g id="g67">
+    <rect id="rect47" class="box ext" x="1030" y="410" width="140" height="52" rx="6"/>
+    <text id="text48" class="t-title" x="1046" y="432">Schlüsselspeicher</text>
+    <text id="text49" class="t-detail" x="1046" y="450">KWallet · Keystore</text>
+  </g>
+  <g id="g68">
+    <rect id="rect49" class="box ext" x="1030" y="490" width="140" height="52" rx="6"/>
+    <text id="text50" class="t-title" x="1046" y="512">dojoday.db</text>
+    <text id="text51" class="t-detail" x="1046" y="530">SQLite auf dem Gerät</text>
+  </g>
+  <!-- Kanten: Weg einer Aktion (Akzent) -->
+  <line id="line51" class="edge accent" x1="252.38" x2="252.38" y1="132.7" y2="184.7" marker-end="url(#arrow-accent)"/>
+  <text id="text52" class="t-edge accent" x="260.38101" y="161.30074">Aktion über session.act()</text>
+  <line id="line52" class="edge accent" x1="390.33" x2="390.33" y1="266.49" y2="488.49" marker-end="url(#arrow-accent)"/>
+  <text id="text53" class="t-edge accent" transform="rotate(-90)" x="-460.60529" y="405.7272">emit(): Ereignis anhängen</text>
+  <line id="line53" class="edge accent" x1="430" x2="693" y1="516" y2="516" marker-end="url(#arrow-accent)"/>
+  <text id="text54" class="t-edge accent" x="560" y="508" text-anchor="middle">SQL (Plugin)</text>
+  <line id="line54" class="edge accent" x1="810" x2="1028" y1="516" y2="516" marker-end="url(#arrow-accent)"/>
+  <!-- Kanten: übrige -->
+  <line id="line55" class="edge" x1="120" x2="120" y1="186" y2="134" marker-end="url(#arrow)"/>
+  <text id="text55" class="t-edge" x="128" y="162">view: Zustand</text>
+  <line id="line56" class="edge" x1="210" x2="228" y1="226" y2="226" marker-end="url(#arrow)"/>
+  <line id="line57" class="edge" x1="260" x2="260" y1="266" y2="322" marker-end="url(#arrow)"/>
+  <text id="text57" class="t-edge" x="127.55157" y="297.52771">projectGame(events)</text>
+  <line id="line58" class="edge" x1="510.94" x2="510.94" y1="266.62" y2="322.62" marker-end="url(#arrow)"/>
+  <text id="text58" class="t-edge" x="589" y="296" text-anchor="end">syncOnce()</text>
+  <path id="polyline58" class="edge" d="m612.61 266v152h-23.1" fill="none" marker-end="url(#arrow)" stroke="#5b6270" stroke-width="1.4"/>
+  <text id="text59" class="t-edge" transform="rotate(-90)" x="-359.07416" y="607.23273">syncCalendar()</text>
+  <polyline id="polyline59" class="edge" transform="translate(-21.756 -1.1125)" points="450 342 440 342 440 268" marker-end="url(#arrow)"/>
+  <rect id="rect74" x="612.18" y="368.08" width=".8588" height="1.6654" rx="6.049" stroke="#000" stroke-width=".78359"/>
+  <polyline id="polyline60" class="edge" transform="translate(-25.712 -1.9778)" points="450 422 444 422 444 342"/>
+  <g id="g70" transform="translate(-26.74 .074985)">
+    <rect id="rect24" class="box" x="450" y="324" width="165" height="52" rx="6"/>
+    <text id="text25" class="t-title" x="466" y="346">Abgleich</text>
+    <text id="text26" class="t-path" x="466" y="364">src/lib/sync</text>
+  </g>
+  <g id="g71" transform="translate(-26.572 .9615)">
+    <rect id="rect26" class="box" x="450" y="404" width="165" height="52" rx="6"/>
+    <text id="text27" class="t-title" x="466" y="426">Kalender</text>
+    <text id="text28" class="t-path" x="466" y="444">src/lib/calendar</text>
+  </g>
+  <text id="text60" class="t-edge" x="424"><tspan x="424" y="300">ingest()</tspan><tspan x="424" y="314">update()</tspan></text>
+  <path id="line60" class="edge" d="m588.66 366.52 21.367 9e-3c0.0449 3.2846 5.0627 3.3322 5.1134 2e-3l79.097 0.0327" fill="none" marker-end="url(#arrow)" stroke="#5b6270" stroke-width="1.4"/>
+  <text id="text61" class="t-edge" x="654" y="360" text-anchor="middle">invoke</text>
+  <path id="line61" class="edge" d="m590.22 430.25 102.78-0.24723" fill="none" marker-end="url(#arrow)" stroke="#5b6270" stroke-width="1.4"/>
+  <text id="text62" class="t-edge" x="654" y="422" text-anchor="middle">invoke</text>
+  <path id="line62" class="edge" d="m810 338 48.359-52.688" fill="none" marker-end="url(#arrow)" stroke="#5b6270" stroke-width="1.4"/>
+  <line id="line63" class="edge" x1="810" x2="858" y1="356" y2="356" marker-end="url(#arrow)"/>
+  <line id="line64" class="edge" x1="810" x2="858" y1="430" y2="430" marker-end="url(#arrow)"/>
+  <path id="polyline64" class="edge" d="m975.25 333.75h33l-0.25-51.75h20" fill="none" marker-end="url(#arrow)" stroke="#5b6270" stroke-width="1.4"/>
+  <path id="polyline65" class="edge" d="m975 366.75 54.25 0.25" fill="none" marker-end="url(#arrow)" stroke="#5b6270" stroke-width="1.4"/>
+  <text id="text65" class="t-edge" x="987.75" y="354">HTTPS</text>
+  <line id="line65" class="edge" x1="985" x2="1028" y1="436" y2="436" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Access to devices in the local network from Android 17 (API 37) on, e.g. a Nextcloud
+         server at home. Runtime permission, requested when setting up sync. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+</manifest>

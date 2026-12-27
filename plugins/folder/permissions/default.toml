@@ -1,0 +1,3 @@
+[default]
+description = "Choose a folder (Android)"
+permissions = ["allow-pick"]

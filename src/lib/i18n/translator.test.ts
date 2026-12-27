@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import { IntlMessageFormat } from "intl-messageformat";
+import { SALUTATIONS } from "../domain/events";
+import { de, type MessageKey } from "./de";
+import { createTranslator } from "./translator";
+
+describe("German texts", () => {
+  it("are all valid ICU MessageFormat", () => {
+    for (const [key, text] of Object.entries(de)) {
+      expect(() => new IntlMessageFormat(text, "de"), key).not.toThrow();
+    }
+  });
+
+  it("can be formatted for every salutation", () => {
+    for (const s of SALUTATIONS) {
+      const t = createTranslator("de", de, s);
+      for (const key of Object.keys(de) as MessageKey[]) {
+        expect(() => t(key, { xp: 1, level: 1, dan: 1, count: 1, message: "x", time: new Date(), min: 12, url: "u", user: "u", code: "C", next: 1, gap: 5, attributes: "A", times: 2, streak: 1, done: 1, date: "1.1.", field: "F", when: "heute", n: 2, rhythm: "r", total: 3, reward: "R", title: "T", removed: 2, name: "N", written: 1, imported: 1, location: "L", at: 1, until: 1, open: 2 }), key).not.toThrow();
+      }
+    }
+  });
+});
+
+describe("gendering of titles", () => {
+  const title = (s: "m" | "w" | "d" | "x" | null, key: MessageKey) =>
+    createTranslator("de", de, s)(key);
+
+  it("uses the masculine and feminine form", () => {
+    expect(title("m", "title.5")).toBe("Kämpfer");
+    expect(title("w", "title.5")).toBe("Kämpferin");
+    expect(title("w", "title.3")).toBe("Adeptin");
+  });
+
+  it("uses the colon for diverse and no answer", () => {
+    expect(title("d", "title.8")).toBe("Meister:in");
+    expect(title("x", "title.7")).toBe("Expert:in");
+    expect(title("d", "title.4")).toBe("Gefährt:in");
+  });
+
+  it("uses the form for no answer without a chosen salutation", () => {
+    expect(title(null, "title.6")).toBe("Veteran:in");
+  });
+
+  it("leaves neutral titles unchanged", () => {
+    expect(title("w", "title.1")).toBe("Trainee");
+    expect(createTranslator("de", de, "m")("title.dan", { dan: 2 })).toBe("2. Dan");
+  });
+});

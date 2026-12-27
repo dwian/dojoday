@@ -1,0 +1,74 @@
+[package]
+name = "dojoday-app"
+version = "0.1.0"
+description = "Productivity app in the style of a tabletop role-playing game"
+authors = ["dwian"]
+license = "GPL-3.0-or-later"
+edition = "2024"
+# The app is not published on crates.io.
+publish = false
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "dojoday_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Operating system keystore
+keyring-core = "1.1"
+tauri-plugin-sql = { version = "2.7.0", features = ["sqlite"] }
+chacha20poly1305 = "0.11"
+argon2 = "0.6"
+getrandom = "0.4"
+zeroize = "1.9"
+data-encoding = "2.11.1"
+unicode-normalization = "0.1.26"
+thiserror = "2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-webpki-roots", "http2"] }
+quick-xml = "0.42"
+percent-encoding = "2"
+# gzip for backup files
+flate2 = "1.1.11"
+tauri-plugin-localnet = { version = "0.1.0", path = "../plugins/localnet" }
+tauri-plugin-folder = { version = "0.1.0", path = "../plugins/folder" }
+
+# Folder and file dialogs for backups; Android uses plugins/folder instead
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-dialog = "2.9.0"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# crypto-rust: encrypted transfer to the Secret Service (RustCrypto instead of OpenSSL)
+zbus-secret-service-keyring-store = { version = "2", features = ["crypto-rust"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+android-native-keyring-store = "2"
+
+[target.'cfg(windows)'.dependencies]
+# Windows Credential Manager
+windows-native-keyring-store = "1"
+
+
+# Optimize Argon2 in debug builds too; otherwise deriving a key with 64 MiB takes very long.
+[profile.dev.package.argon2]
+opt-level = 3
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }

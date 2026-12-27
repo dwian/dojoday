@@ -1,0 +1,3 @@
+[default]
+description = "Query and request the local network permission"
+permissions = ["allow-status", "allow-request"]

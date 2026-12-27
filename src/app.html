@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%sveltekit.assets%/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DojoDay</title>
+    <script>
+      // Apply the display mode before the first paint (see src/lib/app/displayMode.ts).
+      try {
+        const mode = localStorage.getItem("dojoday.displayMode");
+        if (mode === "light" || mode === "dark" || mode === "rainbow") {
+          document.documentElement.dataset.theme = mode;
+        }
+      } catch {}
+    </script>
+    %sveltekit.head%
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div id="app">%sveltekit.body%</div>
+  </body>
+</html>
