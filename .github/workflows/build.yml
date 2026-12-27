@@ -34,8 +34,10 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: src-tauri -> target
-      # License texts of the Rust crates for the bundle (scripts/licenses.mjs)
+      # License texts of the Rust crates for the bundle (scripts/licenses.mjs). cargo-about runs
+      # offline, so the crates have to be downloaded first.
       - run: cargo install cargo-about --locked --version 0.9.3 --features cli
+      - run: cargo fetch --locked --manifest-path src-tauri/Cargo.toml
       - uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # action-v1.0.0
         with:
           args: --bundles appimage,deb,rpm
@@ -55,8 +57,10 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: src-tauri -> target
-      # License texts of the Rust crates for the bundle (scripts/licenses.mjs)
+      # License texts of the Rust crates for the bundle (scripts/licenses.mjs). cargo-about runs
+      # offline, so the crates have to be downloaded first.
       - run: cargo install cargo-about --locked --version 0.9.3 --features cli
+      - run: cargo fetch --locked --manifest-path src-tauri/Cargo.toml
       - uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # action-v1.0.0
         with:
           args: --bundles nsis
@@ -78,7 +82,7 @@ jobs:
       - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
       # Same SDK platform and NDK as the local development setup
       - name: Install SDK platform and NDK
-        run: sdkmanager "platforms;android-37" "ndk;30.0.16248370"
+        run: sdkmanager "platforms;android-37.0" "ndk;30.0.16248370"
       - run: echo "NDK_HOME=$ANDROID_SDK_ROOT/ndk/30.0.16248370" >> "$GITHUB_ENV"
       - name: Install Rust Android targets
         run: |
@@ -87,8 +91,10 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: src-tauri -> target
-      # License texts of the Rust crates for the bundle (scripts/licenses.mjs)
+      # License texts of the Rust crates for the bundle (scripts/licenses.mjs). cargo-about runs
+      # offline, so the crates have to be downloaded first.
       - run: cargo install cargo-about --locked --version 0.9.3 --features cli
+      - run: cargo fetch --locked --manifest-path src-tauri/Cargo.toml
       - run: npm ci
       # Signing key from repository secrets; without them the APK stays unsigned.
       - name: Set up signing
