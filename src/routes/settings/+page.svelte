@@ -11,7 +11,15 @@
   import type { MessageKey } from "../../lib/i18n/de";
   import { syncErrorText } from "../../lib/sync/errorText";
   import { DISPLAY_MODES, loadDisplayMode, saveDisplayMode, type DisplayMode } from "../../lib/app/displayMode";
-  import { loadHideScheduled, saveHideScheduled } from "../../lib/app/preferences";
+  import {
+    START_PAGES,
+    loadHideScheduled,
+    loadStartPage,
+    saveHideScheduled,
+    saveStartPage,
+    type StartPage,
+  } from "../../lib/app/preferences";
+  import TodaySettings from "../../lib/components/TodaySettings.svelte";
   import { deleteRemote, disconnect } from "../../lib/sync/setup";
   import SyncSetupForm from "../../lib/components/SyncSetupForm.svelte";
   import RecoveryKeyCard from "../../lib/components/RecoveryKeyCard.svelte";
@@ -24,6 +32,7 @@
 
   let displayMode = $state<DisplayMode>(loadDisplayMode());
   let hideScheduled = $state(loadHideScheduled());
+  let startPage = $state<StartPage>(loadStartPage());
   function chooseDisplay(mode: DisplayMode) {
     displayMode = mode;
     saveDisplayMode(mode);
@@ -93,12 +102,31 @@
       </label>
     {/each}
   </div>
+  <div class="row" role="radiogroup" aria-label={t("settings.startPage")}>
+    <span>{t("settings.startPage")}:</span>
+    {#each START_PAGES as p (p)}
+      <label class="choice">
+        <input
+          type="radio"
+          name="startPage"
+          checked={startPage === p}
+          onchange={() => {
+            startPage = p;
+            saveStartPage(p);
+          }}
+        />
+        {t(`startPage.${p}` as MessageKey)}
+      </label>
+    {/each}
+  </div>
   <label class="choice">
     <input type="checkbox" bind:checked={hideScheduled} onchange={() => saveHideScheduled(hideScheduled)} />
     {t("settings.hideScheduled")}
   </label>
   <p class="hint">{t("settings.displayHint")}</p>
 </section>
+
+<TodaySettings />
 
 <section>
   <h2 class="with-icon">{t("sync.heading")} <SyncIcon /></h2>

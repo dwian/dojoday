@@ -1,11 +1,32 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { goto } from "$app/navigation";
+  import { resolve } from "$app/paths";
+  import { page } from "$app/state";
   import { session } from "../lib/app/session.svelte";
+  import { loadStartPage } from "../lib/app/preferences";
 
   let { children } = $props();
 
   onMount(() => {
     void session.init();
+  });
+
+  /** The start page setting applies once, when the app has loaded. */
+  let started = false;
+
+  $effect(() => {
+    const view = session.view;
+    if (!view) return;
+    // First start (no salutation yet): setup assistant, whichever page is open
+    if (view.profile.salutation === null) {
+      if (page.url.pathname !== resolve("/setup")) void goto(resolve("/setup"), { replaceState: true });
+      return;
+    }
+    if (started) return;
+    started = true;
+    // The main page stays below "Today" in the history, so "back" (Android) leads there.
+    if (page.url.pathname === resolve("/") && loadStartPage() === "today") void goto(resolve("/today"));
   });
 </script>
 

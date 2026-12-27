@@ -6,12 +6,14 @@
     | "crown"
     | "flame"
     | "gear"
+    | "home"
     | "info"
     | "lock"
     | "pencil"
     | "plus"
     | "recycle"
     | "repeat"
+    | "sun"
     | "trash";
 </script>
 
@@ -28,12 +30,14 @@
     crown: { size: 14, body: crown },
     flame: { size: 14, body: flame },
     gear: { size: 24, body: gear },
+    home: { size: 24, body: home },
     info: { size: 18, body: info },
     lock: { size: 16, body: lock },
     pencil: { size: 20, body: pencil },
     plus: { size: 20, body: plus },
     recycle: { size: 24, body: recycle },
     repeat: { size: 14, body: repeat },
+    sun: { size: 24, body: sun },
     trash: { size: 24, body: trash },
   };
   const icon = $derived(icons[name]);
@@ -88,6 +92,12 @@
   <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="3.5" />
 {/snippet}
 
+<!-- main page -->
+{#snippet home()}
+  <path d="M3.5 11.5L12 4l8.5 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M6 10v10h12V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+{/snippet}
+
 <!-- info sign -->
 {#snippet info()}
   <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2" />
@@ -123,6 +133,17 @@
 {#snippet repeat()}
   <path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
   <path d="M17.5 3.5v4h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+{/snippet}
+
+<!-- "Today" page -->
+{#snippet sun()}
+  <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2" />
+  <path
+    d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
 {/snippet}
 
 {#snippet trash()}

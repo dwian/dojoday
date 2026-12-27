@@ -1,8 +1,6 @@
 <script lang="ts">
-  // Start page: character, JDIs, rituals, quests and completed entries. On first start (no
-  // salutation yet) it hands over to the setup assistant.
+  // Main page: character, JDIs, rituals, quests and completed entries.
   import { resolve } from "$app/paths";
-  import { goto } from "$app/navigation";
   import { session, type UserAction } from "../lib/app/session.svelte";
   import { loadHideScheduled } from "../lib/app/preferences";
   import DoneList from "../lib/components/DoneList.svelte";
@@ -12,10 +10,9 @@
   import JdiSection from "../lib/components/home/JdiSection.svelte";
   import QuestSection from "../lib/components/home/QuestSection.svelte";
   import RitualSection from "../lib/components/home/RitualSection.svelte";
-  import SyncIcon from "../lib/components/SyncIcon.svelte";
+  import PageNav from "../lib/components/home/PageNav.svelte";
   import { rewardPending } from "../lib/domain/campaigns";
   import { DONE_PREVIEW, completedNewestFirst } from "../lib/domain/lists";
-  import Icon from "../lib/components/Icon.svelte";
 
   const t = $derived(session.t);
   // The layout renders this page only once the state is loaded.
@@ -27,10 +24,6 @@
   // Per-device setting; read when the page opens (again after returning from the settings).
   const hideScheduled = loadHideScheduled();
 
-  $effect(() => {
-    if (view.profile.salutation === null) void goto(resolve("/setup"));
-  });
-
   async function act(action: UserAction) {
     actionError = await session.act(action);
   }
@@ -41,11 +34,7 @@
 </script>
 
 {#if view.profile.salutation !== null}
-  <nav>
-    <SyncIcon />
-    <a class="icon-link" href={resolve("/trash")} aria-label={t("nav.trash")} title={t("nav.trash")}><Icon name="trash" /></a>
-    <a class="icon-link" href={resolve("/settings")} aria-label={t("nav.settings")} title={t("nav.settings")}><Icon name="gear" /></a>
-  </nav>
+  <PageNav current="main" />
 
   {#if session.service?.updateRequired}
     <p class="notice" role="status">{t("update.required")}</p>
@@ -81,13 +70,6 @@
 {/if}
 
 <style>
-  nav {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
   .more {
     margin-left: 0.75rem;
     font-size: 0.95rem;

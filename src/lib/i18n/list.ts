@@ -8,3 +8,14 @@ export function formatDay(day: string, locale: string): string {
   const [y, m, d] = day.split("-").map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(locale, { day: "numeric", month: "numeric" });
 }
+
+/** Long ritual day for the locale, e.g. "Sonntag, 10. Januar" in German. */
+export function formatLongDay(day: string, locale: string): string {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
+}
+
+/** Weekday and time of a moment, e.g. "Sa., 10:00" in German. */
+export function formatWeekdayTime(date: Date, locale: string): string {
+  return date.toLocaleString(locale, { weekday: "short", hour: "2-digit", minute: "2-digit" });
+}

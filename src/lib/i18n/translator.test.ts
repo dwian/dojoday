@@ -15,7 +15,7 @@ describe("German texts", () => {
     for (const s of SALUTATIONS) {
       const t = createTranslator("de", de, s);
       for (const key of Object.keys(de) as MessageKey[]) {
-        expect(() => t(key, { xp: 1, level: 1, dan: 1, count: 1, message: "x", time: new Date(), min: 12, url: "u", user: "u", code: "C", next: 1, gap: 5, attributes: "A", times: 2, streak: 1, done: 1, date: "1.1.", field: "F", when: "heute", n: 2, rhythm: "r", total: 3, reward: "R", title: "T", removed: 2, name: "N", written: 1, imported: 1, location: "L", at: 1, until: 1, open: 2 }), key).not.toThrow();
+        expect(() => t(key, { xp: 1, level: 1, dan: 1, count: 1, message: "x", time: new Date(), min: 12, url: "u", user: "u", code: "C", next: 1, gap: 5, attributes: "A", times: 2, streak: 1, done: 1, date: "1.1.", field: "F", when: "heute", n: 2, rhythm: "r", total: 3, reward: "R", title: "T", removed: 2, name: "N", written: 1, imported: 1, location: "L", at: 1, until: 1, open: 2, minutes: 30 }), key).not.toThrow();
       }
     }
   });
