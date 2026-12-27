@@ -222,7 +222,6 @@ export const de = {
   "quest.lockedHint": "gesperrt – keine XP, bis {attributes} nachgezogen {count, plural, one {hat} other {haben}}",
   "quest.lockedDone": "keine XP (gesperrt)",
   "quest.openHeading": "Quests",
-  "quest.doneHeading": "Erledigt ({count})",
   "quest.empty": "Keine offenen Quests.",
 
   "jdi.heading": "JDIs",
@@ -243,6 +242,7 @@ export const de = {
   "ritual.stepsProgress": "{done} von {total}",
   "ritual.checklist": "Checkliste",
   "ritual.empty": "Noch keine Rituale.",
+  "ritual.allDoneToday": "Alle Rituale für heute erledigt.",
   "ritual.label": "Ritual",
   "ritual.frequencyLabel": "Häufigkeit",
   "ritual.timesPerDayLabel": "Mal pro Tag",
@@ -274,7 +274,6 @@ export const de = {
   "nav.main": "Hauptseite",
 
   "today.heading": "Heute",
-  "today.doneLabel": "{count, plural, one {# Eintrag} other {# Einträge}} heute erledigt",
   "today.noQuests": "Heute sind keine Quests fällig.",
   "today.empty": "Für heute steht nichts an.",
   "today.allDone": "Alles für heute erledigt.",
@@ -293,8 +292,7 @@ export const de = {
 
   "done.heading": "Erledigt",
   "done.empty": "Noch nichts erledigt.",
-  "done.more": "Mehr",
-  "done.moreLabel": "Alle {count} erledigten anzeigen",
+  "done.todayLabel": "{count, plural, one {# Eintrag} other {# Einträge}} heute erledigt",
   "trash.heading": "Papierkorb",
   "trash.empty": "Der Papierkorb ist leer.",
 

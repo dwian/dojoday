@@ -3,6 +3,8 @@
   import { resolve } from "$app/paths";
   import { session, type UserAction } from "../../app/session.svelte";
   import { openEntries } from "../../domain/lists";
+  import { doneTodayByKind } from "../../domain/today";
+  import DoneChip from "../DoneChip.svelte";
   import QuestEntry from "../QuestEntry.svelte";
   import HomeSection from "./HomeSection.svelte";
 
@@ -17,10 +19,12 @@
 
   const t = $derived(session.t);
   const view = $derived(session.view!);
+  const doneToday = $derived(doneTodayByKind(view.quests, view.rituals, session.today).quest);
   const list = $derived(openEntries(view.quests, view.campaigns, "quest", session.today, hideScheduled));
 </script>
 
 <HomeSection heading={t("quest.openHeading")} accent="quest" add={{ href: resolve("/quests/new"), label: t("quest.newHeading") }}>
+  {#snippet extra()}<DoneChip count={doneToday} />{/snippet}
   {#if list.visible.length === 0}
     <p class="hint">{t("quest.empty")}</p>
   {/if}
@@ -35,6 +39,7 @@
   <p class="hint links">
     <a href={resolve("/campaigns")}>{t("campaign.heading")} ›</a>
     {#if view.templates.size > 0}<a href={resolve("/recurring")}>{t("recurring.heading")} ›</a>{/if}
+    <a href={resolve("/done")}>{t("done.heading")} ›</a>
   </p>
 </HomeSection>
 

@@ -67,6 +67,7 @@
     --off: #888888;
     --notice-bg: #fff4ce;
     --streak: #d84315;
+    --done-today: #e65100;
     --progress: #396cd8;
     /* Accents for sections and attributes; colorful only in the rainbow scheme */
     --accent-jdi: var(--text);
@@ -114,6 +115,7 @@
       --icon: #bbbbbb;
       --notice-bg: #5a4b00;
       --streak: #ff8a65;
+      --done-today: #ffa726;
       --progress: #8ab4f8;
       --campaign-red: #ef5350;
       --campaign-orange: #ffa726;
@@ -148,6 +150,7 @@
     --icon: #bbbbbb;
     --notice-bg: #5a4b00;
     --streak: #ff8a65;
+    --done-today: #ffa726;
     --progress: #8ab4f8;
     --campaign-red: #ef5350;
     --campaign-orange: #ffa726;

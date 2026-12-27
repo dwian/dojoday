@@ -2,6 +2,8 @@
   // JDIs: quick entry and open JDIs; on the main page and on "Today".
   import { session, type UserAction } from "../../app/session.svelte";
   import { openEntries } from "../../domain/lists";
+  import { doneTodayByKind } from "../../domain/today";
+  import DoneChip from "../DoneChip.svelte";
   import QuestEntry from "../QuestEntry.svelte";
   import QuestForm from "../QuestForm.svelte";
 
@@ -15,10 +17,11 @@
 
   const t = $derived(session.t);
   const view = $derived(session.view!);
+  const doneToday = $derived(doneTodayByKind(view.quests, view.rituals, session.today).jdi);
   const list = $derived(openEntries(view.quests, view.campaigns, "jdi", session.today, false).visible);
 </script>
 
-<h2>{t("jdi.heading")}</h2>
+<h2>{t("jdi.heading")}<DoneChip count={doneToday} /></h2>
 <QuestForm titleOnly placeholder={t("jdi.placeholder")} submitLabel={t("jdi.add")} onsubmit={({ title }) => act((s) => s.createJdi(title))} />
 {#if list.length === 0}
   <p class="hint">{t("jdi.empty")}</p>

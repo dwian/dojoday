@@ -17,6 +17,7 @@
     | "recycle"
     | "repeat"
     | "sun"
+    | "thumb"
     | "trash"
     | "trophy";
 </script>
@@ -45,6 +46,7 @@
     recycle: { size: 24, body: recycle },
     repeat: { size: 14, body: repeat },
     sun: { size: 24, body: sun },
+    thumb: { size: 16, body: thumb },
     trash: { size: 24, body: trash },
     trophy: { size: 20, body: trophy },
   };
@@ -170,6 +172,15 @@
     stroke="currentColor"
     stroke-width="2"
     stroke-linecap="round"
+  />
+{/snippet}
+
+<!-- thumbs up: entries completed today -->
+{#snippet thumb()}
+  <path d="M3 10h4v10H3z" fill="currentColor" />
+  <path
+    d="M8.5 19.5V10l4-6.5c1.3 0 2.2 1 2 2.3L14 9.5h5.2a2 2 0 0 1 2 2.4l-1.4 6a2 2 0 0 1-2 1.6Z"
+    fill="currentColor"
   />
 {/snippet}
 
