@@ -41,13 +41,16 @@ Ohne Signatur lässt sich eine Release-APK nicht installieren. Updates müssen i
 Schlüssel signiert sein. **Geht der Schlüssel verloren, können bestehende Installationen keine
 Updates mehr erhalten.** Den Schlüssel daher sicher und zusätzlich offline aufbewahren.
 
-1. Schlüssel lokal erzeugen (einmalig; `keytool` gehört zu Java, z. B. aus Android Studio unter
-   `/opt/android-studio/jbr/bin/keytool`):
+1. Schlüssel lokal erzeugen (einmalig, ohne `sudo`). `keytool` gehört zu Java und liegt bei
+   Android Studio unter `/opt/android-studio/jbr/bin/`, nicht im Suchpfad; daher der volle Pfad:
 
    ```
-   keytool -genkeypair -v -keystore ~/dojoday-upload.jks -alias upload \
-     -keyalg RSA -keysize 4096 -validity 10000
+   /opt/android-studio/jbr/bin/keytool -genkeypair -v -keystore ~/dojoday-upload.jks \
+     -alias upload -keyalg RSA -keysize 4096 -validity 10000
    ```
+
+   Die Angaben zu Name, Organisation und Ort stehen im Zertifikat und sind in jeder APK lesbar;
+   sie dürfen leer bleiben.
 
    Ein starkes Kennwort wählen. Für Schlüssel und Keystore dasselbe Kennwort verwenden; die
    Build-Konfiguration erwartet das so.
@@ -58,10 +61,11 @@ Updates mehr erhalten.** Den Schlüssel daher sicher und zusätzlich offline auf
    base64 -w 0 ~/dojoday-upload.jks
    ```
 
-3. Repository → **Settings → Secrets and variables → Actions → New repository secret**, drei
-   Einträge:
+3. Drei Secrets anlegen, jedes einzeln: Repository → **Settings → Secrets and variables →
+   Actions → New repository secret**, dort jeweils **Name** und **Secret** eintragen und
+   speichern, dann für das nächste wieder **New repository secret**:
 
-   | Name | Inhalt |
+   | Name | Secret |
    | --- | --- |
    | `ANDROID_KEY_BASE64` | die Ausgabe aus Schritt 2 |
    | `ANDROID_KEY_ALIAS` | `upload` |
@@ -94,9 +98,16 @@ Windows-Pakete sind nicht signiert. Windows zeigt beim Installieren deshalb eine
 
 ## 5. Empfohlene Einstellungen
 
-- **Regeln für `main`:** Settings → Rules → Rulesets → New branch ruleset. Ziel `main`, „Require
-  status checks to pass“ mit den Jobs aus „Check“ (Frontend, Rust, Windows). Damit lässt sich
-  nichts zusammenführen, was die Prüfungen nicht besteht.
+- **Regeln für `main`:** Settings → Rules → Rulesets → New branch ruleset:
+  - Enforcement status „Active“, Ziel „Include default branch“ (`main`).
+  - „Restrict deletions“ und „Block force pushes“ eingeschaltet lassen.
+  - „Require status checks to pass“ mit den Jobs aus „Check“: „Frontend (Linux)“, „Rust (Linux)“,
+    „Tests (Windows)“. GitHub schlägt sie erst vor, wenn „Check“ einmal gelaufen ist. Damit lässt
+    sich nichts zusammenführen, was die Prüfungen nicht besteht.
+  - Bypass list: die Rolle „Repository admin“. Die Prüfungsregel gilt auch für direkte Pushes;
+    ein neuer Commit hat aber noch keine Prüfungen, sie laufen erst nach dem Push. Ohne diesen
+    Eintrag lehnt GitHub jeden direkten Push auf `main` ab, auch vom Maintainer. Alle anderen
+    gehen weiter über Pull Requests.
 - **Sicherheitsmeldungen:** Settings → Security → „Private vulnerability reporting“ einschalten.
   Dann können Sicherheitslücken vertraulich gemeldet werden; `SECURITY.md` verweist darauf.
 - **Dependabot-Warnungen:** Settings → Security → „Dependabot alerts“ einschalten. Es meldet
