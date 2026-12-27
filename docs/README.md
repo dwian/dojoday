@@ -5,12 +5,20 @@ Aufgaben und Gewohnheiten bringen Erfahrungspunkte, Level und Titel.
 
 ## Ausgangslage und Ziele
 
-DojoDay wird als eigenständige App neu gebaut, weil sich die UX im Obsidian-Plugin wegen häufiger Obsidian-Änderungen schwer konstant halten lässt.
+DojoDay war ursprünglich als Plugin für Obsidian geplant und schon relativ weit entwickelt. Da Obsidian sich aber mit rasanter Geschwindigkeit weiterentwickelt, kam es dauernd zu nötigen Anpassungen des Plugins.
+DojoDay soll Menschen helfen, die mit allem Schwierigkeiten haben, was kein Dopamin abwirft. Eine einfache, übersichtliche Oberfläche war deshalb Designziel. Das war mit Obsidian nicht zu erreichen. Es gab auch noch ein paar andere Einschränkungen.
+DojoDay wird jetzt als eigenständige App neu gebaut, damit sich die Änderungen in der Oberfläche von Obsidian nicht mehr in DojoDay auswirken.
 
+Zentrale Ziele sind Datensouveränität und Sicherheit. Gerade für uns ist Privatsphäre wichtig, denn wir haben auch so mit einem Stigma zu kämpfen.
+
+Deshalb ist DojoDay brav, was deine Daten angeht:
 - Daten liegen lokal auf dem Gerät.
-- Synchronisation läuft über einen Cloudspeicher.
-- Zielplattformen sind Linux, Android und Windows 11. Windows folgt in Stufe 3, da derzeit kein Windows-Rechner vorhanden ist; Windows 10 wird nicht offiziell unterstützt (siehe [Lizenzen](Entwicklung/Lizenzen.md)).
-- Veröffentlichung unter GPL-3.0 oder einer ähnlichen Lizenz.
+- Synchronisation zwischen Geräten läuft verschlüsselt über einen Cloudspeicher.
+
+Du entscheidest auch, wo du es nutzen willst:
+- Zielplattformen sind Linux, Android und Windows 11.
+Windows bleibt vorerst ungetestet, da derzeit kein Windows-Rechner vorhanden ist; Windows 10 wird nicht offiziell unterstützt (siehe [Lizenzen](Entwicklung/Lizenzen.md)).
+- Veröffentlicht wird unter GPL-3.0.
 
 ## Hilfe
 

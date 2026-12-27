@@ -21,7 +21,7 @@ Die erste Version beschränkt sich auf den Kern der Spielmechanik und die Synchr
 | Belohnungen | Katalog selbst gewählter Belohnungen mit XP-Schwellen | 3 |
 | Health-Seite | Vitalwerte erfassen und als Verlauf anzeigen | 3 |
 | LLM-Modul | Optional: Anthropic, OpenAI, Ollama, eigene Anbieter | 3 |
-| Weitere Ideen | Erledigte ausblenden, Kampagne in der Kurzinfo, Ort einer Quest, Dauer einer Quest, nachladbare Module, Auswertung der Streaks, Abgleich mit einem Obsidian-Vault | nach der ersten Veröffentlichung |
+| Weitere Ideen | Erledigte ausblenden, Kampagne in der Kurzinfo, Ort einer Quest, Dauer und Zeitauswertung (mit optionalem Pomodoro-Timer), nachladbare Module, Auswertung der Streaks, Abgleich mit einem Obsidian-Vault | nach der ersten Veröffentlichung |
 
 Die Kalenderschnittstelle ist von der [Synchronisation](Technik/Synchronisation.md) getrennt und standardmäßig ausgeschaltet. Kalendereinträge liegen auf dem Server lesbar vor; die App weist beim Einrichten darauf hin. Einzelheiten unter [Kalender](Funktionen/Kalender.md).
 
