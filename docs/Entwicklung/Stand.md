@@ -21,10 +21,6 @@ Zu den Sicherheitsthemen (Kennwort ändern, eigene Zertifikate) siehe
   [Synchronisation](../Technik/Synchronisation.md#ablage-im-cloudspeicher)).
 - „Überfällig“ ist sichtbar nur an der Farbe erkennbar (WCAG 1.4.1). Screenreader lesen einen
   versteckten Hinweis vor; ein sichtbares Zeichen fehlt noch.
-- zbus 6.8.0 (Schlüsselspeicher unter Linux) ist von GHSA-pw6x-mf6v-82h4 betroffen
-  (Denial of Service über D-Bus, CVSS 3.1 `AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H`, Basiswert 5.5).
-  Behoben in 6.9.0 vom 26.12.2026; frühestens am 9.1.2027 mit `cargo update -p zbus`
-  aktualisieren (Regel: Versionen mindestens zwei Wochen alt).
 - Die Android-Bibliothek von Tauri legt Jackson 2.15.3 fest, das bekannte Sicherheitslücken hat
   (15 Meldungen in OSV, z. B. GHSA-j3rv-43j4-c7qm). Tauri aktualisiert Gradle-Abhängigkeiten nicht
   automatisch (Renovate nur für Cargo und npm); gemeldet als
