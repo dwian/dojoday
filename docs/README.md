@@ -12,12 +12,18 @@ DojoDay wird jetzt als eigenständige App neu gebaut, damit sich die Änderungen
 Zentrale Ziele sind Datensouveränität und Sicherheit. Gerade für uns ist Privatsphäre wichtig, denn wir haben auch so mit einem Stigma zu kämpfen.
 
 Deshalb ist DojoDay brav, was deine Daten angeht:
+
 - Daten liegen lokal auf dem Gerät.
 - Synchronisation zwischen Geräten läuft verschlüsselt über einen Cloudspeicher.
+- Wenn dein Kalender das unterstützt, kannst du deine Quests auch dahin packen.
 
 Du entscheidest auch, wo du es nutzen willst:
-- Zielplattformen sind Linux, Android und Windows 11.
-Windows bleibt vorerst ungetestet, da derzeit kein Windows-Rechner vorhanden ist; Windows 10 wird nicht offiziell unterstützt (siehe [Lizenzen](Entwicklung/Lizenzen.md)).
+
+- DojoDay gibt's für Linux, Android und Windows 11.
+Windows bleibt vorerst ungetestet, da ich keinen Windows-Rechner habe; Windows 10 wird nicht offiziell unterstützt (siehe [Lizenzen](Entwicklung/Lizenzen.md)).
+
+Alles ist kostenlos und Open Source:
+
 - Veröffentlicht wird unter GPL-3.0.
 
 ## Hilfe
@@ -35,7 +41,7 @@ Für alle, die DojoDay benutzen:
 
 ## Überblick
 
-- [Funktionsumfang und Stufen](Funktionsumfang.md)
+- [Funktionsumfang](Funktionsumfang.md)
 - [Ideen für die Zeit nach der ersten Veröffentlichung](Ideen.md)
 
 ## Funktionen
@@ -49,6 +55,7 @@ Für alle, die DojoDay benutzen:
 - [Rituale](Funktionen/Rituale.md)
 - [Wiederkehrende Quests](Funktionen/Wiederkehrende-Quests.md)
 - [Kampagnen](Funktionen/Kampagnen.md)
+- [Heute (Tagesseite)](Funktionen/Heute.md)
 - [Kalender (CalDAV)](Funktionen/Kalender.md)
 - [Zurücksetzen](Funktionen/Zuruecksetzen.md)
 - [Zeitmaschine](Funktionen/Zeitmaschine.md)

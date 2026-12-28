@@ -26,7 +26,7 @@ Beim ersten Start richtet der Assistent die Datensicherung ein, später geht es 
 ## Im Alltag
 
 - Die Sicherung läuft beim Start der App, täglich oder wöchentlich, je nach Einstellung. Abschalten
-  lässt sich die Automatik in den Einstellungen; die Startseite erinnert dann daran.
+  lässt sich die Automatik in den Einstellungen; die Hauptseite erinnert dann daran.
 - Ist das Ziel nicht erreichbar, etwa ohne Netz oder weil der USB-Stick fehlt, fragt DojoDay:
   **Erneut versuchen**, **Ziel ändern** oder **Später**.
 - Alte Sicherungen räumt DojoDay selbst auf: Es behält die letzten 7 Tage, 4 Wochen und 6 Monate.

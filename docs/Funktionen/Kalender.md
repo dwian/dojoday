@@ -5,9 +5,9 @@ getrennt und standardmäßig ausgeschaltet.
 
 - Die App schreibt Termine in einen bestehenden Kalender des Nutzers, damit sie sich optisch mit den übrigen Terminen verbinden, und liest Änderungen an ihren eigenen Einträgen zurück. Einträge aus anderen Quellen sind für die App ohne Bedeutung. Erkannt werden eigene Einträge an ihrer festen UID, die aus der Quest-ID gebildet wird.
 - Abgeglichen wird nur beim Öffnen der App und auf Wunsch von Hand, nicht laufend.
-- Jede Quest und JDI mit Termin wird ein Kalendereintrag (VEVENT). Sind Fällig und Geplant gesetzt, läuft der Eintrag vom geplanten Termin bis zur Fälligkeit; sonst steht er am gesetzten Termin. Ohne Uhrzeit wird er ganztägig.
+- Jede Quest mit Termin wird ein Kalendereintrag (VEVENT); [JDIs](JDIs.md) haben keine Termine. Sind Fällig und Geplant gesetzt, läuft der Eintrag vom geplanten Termin bis zur Fälligkeit; sonst steht er am gesetzten Termin. Ohne Uhrzeit wird er ganztägig.
   - Ein einzelner Termin mit Uhrzeit dauert 30 Minuten ab dieser Uhrzeit. Hat nur einer der beiden Termine eine Uhrzeit, beginnt ein Eintrag ohne Startzeit um 0 Uhr, ein Ende ohne Uhrzeit liegt am Ende des Tages (iCalendar verlangt für Beginn und Ende dieselbe Form).
-  - Noch gesperrte Quests einer Kampagne erscheinen nicht im Kalender, wie auf der Startseite.
+  - Noch gesperrte Quests einer Kampagne erscheinen nicht im Kalender, wie auf der Hauptseite.
 - Erledigte Quests bleiben mit einem Haken vor dem Titel im Kalender („✓ Steuer“). Gelöschte Quests und Quests ohne Termin werden aus dem Kalender entfernt.
 - Erledigte Quests, die ein [Zurücksetzen](Zuruecksetzen.md) oder die [Zeitmaschine](Zeitmaschine.md) entfernt bzw. ausgeblendet hat, bleiben als Verlauf im Kalender stehen; die App kennt sie danach nicht mehr. Nach einer Zeitreise sind das auch Quests, die in der gültigen Zeitlinie nie erledigt wurden. Eine eindeutig richtige Lösung gibt es dafür nicht (ein unbekannter Eintrag kann auch von einem Gerät stammen, dessen Ereignisse noch nicht abgeglichen sind), deshalb bleibt es dabei. Offene Quests aus dem ausgeblendeten Zeitraum werden gelöscht; macht man die Reise rückgängig, entstehen sie neu.
 - Rückmeldung aus dem Kalender (nur eigene Einträge offener Quests):

@@ -48,7 +48,7 @@ Keyring. Dort legt DojoDay die Zugangsdaten ab.
 
 Eigene Änderungen werden sofort hochgeladen, neue von anderen Geräten etwa alle 30 Sekunden
 abgeholt, solange die App offen ist. Ohne Netz arbeitest du normal weiter; abgeglichen wird, sobald
-wieder eine Verbindung besteht. Das Symbol oben rechts auf der Startseite zeigt den Stand.
+wieder eine Verbindung besteht. Das Symbol oben rechts auf der Hauptseite zeigt den Stand.
 
 ## Probleme
 

@@ -30,6 +30,131 @@ Jeder neue Ereignistyp und jede Änderung an Nutzdaten erhöht die Schemaversion
 
 Lokal liegen die Ereignisse in einer SQLite-Tabelle, die nur ergänzt wird. Der Zustand wird in reinem TypeScript aus den Ereignissen berechnet. Die lokale Datenbank ist nicht verschlüsselt; die Verschlüsselung betrifft den Cloudspeicher.
 
+## Datenmodell
+
+### Tabellen
+
+Die Datenbank hat drei Tabellen ohne Fremdschlüssel (`src-tauri/migrations/`).
+
+```mermaid
+erDiagram
+    events {
+        TEXT id PK "UUIDv7"
+        TEXT device "Geräte-ID des Erzeugers"
+        TEXT hlc "Hybrid Logical Clock, Index"
+        TEXT type "z. B. quest.created"
+        TEXT entity "ID des betroffenen Objekts"
+        TEXT data "Nutzdaten als JSON"
+        INTEGER v "Schemaversion"
+    }
+    meta {
+        TEXT key PK
+        TEXT value
+    }
+    sync_files {
+        TEXT name PK "bereits verarbeitete Protokolldatei"
+    }
+```
+
+- `events`: das Ereignisprotokoll (siehe oben). Gelesen wird nach `hlc, id` sortiert.
+- `meta`: Werte, die nur für dieses Gerät gelten, keine Geheimnisse. Schlüssel: `device_id`,
+  `sync_uploaded_hlc` und weitere mit `sync_` (beim Trennen der Synchronisation gelöscht),
+  `calendar_state`, `backup_auto`, `backup_cycle`, `backup_last`.
+- `sync_files`: Protokolldateien im Cloudspeicher, die schon geladen wurden.
+
+### Spielobjekte
+
+Die Beziehungen entstehen erst aus den Ereignissen. `events.entity` verweist auf ein Objekt,
+das durch sein `*.created`-Ereignis entsteht. Den Zustand berechnet `src/lib/domain/`.
+
+```mermaid
+erDiagram
+    PROFILE {
+        string salutation
+        string skygate FK "Kampagne oder null"
+    }
+    CAMPAIGN {
+        string id PK
+        string title
+        string color
+        string reward "Freitext"
+        bool rewardClaimed
+        bool deleted
+    }
+    QUEST {
+        string id PK
+        string kind "quest oder jdi"
+        string title
+        string difficulty
+        string attribute
+        string due "nur Quests"
+        string scheduled "nur Quests"
+        string campaign FK "nur beim Anlegen"
+        string after FK "Vorgänger in der Kampagne"
+        string template FK "Serie, unveränderlich"
+        string completedAt "HLC"
+        bool deleted
+    }
+    RECURRING {
+        string id PK
+        string title
+        string difficulty
+        string attribute
+        int every
+        string unit "day week month year"
+        string anchor "calendar oder completion"
+        string start
+        bool deleted "Serie beendet"
+    }
+    RITUAL {
+        string id PK
+        string title
+        string difficulty
+        string attribute
+        string frequency "daily weekly monthly, fest"
+        int timesPerDay "nur täglich, 1 bis 10"
+        bool deleted
+    }
+    RITUAL_STEP {
+        string id PK
+        string title
+    }
+    RITUAL_EXECUTION {
+        string day "Ritual-Tag ab 3 Uhr"
+    }
+    EVENT {
+        string type
+        string entity FK
+    }
+
+    PROFILE |o--o| CAMPAIGN : "Wolkentor"
+    CAMPAIGN ||--o{ QUEST : "enthält"
+    QUEST |o--o| QUEST : "after"
+    RECURRING ||--o{ QUEST : "erzeugt Termine"
+    RITUAL ||--o{ RITUAL_STEP : "Checkliste"
+    RITUAL ||--o{ RITUAL_EXECUTION : "ritual.performed"
+    EVENT }o--|| QUEST : "quest.*"
+    EVENT }o--|| RITUAL : "ritual.*"
+    EVENT }o--|| CAMPAIGN : "campaign.*"
+    EVENT }o--|| RECURRING : "recurring.*"
+```
+
+- **Quest und JDI** sind dasselbe Objekt, unterschieden durch `kind`, das beim Anlegen
+  festgelegt wird. [JDIs](../Funktionen/JDIs.md) sind immer „Trivial“ und haben weder Attribut
+  noch Termine.
+- **Kampagnen:** `campaign` und `after` bilden eine Kette. Eine Quest wird freigeschaltet, wenn
+  ihr Vorgänger erledigt ist ([Kampagnen](../Funktionen/Kampagnen.md)).
+- **Wiederkehrende Quests:** `RECURRING` ist die Vorlage. Jeder Termin ist eine gewöhnliche Quest
+  mit `template`, die erste hat die ID `<template>:1`. `recurring.skipped` überspringt einen
+  Termin ([Wiederkehrende Quests](../Funktionen/Wiederkehrende-Quests.md)).
+- **Rituale:** Ausführungen sind kein eigenes Objekt, sondern die Ereignisse `ritual.performed`
+  mit dem Ritual-Tag. Abgehakte Punkte der Checkliste (`ritual.stepChecked`) gelten nur für die
+  laufende Ausführung.
+- **Spielweite Ereignisse:** `game.reset` und `game.restored` beziehen sich auf die feste
+  Entität `game`, `profile.updated` auf das Profil.
+- **Nur berechnet, nie gespeichert:** XP, Level, Attribut-XP, Streaks, Sperren der Attribute und
+  der Fortschritt der Kampagnen.
+
 ## Konfliktregeln
 
 | Fall | Ergebnis |

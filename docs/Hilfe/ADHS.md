@@ -36,7 +36,7 @@ Schon ein „Oh, das wollte ich ja auch noch machen“ genügt, und die Aufgabe 
 - **30-Minuten-Regel.** Eine Quest sollte nicht länger als eine halbe Stunde dauern. „Zimmer
   aufräumen“ ist zu groß; „Schreibtisch freiräumen“ passt.
 - **Große Vorhaben als Kampagne.** Zerlege sie in Quests und lege die Reihenfolge fest. Auf der
-  Startseite steht dann immer nur der nächste Schritt, nicht der ganze Berg.
+  Hauptseite steht dann immer nur der nächste Schritt, nicht der ganze Berg.
 - **Nicht zu viel auf einmal.** Höchstens vier Kampagnen laufen gleichzeitig. Das ist Absicht.
 
 ## Dranbleiben
@@ -45,7 +45,7 @@ Schon ein „Oh, das wollte ich ja auch noch machen“ genügt, und die Aufgabe 
   einer Woche einschlafen.
 - **Checklisten für Routinen.** Eine Morgenroutine mit Unterpunkten nimmt das Nachdenken ab, was
   als Nächstes kommt.
-- **Erfolge sehen.** Die Liste **Erledigt** auf der Startseite zeigt, was du geschafft hast, auch
+- **Erfolge sehen.** Die Liste **Erledigt** auf der Hauptseite zeigt, was du geschafft hast, auch
   an Tagen, die sich unproduktiv anfühlen.
 
 ## Neu anfangen

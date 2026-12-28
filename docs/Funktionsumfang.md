@@ -14,18 +14,33 @@ Die erste Version beschränkt sich auf den Kern der Spielmechanik und die Synchr
 | Zurücksetzen | XP und Streaks auf null, Papierkorb leeren, Auswahl der behaltenen Einträge | 2 |
 | [Datensicherung](Funktionen/Datensicherung.md) | Verschlüsselt, automatisch mit Rotation, Pflicht im Einrichtungsassistenten | 2 |
 | [Zeitmaschine](Funktionen/Zeitmaschine.md) | Rückkehr zu einem früheren Stand, jede Reise umkehrbar | 2 |
-| Sprachen | DE, EN, FR, ES, PT | 2 (Texte ab Stufe 1 auslagern) |
+| [Heute](Funktionen/Heute.md) | Tagesseite mit allem, was heute geplant oder fällig ist; Seite beim Start je Gerät wählbar | 2 |
+| Sprachen | DE und EN, danach FR, ES, PT | 2 (Texte ab Stufe 1 auslagern) |
 | Windows | Installationspaket und Tests | 3 |
 | Kalenderschnittstelle | Optional über CalDAV, etwa mit Baïkal | 2 |
 | Unterpunkte zu Ritualen | Checkliste je Ausführung | 2 |
 | Belohnungen | Katalog selbst gewählter Belohnungen mit XP-Schwellen | 3 |
 | Health-Seite | Vitalwerte erfassen und als Verlauf anzeigen | 3 |
 | LLM-Modul | Optional: Anthropic, OpenAI, Ollama, eigene Anbieter | 3 |
-| Weitere Ideen | Erledigte ausblenden, Kampagne in der Kurzinfo, Ort einer Quest, Dauer und Zeitauswertung (mit optionalem Pomodoro-Timer), nachladbare Module, Auswertung der Streaks, Abgleich mit einem Obsidian-Vault | nach der ersten Veröffentlichung |
+| Weitere Ideen | Ort einer Quest, Dauer und Zeitauswertung (mit optionalem Pomodoro-Timer), nachladbare Module, Auswertung der Streaks, Abgleich mit einem Obsidian-Vault | nach der ersten Veröffentlichung |
 
 Die Kalenderschnittstelle ist von der [Synchronisation](Technik/Synchronisation.md) getrennt und standardmäßig ausgeschaltet. Kalendereinträge liegen auf dem Server lesbar vor; die App weist beim Einrichten darauf hin. Einzelheiten unter [Kalender](Funktionen/Kalender.md).
 
 Die Ideen aus der letzten Zeile sind unter [Ideen](Ideen.md) beschrieben.
+
+## Erste Veröffentlichung
+
+Die erste Veröffentlichung umfasst die Stufen 1 und 2 und zusätzlich:
+
+- [Heute](Funktionen/Heute.md) mit der Wahl der Seite beim Start.
+- Erledigte ausblenden: Heute Erledigtes verschwindet aus den Listen, die Anzahl steht neben der Überschrift; die vollständige Liste bleibt über „Erledigt“ erreichbar.
+- Kampagne in der Kurzinfo: Der Name der Kampagne steht in der Infozeile ihrer Quests, bei der Wolkentor-Kampagne mit dem Krönchen davor. Der Titel erscheint in der Farbe der Kampagne, mit eigenen Schriftfarben je Anzeigemodus (Kontrast mindestens 4,5:1). Der Punkt vor dem Titel entfällt; der Platz bleibt frei für spätere Markierungen, etwa für Quests mit [Verweis auf eine Notiz](Ideen.md#notizen-in-anderen-apps).
+- Kennwort der Synchronisation ändern.
+- „Überfällig“ nicht nur über die Farbe erkennbar.
+- Sprachen: Deutsch und Englisch. Englisch zuerst, weil es zeigt, ob die Übersetzung sauber funktioniert, und weil es Entwicklerinnen und Entwickler als Nutzende erreicht. FR, ES und PT folgen danach.
+- Hilfe: ein Knopf auf der Hauptseite neben den Einstellungen öffnet die Hilfeseiten auf GitHub (`tauri-plugin-opener`, nur `https:` freigegeben). Die Hilfetexte werden vorher überarbeitet.
+
+Vor der Veröffentlichung zu prüfen: Abgleich mit einem echten Nextcloud-Server und die Release-APK von GitHub auf einem echten Telefon (auch die Ersteinrichtung für die Hilfe). Windows bleibt ungetestet, solange kein Windows-Rechner verfügbar ist.
 
 ## Festlegungen vor dem Prototyp
 

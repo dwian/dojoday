@@ -6,18 +6,14 @@ Ein Assistent führt in wenigen Schritten durch die Einrichtung. Zu Beginn wähl
 
 - **Neu beginnen:** für den ersten Start.
 - **Sicherung einspielen:** wenn deine Daten verloren gegangen sind und du eine Sicherung hast.
-- **Mit einem anderen Gerät verbinden:** wenn DojoDay schon auf einem anderen Gerät mit
-  Synchronisation läuft, siehe [Synchronisation einrichten](Synchronisation.md).
+- **Mit einem anderen Gerät verbinden:** wenn DojoDay schon auf einem anderen Gerät mit Synchronisation läuft, siehe [Synchronisation einrichten](Synchronisation.md).
 
-Danach richtest du die [Datensicherung](Datensicherung.md) ein. Sie ist Pflicht, damit nichts
-verloren geht, was du erreichst. Hast du dafür einen Cloudspeicher mit WebDAV gewählt, bietet der
-Assistent an, damit auch die Synchronisation einzurichten. Es folgen der [Kalender](Kalender.md)
-(optional) und die Anrede: männlich, weiblich, divers oder keine Angabe. Davon hängen die Titel
-ab, etwa „Kämpfer“, „Kämpferin“ oder „Kämpfer:in“. Am Ende legt DojoDay die erste Sicherung an.
+Danach richtest du die [Datensicherung](Datensicherung.md) ein. Sie ist Pflicht, damit nichts verloren geht, was du erreichst. Hast du dafür einen Cloudspeicher mit WebDAV gewählt, bietet der Assistent an, damit auch die Synchronisation einzurichten. Es folgen der [Kalender](Kalender.md)
+(optional) und die Anrede: männlich, weiblich, divers oder keine Angabe. Davon hängen die Titel ab, etwa „Kämpfer“, „Kämpferin“ oder „Kämpfer:in“. Am Ende legt DojoDay die erste Sicherung an.
 
 Alles lässt sich später in den **Einstellungen** ändern.
 
-## Die Startseite
+## Die Hauptseite
 
 Von oben nach unten:
 
@@ -53,5 +49,5 @@ Weitere Tipps stehen unter [Tipps bei ADHS](ADHS.md).
 ## Anzeige
 
 In den **Einstellungen** unter **Anzeige** wählst du das Farbschema: System, Hell, Dunkel oder
-Regenbogen. Dort lassen sich auch geplante Quests und JDIs bis zu ihrem geplanten Datum
+Regenbogen. Dort lassen sich auch geplante Quests bis zu ihrem geplanten Datum
 ausblenden. Beides gilt nur für das jeweilige Gerät.

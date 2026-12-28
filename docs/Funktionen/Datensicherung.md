@@ -41,7 +41,7 @@ Motivation noch frisch ist. Eine Schrittanzeige zeigt, wie viele Schritte noch k
 Am Ende legt der Assistent die erste Sicherung an. Scheitert sie, bietet er **Erneut versuchen**,
 **Ziel ändern** oder **Später sichern** an. Wird die App mitten im Assistenten beendet, nachdem
 die Anrede schon gesetzt ist (etwa über die Synchronisation), startet sie beim nächsten Mal auf
-der Startseite; dort erinnert ein Hinweis an die fehlende Datensicherung.
+der Hauptseite; dort erinnert ein Hinweis an die fehlende Datensicherung.
 
 ## Einstellungen
 
@@ -49,7 +49,7 @@ In den Einstellungen lässt sich die Datensicherung jederzeit ändern:
 
 - **Ziel:** dieselben vier Möglichkeiten wie im Assistenten.
 - **Zyklus:** täglich oder wöchentlich.
-- **Automatik abschalten.** Im Standard ist sie eingeschaltet. Ist sie aus, zeigt die Startseite
+- **Automatik abschalten.** Im Standard ist sie eingeschaltet. Ist sie aus, zeigt die Hauptseite
   einen dauerhaften Hinweis.
 - **Jetzt sichern**, **Sicherung exportieren** (als Datei an einen frei gewählten Ort) und
   **Wiederherstellen**.
