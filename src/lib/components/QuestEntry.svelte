@@ -7,7 +7,6 @@
   import type { MessageKey } from "../i18n/de";
   import { rhythmText } from "../i18n/rhythm";
   import { dateParts } from "../i18n/when";
-  import CampaignMarker from "./CampaignMarker.svelte";
   import DateParts from "./DateParts.svelte";
   import DoneButton from "./DoneButton.svelte";
   import EntryItem from "./EntryItem.svelte";
@@ -32,6 +31,7 @@
   const jdi = $derived(q.kind === "jdi");
   const dates = $derived(dateParts(q, session.today, t));
   const campaign = $derived(q.campaign ? view.campaigns.get(q.campaign) : undefined);
+  const skygate = $derived(!!campaign && view.profile.skygate === campaign.id);
 
   /** Label of the recurrence icon, e.g. "Wiederkehrend: monatlich – Serie verwalten" */
   const repeatLabel = $derived.by(() => {
@@ -60,7 +60,7 @@
     />
   {/snippet}
   {#snippet name()}
-    {#if campaign}<a class="marker" href={resolve(`/campaigns?c=${q.campaign}`)}><CampaignMarker {campaign} /></a>{/if}{q.title}
+    {#if campaign}<span style:color="var(--campaign-{campaign.color}-text)">{q.title}</span>{:else}{q.title}{/if}
   {/snippet}
   {#snippet actions()}
     <IconButton label={t("quest.edit")} onclick={() => (editingId = q.id)}><Icon name="pencil" /></IconButton>
@@ -68,7 +68,10 @@
     <IconButton kind="danger" label={t("quest.delete")} onclick={() => act((s) => s.delete(q.id))}><Icon name="trash" /></IconButton>
   {/snippet}
   {#snippet meta()}
-    {t(`difficulty.${q.difficulty}` as MessageKey)} · {t(`attribute.${q.attribute}` as MessageKey)}
+    {#if campaign}<a class="campaign" href={resolve(`/campaigns?c=${q.campaign}`)}
+        >{#if skygate}<span class="crown" role="img" aria-label={t("campaign.skygate")} title={t("campaign.skygate")}><Icon name="crown" /></span
+          >{/if}{campaign.title}</a
+      >{" · "}{/if}{t(`difficulty.${q.difficulty}` as MessageKey)} · {t(`attribute.${q.attribute}` as MessageKey)}
     <DateParts parts={dates} />
     {#if repeatLabel}
       <a class="repeat-link" href={resolve("/recurring")} aria-label={repeatLabel} title={repeatLabel}><Icon name="repeat" /></a>
@@ -79,8 +82,18 @@
 </EntryItem>
 
 <style>
-  .marker {
+  /* Campaign name in front of the info line, link to the campaign page */
+  .campaign {
+    font-weight: 600;
+    color: inherit;
     text-decoration: none;
+  }
+
+  .crown {
+    display: inline-flex;
+    vertical-align: -0.1em;
+    color: var(--crown);
+    margin-right: 0.25rem;
   }
 
   .repeat-link {

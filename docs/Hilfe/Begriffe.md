@@ -37,14 +37,14 @@ Manche Vorhaben sind zu groß für eine Quest. Natürlich könntest du eine Ques
 
 Jede Quest einer Kampagne kann eine **vorige Quest** haben. Erst wenn die erledigt ist, erscheint die nächste auf der Hauptseite. So siehst du immer nur, was gerade dran ist. Haben mehrere Quests dieselbe vorige Quest, kannst du sie in beliebiger Reihenfolge erledigen.
 
-Eine Kampagne hat eine Farbe, die als Punkt vor ihren Quests steht, und eine Belohnung, die du dir selbst aussuchst. Damit nicht zu viel gleichzeitig läuft, sind höchstens vier Kampagnen gleichzeitig offen, dazu die Wolkentor-Kampagne.
+Eine Kampagne hat eine Farbe, in der die Titel ihrer Quests erscheinen, und eine Belohnung, die du dir selbst aussuchst. Damit nicht zu viel gleichzeitig läuft, sind höchstens vier Kampagnen gleichzeitig offen, dazu die Wolkentor-Kampagne.
 
 Einzelheiten: [Kampagnen](../Funktionen/Kampagnen.md).
 
 ## Wolkentor
 
-DIE Kampagne. Viele Menschen haben Träume, für die sie eigentlich alles hätten oder beschaffen könnten. Meist scheitern sie an Strategie, Planung oder Ausdauer. Wenn nur das im Weg steht, mache den Traum zu deiner Wolkentor-Kampagne. Es gibt höchstens eine; ihre Quests tragen statt
-des Punkts ein Krönchen, und sie steht auf der Hauptseite bei deinem Charakter.
+DIE Kampagne. Viele Menschen haben Träume, für die sie eigentlich alles hätten oder beschaffen könnten. Meist scheitern sie an Strategie, Planung oder Ausdauer. Wenn nur das im Weg steht, mache den Traum zu deiner Wolkentor-Kampagne. Es gibt höchstens eine; bei ihren Quests steht ein
+Krönchen vor dem Namen der Kampagne, und sie steht auf der Hauptseite bei deinem Charakter.
 
 Der Name ist ein Verweis auf den Roman „Darknet“ von Daniel Suarez, die Fortsetzung von „Daemon“.
 

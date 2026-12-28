@@ -86,6 +86,15 @@
     --campaign-blue: #1e88e5;
     --campaign-purple: #8e24aa;
     --campaign-pink: #d81b60;
+    /* Campaign colors for text, at least 4.5:1 to --bg and --surface */
+    --campaign-red-text: #da201c;
+    --campaign-orange-text: #b25000;
+    --campaign-yellow-text: #9a6104;
+    --campaign-green-text: #347c37;
+    --campaign-teal-text: #007a6d;
+    --campaign-blue-text: #1670bf;
+    --campaign-purple-text: #8e24aa;
+    --campaign-pink-text: #d31a5e;
     --crown: #c99700;
     /* Font of titles and the character card (bundled in static/fonts) */
     --font-display: "Uncial Antiqua", Georgia, serif;
@@ -123,6 +132,14 @@
       --campaign-blue: #42a5f5;
       --campaign-purple: #ba68c8;
       --campaign-pink: #f06292;
+      --campaign-red-text: #f26f6c;
+      --campaign-orange-text: #ffa726;
+      --campaign-yellow-text: #ffee58;
+      --campaign-green-text: #66bb6a;
+      --campaign-teal-text: #27aa9e;
+      --campaign-blue-text: #42a5f5;
+      --campaign-purple-text: #c47ed0;
+      --campaign-pink-text: #f16b98;
       --crown: #ffd54f;
     }
   }
@@ -157,6 +174,14 @@
     --campaign-blue: #42a5f5;
     --campaign-purple: #ba68c8;
     --campaign-pink: #f06292;
+    --campaign-red-text: #f26f6c;
+    --campaign-orange-text: #ffa726;
+    --campaign-yellow-text: #ffee58;
+    --campaign-green-text: #66bb6a;
+    --campaign-teal-text: #27aa9e;
+    --campaign-blue-text: #42a5f5;
+    --campaign-purple-text: #c47ed0;
+    --campaign-pink-text: #f16b98;
     --crown: #ffd54f;
     color-scheme: dark;
   }

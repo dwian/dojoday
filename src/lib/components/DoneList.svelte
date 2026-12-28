@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Completed quests and JDIs, newest first, on the start page and the done page. Titles can be
+  // Completed quests and JDIs, newest first, on the main page and the done page. Titles can be
   // edited, entries moved to the trash, except in completed campaigns (they no longer change).
   import { session, type UserAction } from "../app/session.svelte";
   import { campaignStatus } from "../domain/campaigns";
@@ -33,10 +33,15 @@
 
   const attributeKey = (a: Attribute) => `attribute.${a}` as MessageKey;
   const xpText = (q: Quest) => (q.lockedAtCompletion ? t("quest.lockedDone") : t("quest.xpValue", { xp: q.xp }));
+  /** Campaign name in front of the info line, as for open quests */
+  const campaignPrefix = (q: Quest) => {
+    const c = q.campaign ? view.campaigns.get(q.campaign) : undefined;
+    return c ? `${c.title} · ` : "";
+  };
   const metaText = (q: Quest) =>
     q.kind === "jdi"
       ? `${t("jdi.label")} · ${xpText(q)}`
-      : `${xpText(q)}${q.xpAttribute ? ` · ${t(attributeKey(q.xpAttribute))}` : ""}`;
+      : `${campaignPrefix(q)}${xpText(q)}${q.xpAttribute ? ` · ${t(attributeKey(q.xpAttribute))}` : ""}`;
 </script>
 
 <ul class="entries">
