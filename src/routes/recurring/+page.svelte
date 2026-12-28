@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { resolve } from "$app/paths";
   // Recurring quest templates: rhythm and next date, edit, end or resume a series.
   // Changes apply to future occurrences.
   import { session } from "../../lib/app/session.svelte";
@@ -16,6 +15,7 @@
   import { anchorText, rhythmText } from "../../lib/i18n/rhythm";
   import { parseDateTime } from "../../lib/domain/schedule";
   import Icon from "../../lib/components/Icon.svelte";
+  import BackLink from "../../lib/components/BackLink.svelte";
 
   const t = $derived(session.t);
   const view = $derived(session.view!);
@@ -67,7 +67,7 @@
   }
 </script>
 
-<nav><a href={resolve("/")}>← {t("nav.back")}</a></nav>
+<nav><BackLink /></nav>
 <h1>{t("recurring.heading")}</h1>
 
 {#if templates.length === 0}

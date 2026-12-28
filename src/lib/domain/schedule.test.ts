@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dueSortKey, isOverdue, isScheduledLater, parseDateTime, relativeDay } from "./schedule";
+import { dueBeforeScheduled, dueSortKey, isOverdue, isScheduledAhead, isScheduledLater, parseDateTime, relativeDay } from "./schedule";
 
 describe("date with optional time", () => {
   it("reads date and date with time", () => {
@@ -53,5 +53,26 @@ describe("relative days", () => {
     expect(relativeDay("2027-01-16", "2027-01-15")).toBe("tomorrow");
     expect(relativeDay("2027-01-17", "2027-01-15")).toBeNull();
     expect(relativeDay("2027-01-14", "2027-01-15")).toBeNull();
+  });
+});
+
+describe("isScheduledAhead", () => {
+  const now = new Date(2027, 0, 15, 12, 0);
+  it("is true for later days and for a time today that has not come yet", () => {
+    expect(isScheduledAhead("2027-01-16", now, "2027-01-15")).toBe(true);
+    expect(isScheduledAhead("2027-01-15T18:00", now, "2027-01-15")).toBe(true);
+    expect(isScheduledAhead("2027-01-15T12:00", now, "2027-01-15")).toBe(false);
+    expect(isScheduledAhead("2027-01-15", now, "2027-01-15")).toBe(false);
+    expect(isScheduledAhead("2027-01-14T18:00", now, "2027-01-15")).toBe(false);
+  });
+});
+
+describe("dueBeforeScheduled", () => {
+  it("compares days, and times on the same day", () => {
+    expect(dueBeforeScheduled("2027-01-14", "2027-01-15")).toBe(true);
+    expect(dueBeforeScheduled("2027-01-15T09:00", "2027-01-15T10:00")).toBe(true);
+    expect(dueBeforeScheduled("2027-01-15", "2027-01-15T10:00")).toBe(false);
+    expect(dueBeforeScheduled("2027-01-15T09:00", "2027-01-15")).toBe(false);
+    expect(dueBeforeScheduled("2027-01-16", "2027-01-15T10:00")).toBe(false);
   });
 });

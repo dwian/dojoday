@@ -5,6 +5,7 @@ Stufe 1.
 - Frequenzen: täglich (auch mehrmals täglich, festes Tagessoll 1, 2, 3, 5 oder 10), wöchentlich, monatlich. Frequenz und Tagessoll werden beim Anlegen festgelegt.
 - Jedes Ritual hat eine Schwierigkeit und ein Attribut (Voreinstellung „Körper“). XP je gezählter Wiederholung: Basis-XP × Streak-Faktor (siehe [XP, Level und Titel](XP-und-Level.md)). Die Sperre der Attribute gilt auch für Rituale: Eine gesperrte Wiederholung zählt für den Streak, bringt aber keine XP.
 - Ein Ritual-Tag beginnt um 3 Uhr Ortszeit; eine Erledigung um 0:30 Uhr zählt für den Vortag. Das Datum wird beim Erledigen auf dem Gerät bestimmt und im Ereignis gespeichert, damit alle Geräte zum selben Ergebnis kommen.
+- Rituale haben keine Uhrzeit. Auf der Seite [Heute](Heute.md) stehen sie den ganzen Tag, solange sie offen sind.
 - Eine Ausführung zählt nur, wenn sie mindestens 60 Sekunden nach der zuletzt gezählten liegt (Schutz vor doppeltem Antippen und doppelter Erfassung auf zwei Geräten).
 - Täglich: XP einmal pro Tag, wenn das Tagessoll erfüllt ist (z. B. 3 von 3). Teilerledigungen bringen nichts. Der Streak wächst, wenn der Vortag erfüllt war, sonst beginnt er bei 1.
 - Wöchentlich (Laufzeit 7 Tage) und monatlich (Laufzeit bis zum gleichen Datum im Folgemonat):

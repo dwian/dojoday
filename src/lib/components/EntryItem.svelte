@@ -52,6 +52,7 @@
 
   .name {
     min-width: 0;
+    font-family: var(--font-entry);
     overflow-wrap: anywhere;
   }
 

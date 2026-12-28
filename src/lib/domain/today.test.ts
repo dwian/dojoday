@@ -17,9 +17,9 @@ function device() {
       clock = tick(clock, now);
       events.push(createEvent(type, entity, data, clock) as AnyEvent);
     },
-    content: () => {
+    content: (now = new Date(2027, 0, 10, 12, 0)) => {
       const s = projectGame(events);
-      return todayContent(s.quests, s.campaigns, s.rituals, TODAY);
+      return todayContent(s.quests, s.campaigns, s.rituals, TODAY, now);
     },
   };
 }
@@ -38,6 +38,17 @@ describe("todayContent", () => {
     d.emit("quest.created", "scheduledOnly", { title: "Scheduled", difficulty: "easy", scheduled: TODAY });
     d.emit("quest.created", "scheduledLater", { title: "Scheduled later", difficulty: "easy", scheduled: "2027-01-11" });
     expect(ids(d.content().quests)).toEqual(["morning", "evening", "endOfDay", "started", "scheduledOnly"]);
+  });
+
+  it("shows a quest scheduled for a time today only from that time on", () => {
+    const d = device();
+    d.emit("quest.created", "evening", { title: "Evening", difficulty: "easy", scheduled: "2027-01-10T19:00" });
+    d.emit("quest.created", "dueEvening", { title: "Due evening", difficulty: "easy", due: "2027-01-10T19:00" });
+    d.emit("quest.created", "both", { title: "Both", difficulty: "easy", scheduled: "2027-01-10T18:00", due: TODAY });
+    d.emit("quest.created", "late", { title: "Late", difficulty: "easy", scheduled: "2027-01-10T19:00", due: "2027-01-09" });
+    expect(ids(d.content().quests)).toEqual(["dueEvening"]);
+    expect(ids(d.content().overdue)).toEqual(["late"]);
+    expect(ids(d.content(new Date(2027, 0, 10, 19, 0)).quests)).toEqual(["dueEvening", "both", "evening"]);
   });
 
   it("keeps quests due on earlier days apart as overdue", () => {

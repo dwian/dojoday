@@ -8,13 +8,16 @@ import { addDays, ritualDay, type Day } from "./days";
 import { parseHlc } from "./hlc";
 import type { Quest } from "./quests";
 import { ritualStatus, type Ritual } from "./rituals";
-import { dueSortKey, formatDateTime, parseDateTime } from "./schedule";
+import { dueSortKey, formatDateTime, isScheduledAhead, parseDateTime } from "./schedule";
 
 /** Overdue entries: always on the page, or only during a supervision. */
 export type OverdueMode = "show" | "supervision";
 
 export interface TodayContent {
-  /** Quests due or scheduled today or earlier, not overdue (see `overdue`) */
+  /**
+   * Quests due or scheduled today or earlier, not overdue (see `overdue`). A quest scheduled for a
+   * time today appears from that time on; the time of a due date does not matter here.
+   */
   quests: Quest[];
   /** Quests due on an earlier day */
   overdue: Quest[];
@@ -32,11 +35,12 @@ export function overdueSince(q: Pick<Quest, "due">, today: Day): boolean {
   return p !== null && p.day < today;
 }
 
-/** Due or scheduled today or on an earlier day. */
-function isForToday(q: Quest, today: Day): boolean {
+/** Due or scheduled today or on an earlier day, and not scheduled for a later time. */
+function isForToday(q: Quest, today: Day, now: Date): boolean {
   const due = q.due ? parseDateTime(q.due) : null;
   const scheduled = q.scheduled ? parseDateTime(q.scheduled) : null;
-  return (due !== null && due.day <= today) || (scheduled !== null && scheduled.day <= today);
+  if (!((due !== null && due.day <= today) || (scheduled !== null && scheduled.day <= today))) return false;
+  return overdueSince(q, today) || !(q.scheduled && isScheduledAhead(q.scheduled, now, today));
 }
 
 /**
@@ -70,9 +74,10 @@ export function todayContent(
   campaigns: ReadonlyMap<string, Campaign>,
   rituals: ReadonlyMap<string, Ritual>,
   today: Day,
+  now: Date,
 ): TodayContent {
   const actionable = [...quests.values()].filter((q) => isActionable(q, quests, campaigns));
-  const regular = actionable.filter((q) => q.kind === "quest" && isForToday(q, today));
+  const regular = actionable.filter((q) => q.kind === "quest" && isForToday(q, today, now));
   const liveRituals = [...rituals.values()].filter((r) => !r.deleted);
   const doneQuests = [...quests.values()].filter((q) => !q.deleted && completedOn(q) === today).length;
   return {

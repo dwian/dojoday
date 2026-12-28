@@ -32,7 +32,26 @@ schreibt deshalb `third-party-licenses.txt` ins App-Bündel (Vite-Plugin `bundle
 Die App zeigt die Datei unter **Einstellungen → Lizenzen** an. Die Prüf-Builds der CI lassen die
 Rust-Crates weg (`DOJODAY_SKIP_RUST_LICENSES=1`), die Paket-Builds installieren cargo-about.
 
+## Schriften
+
+Schriften liegen mit ihrem Lizenztext in `static/fonts/`; der Build hängt alle `.txt`-Dateien
+dort an `third-party-licenses.txt` an.
+
+| Schrift | Herkunft | Lizenz |
+| --- | --- | --- |
+| Uncial Antiqua | Google Fonts, Brian J. Bonislawsky (Astigmatic) | OFL 1.1 |
+| Comfortaa | Google Fonts, The Comfortaa Project Authors (Johan Aakerlund) | OFL 1.1 |
+
+Die OFL ist eine freie Lizenz, aber nicht mit der GPL vereinbar.[^fsf-ofl] Das betrifft nur das
+Vermischen mit GPL-Code; eine Schriftdatei, die unverändert neben dem Programm liegt, ist ein
+eigenes Werk (bloße Zusammenstellung), und die OFL erlaubt ausdrücklich, Schriften mit beliebiger
+Software weiterzugeben. Die Schriften dürfen nicht verändert werden, ohne den Namen zu ändern
+(reservierte Namen).
+
+Verworfen: Ubuntu Title (Regenbogen-Modus), weil ihr ä, ö, Ä, Ö und ß fehlen.
+
 [^gnu]: Free Software Foundation: [Various Licenses and Comments about Them](https://www.gnu.org/licenses/license-list.html)
 [^deny]: cargo-deny: [Konfiguration der Lizenzprüfung](https://embarkstudios.github.io/cargo-deny/checks/licenses/cfg.html)
 [^webpki]: [rustls/webpki-roots](https://github.com/rustls/webpki-roots)
 [^about]: [cargo-about](https://github.com/EmbarkStudios/cargo-about)
+[^fsf-ofl]: FSF: [Various Licenses and Comments about Them](https://www.gnu.org/licenses/license-list.html#SILOFL)

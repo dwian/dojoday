@@ -14,7 +14,7 @@
   let error = $state("");
 
   const preset = page.url.searchParams.get("campaign");
-  const back = preset ? resolve(`/campaigns?c=${encodeURIComponent(preset)}`) : resolve("/");
+  const back = preset ? resolve(`/campaigns?c=${encodeURIComponent(preset)}`) : resolve(session.home);
 
   /** Campaigns to choose from (not deleted) */
   const campaignChoices = $derived(

@@ -25,6 +25,7 @@
   import type { MessageKey } from "../../lib/i18n/de";
   import { dateParts } from "../../lib/i18n/when";
   import Icon from "../../lib/components/Icon.svelte";
+  import BackLink from "../../lib/components/BackLink.svelte";
 
   const t = $derived(session.t);
   const view = $derived(session.view!);
@@ -109,7 +110,7 @@
     predecessorOptions(campaign, view.quests, q).map((p) => ({ id: p.id, title: p.title, external: p.campaign === null }));
 </script>
 
-<nav><a href={resolve("/")}>← {t("nav.back")}</a></nav>
+<nav><BackLink /></nav>
 <h1>{t("campaign.heading")}</h1>
 
 {#if formMode === "new"}

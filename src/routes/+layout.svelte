@@ -82,6 +82,12 @@
     --campaign-purple: #8e24aa;
     --campaign-pink: #d81b60;
     --crown: #c99700;
+    /* Font of titles and the character card (bundled in static/fonts) */
+    --font-display: "Uncial Antiqua", Georgia, serif;
+    --display-weight: normal; /* Uncial Antiqua has a single weight */
+    --font-body: Inter, Avenir, Helvetica, Arial, sans-serif;
+    /* Titles of list entries: Uncial Antiqua is unreadable at this size */
+    --font-entry: var(--font-body);
     color-scheme: light dark;
   }
 
@@ -156,7 +162,7 @@
     --surface: #282438;
     --border: #4a4560;
     --divider: #3a3550;
-    --link: #b39ddb;
+    --link: #5c9cf0; /* contrast 6.1:1 to --bg, 5.3:1 to --surface */
     --accent-jdi: #ffca28; /* sun yellow */
     --accent-ritual: #26c6da;
     --accent-quest: #d4a5bd; /* warm old rose with a hint of blue */
@@ -165,10 +171,40 @@
     --attr-charisma: #ffa726;
     --attr-craft: #66bb6a;
     --attr-knowledge: #42a5f5;
+    --font-display: Comfortaa, Inter, Avenir, Helvetica, Arial, sans-serif;
+    --display-weight: bold;
+    --font-entry: var(--font-display);
+  }
+
+  @font-face {
+    font-family: "Uncial Antiqua";
+    src: url("/fonts/UncialAntiqua-Regular.ttf") format("truetype");
+    font-display: swap;
+  }
+
+  /* Variable font with the weights 300 to 700 */
+  @font-face {
+    font-family: Comfortaa;
+    src: url("/fonts/Comfortaa-wght.ttf") format("truetype");
+    font-weight: 300 700;
+    font-display: swap;
+  }
+
+  /* Elements in the display font; no synthetic bold for fonts without a bold weight */
+  :global(h1),
+  :global(h2),
+  :global(.display-font) {
+    font-family: var(--font-display);
+    font-synthesis: none;
+  }
+
+  :global(h1),
+  :global(h2) {
+    font-weight: var(--display-weight);
   }
 
   :global(:root) {
-    font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+    font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.5;
     color: var(--text);
@@ -191,6 +227,13 @@
 
   :global(h1) {
     font-size: 1.5rem;
+  }
+
+  /* Top bar of every page: same height, so switching pages does not make the content jump */
+  :global(main > nav:first-child) {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
   }
 
   /* Read by screen readers, not shown (e.g. "overdue", which is otherwise only a colour). */
@@ -311,6 +354,14 @@
 
   :global(a) {
     color: var(--link);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  :global(a:focus-visible) {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 
   /*
@@ -351,6 +402,10 @@
     margin: -0.3rem 0 0;
     color: var(--text-muted);
     font-size: 0.9rem;
+  }
+
+  :global(.form-grid .form-hint.error) {
+    color: var(--error);
   }
 
   :global(.form-actions) {

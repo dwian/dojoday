@@ -23,6 +23,7 @@
   import { deleteRemote, disconnect } from "../../lib/sync/setup";
   import SyncSetupForm from "../../lib/components/SyncSetupForm.svelte";
   import RecoveryKeyCard from "../../lib/components/RecoveryKeyCard.svelte";
+  import BackLink from "../../lib/components/BackLink.svelte";
 
   const t = $derived(session.t);
   const view = $derived(session.view!);
@@ -70,10 +71,11 @@
 </script>
 
 <nav class="top">
-  <a href={resolve("/")}>← {t("nav.back")}</a>
+  <BackLink />
   <CalendarSyncButton setupTarget="#calendar" />
 </nav>
-<h1>{t("settings.heading")}</h1>
+<!-- Framed like the character card of the main page, so switching pages does not jump -->
+<header class="card"><h1>{t("settings.heading")}</h1></header>
 
 <section>
   <h2>{t("settings.salutationHeading")}</h2>
@@ -213,6 +215,10 @@
   .advanced summary {
     cursor: pointer;
     font-weight: 600;
+  }
+
+  h1 {
+    margin: 0;
   }
 
   .top {

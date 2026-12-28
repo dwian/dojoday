@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { resolve } from "$app/paths";
   // Trash: deleted quests, JDIs, rituals and campaigns (with all their open quests). Entries can be
   // restored; there is no permanent delete because events are immutable (docs/Technik/Ereignisse.md).
   import { session } from "../../lib/app/session.svelte";
   import IconButton from "../../lib/components/IconButton.svelte";
   import Icon from "../../lib/components/Icon.svelte";
+  import BackLink from "../../lib/components/BackLink.svelte";
 
   const t = $derived(session.t);
   const view = $derived(session.view!);
@@ -29,7 +29,7 @@
   }
 </script>
 
-<nav><a href={resolve("/")}>← {t("nav.back")}</a></nav>
+<nav><BackLink /></nav>
 <h1>{t("trash.heading")}</h1>
 
 {#if items.length === 0}

@@ -10,13 +10,13 @@
 
   async function save({ steps, ...fields }: NewRitual) {
     error = await session.act((s) => s.createRitual({ ...fields, steps: steps.map((x) => x.title) }));
-    if (!error) await goto(resolve("/"));
+    if (!error) await goto(resolve(session.home));
   }
 </script>
 
 <h1>{t("ritual.newHeading")}</h1>
 
-<RitualForm stacked autofocus submitLabel={t("ritual.add")} onsubmit={save} oncancel={() => goto(resolve("/"))} />
+<RitualForm stacked autofocus submitLabel={t("ritual.add")} onsubmit={save} oncancel={() => goto(resolve(session.home))} />
 
 {#if error}
   <p class="error" role="alert">{error}</p>

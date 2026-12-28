@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { resolve } from "$app/paths";
   // All completed quests and JDIs, newest first.
   import { session } from "../../lib/app/session.svelte";
   import DoneList from "../../lib/components/DoneList.svelte";
   import { completedNewestFirst } from "../../lib/domain/lists";
+  import BackLink from "../../lib/components/BackLink.svelte";
 
   const t = $derived(session.t);
   const view = $derived(session.view!);
@@ -11,7 +11,7 @@
   let error = $state("");
 </script>
 
-<nav><a href={resolve("/")}>← {t("nav.back")}</a></nav>
+<nav><BackLink /></nav>
 <h1>{t("done.heading")}</h1>
 
 {#if done.length === 0}

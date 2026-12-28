@@ -1,5 +1,5 @@
 import type { Quest } from "../domain/quests";
-import { isOverdue, isScheduledLater, parseDateTime, relativeDay } from "../domain/schedule";
+import { formatDateTime, isOverdue, parseDateTime, relativeDay } from "../domain/schedule";
 import { formatDay } from "./list";
 import type { Translate } from "./translator";
 
@@ -18,14 +18,18 @@ export interface DatePart {
   overdue: boolean;
 }
 
-/** Due date and, while still ahead, scheduled date of a quest as texts for the info line. */
+/**
+ * Due date and scheduled date of a quest as texts for the info line. The scheduled date appears
+ * while it lies ahead, and all day if it has a time.
+ */
 export function dateParts(q: Pick<Quest, "due" | "scheduled">, today: string, t: Translate, now = new Date()): DatePart[] {
   const parts: DatePart[] = [];
   if (q.due) {
     parts.push({ text: t("quest.due", { when: whenText(q.due, today, t) }), overdue: isOverdue(q.due, now, today) });
   }
-  if (q.scheduled && isScheduledLater(q.scheduled, today)) {
-    parts.push({ text: t("quest.scheduled", { when: whenText(q.scheduled, today, t) }), overdue: false });
+  const s = parseDateTime(q.scheduled);
+  if (s && (s.day > today || (s.day === today && s.time !== null))) {
+    parts.push({ text: t("quest.scheduled", { when: whenText(formatDateTime(s.day, s.time), today, t) }), overdue: false });
   }
   return parts;
 }

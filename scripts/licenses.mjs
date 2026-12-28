@@ -90,6 +90,19 @@ function rustLicenses() {
 }
 
 /**
+ * License texts of the fonts in static/fonts (one text file per font).
+ * @param {string} line separator line
+ */
+function fontLicenses(line) {
+  const dir = "static/fonts";
+  const texts = readdirSync(dir)
+    .filter((f) => f.endsWith(".txt"))
+    .sort()
+    .map((f) => `\n${line}\n${f.replace(/\.txt$/, "")}\n${line}\n\n${readFileSync(join(dir, f), "utf8")}`);
+  return `Fonts\n=====\n${texts.join("")}`;
+}
+
+/**
  * Vite plugin: checks the license of every package that ends up in the app bundle against
  * ALLOWED, without exceptions, and writes `third-party-licenses.txt` with the license texts of
  * these packages and of all Rust crates into the bundle, so every package of the app carries them
@@ -132,7 +145,7 @@ export function bundledLicenses() {
       this.emitFile({
         type: "asset",
         fileName: "third-party-licenses.txt",
-        source: `npm packages\n============\n${npm.join("")}\n\n${rustLicenses()}`,
+        source: `npm packages\n============\n${npm.join("")}\n\n${fontLicenses(line)}\n\n${rustLicenses()}`,
       });
     },
   };

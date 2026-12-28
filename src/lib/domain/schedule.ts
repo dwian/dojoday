@@ -33,6 +33,13 @@ export function formatDateTime(day: Day, time: string | null): DateTimeValue {
   return time ? `${day}T${time}` : day;
 }
 
+/** Local time of a date with time. */
+function moment(day: Day, time: string): Date {
+  const [y, m, d] = day.split("-").map(Number);
+  const [hh, mm] = time.split(":").map(Number);
+  return new Date(y, m - 1, d, hh, mm);
+}
+
 /**
  * `now` is the current time, `today` the current ritual day. Without a time the quest is overdue
  * once the day is over, with a time once that moment has passed.
@@ -41,9 +48,27 @@ export function isOverdue(due: DateTimeValue, now: Date, today: Day): boolean {
   const p = parseDateTime(due);
   if (!p) return false;
   if (!p.time) return today > p.day;
-  const [y, m, d] = p.day.split("-").map(Number);
-  const [hh, mm] = p.time.split(":").map(Number);
-  return now.getTime() > new Date(y, m - 1, d, hh, mm).getTime();
+  return now.getTime() > moment(p.day, p.time).getTime();
+}
+
+/** Scheduled for a later day, or for a time today that has not come yet. */
+export function isScheduledAhead(scheduled: DateTimeValue, now: Date, today: Day): boolean {
+  const p = parseDateTime(scheduled);
+  if (!p || p.day < today) return false;
+  if (p.day > today) return true;
+  return p.time !== null && now.getTime() < moment(p.day, p.time).getTime();
+}
+
+/**
+ * Due before scheduled: a due day before the scheduled day, or on the same day a due time before
+ * the scheduled time. A date without time counts as the whole day.
+ */
+export function dueBeforeScheduled(due: DateTimeValue, scheduled: DateTimeValue): boolean {
+  const d = parseDateTime(due);
+  const s = parseDateTime(scheduled);
+  if (!d || !s) return false;
+  if (d.day !== s.day) return d.day < s.day;
+  return d.time !== null && s.time !== null && d.time < s.time;
 }
 
 /** True if the scheduled day is after today. */

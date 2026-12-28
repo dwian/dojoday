@@ -6,6 +6,13 @@
 - Der Anzeigemodus (System, Hell, Dunkel, Regenbogen) gilt je Gerät. Er steht im localStorage
   (`src/lib/app/displayMode.ts`); `src/app.html` setzt ihn vor dem ersten Zeichnen, damit die
   Seite nicht kurz in der falschen Farbe erscheint.
+- Schriften liegen in `static/fonts/` und werden mit der App ausgeliefert, nie aus dem Netz
+  geladen. Titel (`h1`, `h2`) und die Charakterkarte nutzen `--font-display`: Uncial Antiqua in
+  Hell und Dunkel, Comfortaa im Regenbogen-Modus (siehe [Lizenzen](Lizenzen.md#schriften)).
+  Die Titel der Einträge (`--font-entry`) nur im Regenbogen-Modus; Uncial Antiqua ist in
+  normaler Textgröße nicht lesbar.
+- Links ohne Unterstreichung, fett in `--link`. Zurück führt ein Pfeil (`BackLink.svelte`) zur
+  zuletzt gezeigten Hauptseite oder Heute (`session.home`).
 
 ## Content Security Policy
 

@@ -17,4 +17,9 @@ describe("dateParts", () => {
   it("leaves out a scheduling that has been reached", () => {
     expect(dateParts({ due: null, scheduled: "2027-01-10" }, today, t, now)).toEqual([]);
   });
+
+  it("shows a scheduled time today, even after it has passed", () => {
+    expect(dateParts({ due: null, scheduled: "2027-01-10T19:00" }, today, t, now)[0].text).toContain("heute 19:00");
+    expect(dateParts({ due: null, scheduled: "2027-01-10T08:00" }, today, t, now)[0].text).toContain("heute 08:00");
+  });
 });

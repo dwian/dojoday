@@ -25,6 +25,8 @@ class Session {
   // $state.raw: the state is replaced as a whole on every change, never mutated.
   view = $state.raw<AppState | null>(null);
   loadError = $state("");
+  /** Main page or "Today", whichever was shown last; back links and new entries return there. */
+  home = $state<"/" | "/today">("/");
 
   /**
    * Recovery key after creating a sync, until the user confirms having noted it. Rust keeps a

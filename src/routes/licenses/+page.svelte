@@ -1,8 +1,8 @@
 <script lang="ts">
   // Licenses: DojoDay's own license and the texts of all bundled libraries. The file is written
   // by the build (bundledLicenses in scripts/licenses.mjs) and is missing in development.
-  import { resolve } from "$app/paths";
   import { session } from "../../lib/app/session.svelte";
+  import BackLink from "../../lib/components/BackLink.svelte";
 
   const t = $derived(session.t);
   let text = $state<string | null>(null);
@@ -17,7 +17,7 @@
 </script>
 
 <nav>
-  <a href={resolve("/settings")}>← {t("nav.back")}</a>
+  <BackLink to="/settings" />
 </nav>
 <h1>{t("licenses.heading")}</h1>
 <p>{t("licenses.app")}</p>

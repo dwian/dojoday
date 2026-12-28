@@ -39,9 +39,11 @@
     cursor: pointer;
   }
 
-  /* Keep the heading on the line of the disclosure marker */
+  /* Keep the heading on the line of the disclosure marker. Larger than other h2, so sections stay
+     distinguishable from colored campaign quests. */
   h2 {
     display: inline;
+    font-size: calc(1.1rem + 4pt);
   }
 
   .ritual h2,

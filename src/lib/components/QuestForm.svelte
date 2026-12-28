@@ -25,7 +25,7 @@
     type Difficulty,
     type QuestFields,
   } from "../domain/events";
-  import { formatDateTime, parseDateTime } from "../domain/schedule";
+  import { dueBeforeScheduled, formatDateTime, parseDateTime } from "../domain/schedule";
   import AfterSelect, { type AfterOption } from "./AfterSelect.svelte";
   import DateTimeInput from "./DateTimeInput.svelte";
   import EnumSelect from "./EnumSelect.svelte";
@@ -123,9 +123,13 @@
   /** Date with optional time; empty without date (removes the date). */
   const combine = (day: string, time: string) => (day ? formatDateTime(day, time || null) : "");
 
+  const datesInvalid = $derived(
+    dates && !!dueDay && !!scheduledDay && dueBeforeScheduled(combine(dueDay, dueTime), combine(scheduledDay, scheduledTime)),
+  );
+
   async function submit(event: Event) {
     event.preventDefault();
-    if (!title.trim()) return;
+    if (!title.trim() || datesInvalid) return;
     const fields: QuestFields & { repeat?: Repeat; campaign?: string | null; after?: string | null } = { title: title.trim(), difficulty, attribute };
     if (afterOptions) {
       fields.campaign = campaign || null;
@@ -221,6 +225,9 @@
           bind:time={scheduledTime}
         />
       </div>
+      {#if datesInvalid}
+        <p class="form-hint error" role="alert">{t("quest.dueBeforeScheduled")}</p>
+      {/if}
       {#if repeatable && !campaign}
         <label class="form-label" for="{uid}-repeat">{t("recurring.repeat")}</label>
         <div class="control">
@@ -342,6 +349,9 @@
       <DateTimeInput field={dueLabel} onkeydown={keydown} bind:day={dueDay} bind:time={dueTime} />
       <span class="label">{scheduledLabel}</span>
       <DateTimeInput field={scheduledLabel} onkeydown={keydown} bind:day={scheduledDay} bind:time={scheduledTime} />
+      {#if datesInvalid}
+        <p class="error date-error" role="alert">{t("quest.dueBeforeScheduled")}</p>
+      {/if}
       {#if repeatable && !campaign}
         <label class="label repeat-toggle">
           <input type="checkbox" disabled={!dueDay} bind:checked={repeat} />
@@ -439,10 +449,16 @@
     gap: 0.3rem;
   }
 
-  /* Recurrence: spans date and time */
+  /* Recurrence and date error: span date and time */
   .repeat,
-  .needs-due {
+  .needs-due,
+  .date-error {
     grid-column: 2 / -1;
+  }
+
+  .date-error {
+    margin: 0;
+    font-size: 0.9rem;
   }
 
   .repeat {

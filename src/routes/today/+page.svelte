@@ -19,7 +19,6 @@
   const t = $derived(session.t);
   const view = $derived(session.view!);
   const today = $derived(session.today);
-  const content = $derived(todayContent(view.quests, view.campaigns, view.rituals, today));
 
   // Per-device setting; read when the page opens (again after returning from the settings).
   const overduePref = loadOverdue();
@@ -40,6 +39,8 @@
     }, 30_000);
     return () => clearInterval(timer);
   });
+
+  const content = $derived(todayContent(view.quests, view.campaigns, view.rituals, today, now));
 
   /** Supervision started by hand outside the windows */
   let manual = $state(false);
@@ -62,7 +63,8 @@
 {#if view.profile.salutation !== null}
   <PageNav current="today" />
 
-  <header>
+  <!-- Framed like the character card of the main page, so switching pages does not jump -->
+  <header class="card">
     <h1>{t("today.heading")}</h1>
     <span class="date">{formatLongDay(today, "de")}</span>
     {#if content.doneToday > 0}
@@ -142,15 +144,15 @@
 {/if}
 
 <style>
+  h1 {
+    margin: 0;
+  }
+
   header {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.25rem 0.75rem;
-  }
-
-  h1 {
-    margin: 0.5rem 0;
   }
 
   .date {
@@ -168,8 +170,10 @@
     text-decoration: none;
   }
 
+  /* Colored frame so the supervision catches the eye; amber, not red (no alarm) */
   .supervision {
     margin-top: 1rem;
+    border: 2px solid var(--warn);
   }
 
   .supervision h2 {
@@ -203,7 +207,7 @@
     padding: 0;
     background: none;
     color: var(--link);
-    text-decoration: underline;
+    font-weight: 600;
     font-size: inherit;
   }
 </style>

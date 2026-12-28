@@ -95,6 +95,7 @@ export const de = {
   "quest.dateLabel": "{field}: Datum",
   "quest.timeLabel": "{field}: Uhrzeit (optional)",
   "quest.timeOptional": "Uhrzeit (optional)",
+  "quest.dueBeforeScheduled": "Die Fälligkeit liegt vor dem geplanten Datum.",
   "quest.clearDate": "{field} entfernen",
   "quest.due": "fällig {when}",
   "quest.scheduled": "geplant ab {when}",
@@ -227,11 +228,11 @@ export const de = {
   "today.empty": "Für heute steht nichts an.",
   "today.allDone": "Alles für heute erledigt.",
   "today.overdueWaiting":
-    "{count, plural, one {Eine überfällige Quest wartet} other {# überfällige Quests warten}} auf die Supervision.",
+    "{count, plural, one {Eine überfällige Quest wartet} other {# überfällige Quests warten}} auf das nächste Lagerfeuer.",
   "today.nextSupervision": "Nächste: {when}.",
   "today.superviseNow": "Jetzt durchsehen",
 
-  "supervision.heading": "Supervision",
+  "supervision.heading": "Lagerfeuer",
   "supervision.hint":
     "Diese Quests sind überfällig. Plane sie neu oder wirf sie weg: Was nicht mehr wichtig ist, darf gehen.",
   "supervision.toToday": "Auf heute",
@@ -256,9 +257,9 @@ export const de = {
   "settings.todayHeading": "Heute",
   "settings.overdueLabel": "Überfällige Quests",
   "overdue.show": "Immer anzeigen",
-  "overdue.supervision": "Nur in der Supervision",
+  "overdue.supervision": "Nur am Lagerfeuer",
   "settings.overdueHint":
-    "Überfällige ständig vor Augen zu haben, kann entmutigen. In der Supervision siehst du sie zu festen Zeiten durch und planst sie neu oder wirfst sie weg. Auf der Hauptseite bleiben sie sichtbar. Gilt nur für dieses Gerät.",
+    "Überfällige ständig vor Augen zu haben, kann entmutigen. Am Lagerfeuer siehst du sie zu festen Zeiten durch und planst sie neu oder wirfst sie weg. Auf der Hauptseite bleiben sie sichtbar. Gilt nur für dieses Gerät.",
   "settings.supervisionWindow": "Zeitraum {n}",
   "settings.supervisionStart": "Beginn",
   "settings.supervisionDuration": "Dauer",

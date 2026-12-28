@@ -4,12 +4,17 @@ Die Hauptseite zeigt alles: Charakter, JDIs, Rituale, Quests und Erledigtes. Mit
 voll. Die Seite **Heute** zeigt nur, was für diesen Tag wichtig ist, vergleichbar mit der
 Tagesansicht eines Kalenders. Eine Wochen- oder Monatsseite ist nicht vorgesehen.
 
-Die Hauptseite bleibt bestehen und unverändert. Heute ist eine zusätzliche Seite.
+Die Hauptseite bleibt bestehen und unverändert. Heute ist eine zusätzliche Seite. Unterseiten
+(Erledigt, Kampagnen, Papierkorb, Einstellungen, neue Quest) führen zu der Seite zurück, von der
+aus man sie geöffnet hat.
 
 ## Inhalt
 
 - **Quests,** die heute oder an einem vergangenen Tag fällig oder geplant sind. Noch gesperrte
   Quests einer [Kampagne](Kampagnen.md) erscheinen nicht, wie auf der Hauptseite.
+- Eine Quest, die für eine Uhrzeit geplant ist, erscheint erst ab dieser Uhrzeit. So bleibt
+  draußen, was ohnehin noch nicht zu erledigen ist, etwa eine Aufgabe für den Abend. Die Uhrzeit
+  einer Fälligkeit spielt für die Anzeige keine Rolle.
 - **Rituale,** die heute anstehen.
 - **JDIs:** alle offenen. JDIs haben keine Termine und sind immer aktiv. Das Motto für JDIs lautet:
   Mach sie oder wirf sie weg.
@@ -25,6 +30,10 @@ eine Einstellung mit zwei Möglichkeiten:
 - **Supervision:** Überfällige erscheinen nur zu festen Zeiten, die man selbst wählt, etwa jeden
   Morgen eine halbe Stunde oder samstags zwei Stunden. In dieser Zeit werden sie gelöscht oder mit
   einem neuen Datum versehen. Außerhalb davon erscheinen sie nicht auf der Seite Heute.
+
+In der Oberfläche und in der Hilfe heißt die Supervision **Lagerfeuer**: ein Bild aus dem
+Rollenspiel für die Pause, in der man in Ruhe ordnet und plant. „Supervision“ bleibt der Begriff
+für die Funktion in diesem Konzept und im Code.
 
 Vor der Umsetzung zu klären:
 

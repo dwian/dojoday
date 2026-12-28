@@ -27,7 +27,7 @@
   });
 </script>
 
-<header class="card">
+<header class="card display-font">
   <div class="title">{levelTitle}</div>
   <div class="xp-line">
     {t("character.level", { level })} · {t("character.xp", { xp: totalXp })}

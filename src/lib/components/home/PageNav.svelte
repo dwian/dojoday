@@ -8,6 +8,8 @@
   let { current }: { current: "main" | "today" } = $props();
 
   const t = $derived(session.t);
+  // svelte-ignore state_referenced_locally
+  session.home = current === "main" ? "/" : "/today";
 </script>
 
 <nav>
