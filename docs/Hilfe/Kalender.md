@@ -1,6 +1,6 @@
 # Kalender
 
-DojoDay kann Quests und JDIs mit Termin in einen Kalender eintragen, den du schon benutzt. So
+DojoDay kann Quests mit Termin in einen Kalender eintragen, den du schon benutzt. So
 stehen sie neben deinen übrigen Terminen. Die Anbindung ist freiwillig und unabhängig von der
 [Synchronisation](Synchronisation.md).
 
@@ -22,7 +22,7 @@ den Kalender einzeln ein.
 
 ## Was im Kalender erscheint
 
-- Jede offene Quest und jedes JDI mit Termin. Sind **Geplant** und **Fällig** gesetzt, reicht der
+- Jede offene Quest mit Termin. Sind **Geplant** und **Fällig** gesetzt, reicht der
   Eintrag vom einen zum anderen.
 - Erledigte Quests bleiben mit einem Haken vor dem Titel stehen, etwa „✓ Steuer“.
 - Quests einer Kampagne erscheinen erst, wenn sie freigegeben sind.

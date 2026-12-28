@@ -154,13 +154,14 @@ describe("AppService", () => {
       expect(s.state().quests.get(id)!.due).toBeNull();
     });
 
-    it("allows dates for JDIs too", async () => {
-      const s = await AppService.open(new InMemoryEventStore());
+    it("stores no dates for JDIs", async () => {
+      const store = new InMemoryEventStore();
+      const s = await AppService.open(store);
       const id = (await s.createJdi("Pick up parcel"))!;
-      await s.update(id, { title: "Pick up parcel", due: "2027-01-08", difficulty: "hard" });
-      const q = s.state().quests.get(id)!;
-      expect(q.due).toBe("2027-01-08");
-      expect(q.difficulty).toBe("trivial");
+      const before = (await store.all()).length;
+      await s.update(id, { due: "2027-01-08", difficulty: "hard" });
+      expect((await store.all()).length).toBe(before);
+      expect(s.state().quests.get(id)!.due).toBeNull();
     });
   });
 

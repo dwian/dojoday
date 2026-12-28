@@ -60,7 +60,7 @@
   {/each}
 
   <CharacterCard />
-  <JdiSection {act} {hideScheduled} bind:editingId />
+  <JdiSection {act} bind:editingId />
   <RitualSection {act} bind:editingId />
   <QuestSection {act} {hideScheduled} bind:editingId />
 

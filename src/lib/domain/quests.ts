@@ -9,8 +9,8 @@
  * Because events are sorted by HLC and each update only touches its own fields, "later wins"
  * follows automatically.
  *
- * JDIs are always trivial and earn only total XP, never attribute XP; changes to their
- * difficulty or attribute are ignored.
+ * JDIs are always trivial and earn only total XP, never attribute XP; they have no dates.
+ * Changes to their difficulty, attribute or dates are ignored.
  *
  * Attribute balance: if a quest's attribute is locked when it is completed (see
  * `lockedAttributes`), the completion earns no XP. The state at completion time in HLC order
@@ -78,8 +78,9 @@ export function applyQuestEvent(e: AnyEvent, quests: Map<string, MutableQuest>, 
       difficulty: kind === "jdi" ? "trivial" : e.data.difficulty,
       attribute: isAttribute(e.data.attribute) ? e.data.attribute : DEFAULT_QUEST_ATTRIBUTE,
       xpAttribute: null,
-      due: dateOrNull(e.data.due),
-      scheduled: dateOrNull(e.data.scheduled),
+      // JDIs have no dates; dates from older app versions are ignored.
+      due: kind === "jdi" ? null : dateOrNull(e.data.due),
+      scheduled: kind === "jdi" ? null : dateOrNull(e.data.scheduled),
       template: e.data.template ?? null,
       campaign: typeof e.data.campaign === "string" && e.data.campaign ? e.data.campaign : null,
       after: e.data.campaign && typeof e.data.after === "string" && e.data.after ? e.data.after : null,
@@ -99,13 +100,13 @@ export function applyQuestEvent(e: AnyEvent, quests: Map<string, MutableQuest>, 
     case "quest.updated":
       // Fields are updated in the trash too, so a restored quest shows its latest state.
       if (e.data.title !== undefined) q.title = e.data.title;
+      if (q.kind === "jdi") break; // only the title of a JDI can change
       // null removes a date; a missing field leaves it unchanged.
       if (e.data.due !== undefined) q.due = dateOrNull(e.data.due);
       if (e.data.scheduled !== undefined) q.scheduled = dateOrNull(e.data.scheduled);
       if (e.data.after !== undefined && q.campaign) {
         q.after = typeof e.data.after === "string" && e.data.after ? e.data.after : null;
       }
-      if (q.kind === "jdi") break; // difficulty and attribute are fixed for JDIs
       // Changing difficulty or attribute later does not move XP already granted.
       if (e.data.difficulty !== undefined) q.difficulty = e.data.difficulty;
       if (isAttribute(e.data.attribute)) q.attribute = e.data.attribute;

@@ -166,7 +166,7 @@ export class AppService {
     return id;
   }
 
-  /** JDIs are always trivial and have no attribute; dates can be added when editing. */
+  /** JDIs are always trivial and have no attribute and no dates. */
   async createJdi(title: string): Promise<string | null> {
     const trimmed = title.trim();
     if (!trimmed) return null;
@@ -182,8 +182,8 @@ export class AppService {
   async update(id: string, changes: Partial<QuestFields>): Promise<void> {
     const current = this.state().quests.get(id);
     if (!current) return;
-    // JDIs: title and dates can change, difficulty and attribute cannot
-    if (current.kind === "jdi") changes = { title: changes.title, due: changes.due, scheduled: changes.scheduled };
+    // JDIs: only the title can change
+    if (current.kind === "jdi") changes = { title: changes.title };
     const diff: Partial<QuestFields> = {};
     if (changes.title !== undefined) {
       const title = changes.title.trim();

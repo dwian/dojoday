@@ -230,7 +230,7 @@ export const de = {
   "settings.salutationHeading": "Anrede",
   "settings.displayHeading": "Anzeige",
   "settings.displayHint": "Gilt nur für dieses Gerät.",
-  "settings.hideScheduled": "Geplante Quests und JDIs bis zum geplanten Datum ausblenden",
+  "settings.hideScheduled": "Geplante Quests bis zum geplanten Datum ausblenden",
   "settings.resetHeading": "Zurücksetzen",
   "settings.resetHint": "Neu anfangen: XP und Streaks auf null, ausgewählte Einträge behalten.",
   "settings.resetLink": "Zurücksetzen …",
@@ -331,7 +331,7 @@ export const de = {
 
   "calendar.heading": "Kalender",
   "calendar.intro":
-    "DojoDay trägt Quests und JDIs mit Termin in einen bestehenden Kalender ein (CalDAV, etwa Nextcloud oder Baïkal). Verschieben, Umbenennen, Löschen und Absagen im Kalender werden übernommen. Abgeglichen wird beim Öffnen der App und auf Wunsch.",
+    "DojoDay trägt Quests mit Termin in einen bestehenden Kalender ein (CalDAV, etwa Nextcloud oder Baïkal). Verschieben, Umbenennen, Löschen und Absagen im Kalender werden übernommen. Abgeglichen wird beim Öffnen der App und auf Wunsch.",
   "calendar.plaintext":
     "Kalendereinträge liegen auf dem Kalenderserver unverschlüsselt vor, anders als die Daten der Synchronisation.",
   "calendar.field.url": "Adresse des Kalenderservers",

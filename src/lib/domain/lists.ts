@@ -14,7 +14,7 @@ export const DONE_PREVIEW = 5;
 
 /**
  * Open quests or JDIs that can be worked on (campaign quests only once unlocked), sorted by due
- * date. Used by the JDI and quest sections of the start page. With `hideScheduled`, entries
+ * date (JDIs have none). Used by the JDI and quest sections of the start page. With `hideScheduled`, entries
  * scheduled for a later day are left out and counted in `hidden`.
  */
 export function openEntries(

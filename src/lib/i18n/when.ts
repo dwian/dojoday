@@ -12,7 +12,7 @@ export function whenText(value: string, today: string, t: Translate): string {
   return p.time ? `${day} ${p.time}` : day;
 }
 
-/** Part of the date info below a quest or JDI */
+/** Part of the date info below a quest */
 export interface DatePart {
   text: string;
   overdue: boolean;

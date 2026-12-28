@@ -5,7 +5,7 @@
 
 const HIDE_SCHEDULED_KEY = "dojoday.hideScheduled";
 
-/** Hide quests and JDIs until their scheduled day (default: no). */
+/** Hide quests until their scheduled day (default: no). */
 export function loadHideScheduled(): boolean {
   try {
     return localStorage.getItem(HIDE_SCHEDULED_KEY) === "1";

@@ -316,6 +316,17 @@ describe("projectQuests", () => {
       expect(state.totalXp).toBe(10);
     });
 
+    it("have no dates, even if older app versions stored some", () => {
+      const a = new Device("a", 1000);
+      const state = projectQuests([
+        a.emit("quest.created", J, { title: "J", difficulty: "trivial", kind: "jdi", due: "2027-01-08" }),
+        a.emit("quest.updated", J, { scheduled: "2027-01-07T09:00" }),
+      ]);
+      const q = state.quests.get(J)!;
+      expect(q.due).toBeNull();
+      expect(q.scheduled).toBeNull();
+    });
+
     it("are not affected by the attribute lock", () => {
       const a = new Device("a", 1000);
       const events = [];

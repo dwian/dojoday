@@ -50,15 +50,14 @@ async function setup() {
 }
 
 describe("calendar sync", () => {
-  it("writes quests and JDIs with a date, nothing else", async () => {
+  it("writes quests with a date, nothing else", async () => {
     const { app, cal, run } = await setup();
     const q = await app.create({ title: "Taxes", difficulty: "normal", due: "2027-03-01" });
     await app.create({ title: "No date", difficulty: "easy" });
-    const jdi = (await app.createJdi("Short"))!;
-    await app.update(jdi, { scheduled: "2027-02-01T09:00" });
+    await app.createJdi("Short");
     const r = await run();
-    expect(r.written).toBe(2);
-    expect([...cal.items.keys()].sort()).toEqual([itemName(q), itemName(jdi)].sort());
+    expect(r.written).toBe(1);
+    expect([...cal.items.keys()]).toEqual([itemName(q)]);
     // A second run without changes writes nothing
     expect((await run()).written).toBe(0);
   });

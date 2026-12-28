@@ -1,6 +1,6 @@
 /**
  * Mapping between quests and calendar entries (VEVENT), docs/Funktionen/Kalender.md.
- * One entry per quest or JDI with a date:
+ * One entry per quest with a date (JDIs have none):
  * - scheduled and due: from the scheduled to the due date,
  * - only one of them: on that date,
  * - without time all-day; a single date with time lasts 30 minutes,
