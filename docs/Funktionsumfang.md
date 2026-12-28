@@ -19,10 +19,10 @@ Die erste Version beschränkt sich auf den Kern der Spielmechanik und die Synchr
 | Windows | Installationspaket und Tests | 3 |
 | Kalenderschnittstelle | Optional über CalDAV, etwa mit Baïkal | 2 |
 | Unterpunkte zu Ritualen | Checkliste je Ausführung | 2 |
-| Belohnungen | Katalog selbst gewählter Belohnungen mit XP-Schwellen | 3 |
+| [Belohnungen](Funktionen/Belohnungen.md) | Selbst gewählte Belohnungen für Stufen von Charakter und Attributen und für Kampagnen | erste Veröffentlichung |
 | Health-Seite | Vitalwerte erfassen und als Verlauf anzeigen | 3 |
 | LLM-Modul | Optional: Anthropic, OpenAI, Ollama, eigene Anbieter | 3 |
-| Weitere Ideen | Ort einer Quest, Dauer und Zeitauswertung (mit optionalem Pomodoro-Timer), nachladbare Module, Auswertung der Streaks, Abgleich mit einem Obsidian-Vault | nach der ersten Veröffentlichung |
+| Weitere Ideen | Streak-Meilensteine als Belohnung, Belohnungen mit ausgegebenen XP, Ort einer Quest, Dauer und Zeitauswertung (mit optionalem Pomodoro-Timer), nachladbare Module, Auswertung der Streaks, Abgleich mit einem Obsidian-Vault | nach der ersten Veröffentlichung |
 
 Die Kalenderschnittstelle ist von der [Synchronisation](Technik/Synchronisation.md) getrennt und standardmäßig ausgeschaltet. Kalendereinträge liegen auf dem Server lesbar vor; die App weist beim Einrichten darauf hin. Einzelheiten unter [Kalender](Funktionen/Kalender.md).
 
@@ -35,6 +35,8 @@ Die erste Veröffentlichung umfasst die Stufen 1 und 2 und zusätzlich:
 - [Heute](Funktionen/Heute.md) mit der Wahl der Seite beim Start.
 - Erledigte ausblenden: Heute Erledigtes verschwindet aus den Listen, die Anzahl steht neben der Überschrift; die vollständige Liste bleibt über „Erledigt“ erreichbar.
 - Kampagne in der Kurzinfo: Der Name der Kampagne steht in der Infozeile ihrer Quests, bei der Wolkentor-Kampagne mit dem Krönchen davor. Der Titel erscheint in der Farbe der Kampagne, mit eigenen Schriftfarben je Anzeigemodus (Kontrast mindestens 4,5:1). Der Punkt vor dem Titel entfällt; der Platz bleibt frei für spätere Markierungen, etwa für Quests mit [Verweis auf eine Notiz](Ideen.md#notizen-in-anderen-apps).
+- [Belohnungen](Funktionen/Belohnungen.md) für Stufen von Charakter und Attributen und für abgeschlossene Kampagnen, in einem gemeinsamen Dialog; gesperrt nach drei versäumten Lagerfeuern.
+- Kampagnen geplant oder aktiv: beliebig viele geplante, höchstens fünf aktive (die Wolkentor-Kampagne und vier weitere).
 - Kennwort der Synchronisation ändern.
 - „Überfällig“ nicht nur über die Farbe erkennbar.
 - Sprachen: Deutsch und Englisch. Englisch zuerst, weil es zeigt, ob die Übersetzung sauber funktioniert, und weil es Entwicklerinnen und Entwickler als Nutzende erreicht. FR, ES und PT folgen danach.

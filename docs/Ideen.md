@@ -9,6 +9,20 @@ Erst einmal eine kurze Beschreibung der Ideen, unten kommt dann der technische K
 
 Für den aktuellen Tag erledigte Rituale können auf der Hauptseite ausgeblendet werden. Aktuell werden alle Erledigten nach unten geordnet und geben einen Rattenschwanz, den wahrscheinlich niemand braucht. Stattdessen könnte die Anzahl der heute erledigten Quests rechts neben der Überschrift stehen (vllt. zusammen mit einem Daumen-hoch-Symbol in Orange). Alle früher erledigten Quests verschwinden einfach in eine extra Ansicht - wenn man mal sehen will, womit man so seine Zeit verbringt. Das Gleiche könnte man auch bei Ritualen und JDIs tun.
 
+## Streak-Meilensteine als Belohnung
+
+Eine [Belohnung](Funktionen/Belohnungen.md) könnte auch an den Streak eines Rituals gebunden sein,
+etwa „Kinoabend, wenn Meditation einen Streak von 30 erreicht“. Sie ist ein Meilenstein, kein
+Bezahlen mit Streak-Punkten: Rituale bringen schon XP und den Streak-Faktor, ein eigenes Konto mit
+Punkten wäre ein weiteres Bezahlsystem und ginge beim Reißen des Streaks verloren.
+
+## Belohnungen mit ausgegebenen XP
+
+Als Alternative zu den Schwellen könnten Belohnungen XP aus einem Guthaben kosten, wie im
+Obsidian-Plugin. Das hat mit Geduld und Sparen zu tun, ist aber in der Grundhaltung ein
+Bezahlsystem. Es würde, wenn überhaupt, bei der Einrichtung zur Wahl gestellt und ließe sich nur
+durch Zurücksetzen der App wieder ändern; die Empfehlung bliebe bei den Schwellen.
+
 ## Ort einer Quest
 
 Eine Quest könnte ein optionales Ortsfeld bekommen, das auch an den Kalender übergeben werden kann (CalDAV `LOCATION`).
@@ -21,7 +35,7 @@ Damit man nicht jeden Verweis von Hand eintragen muss, legt man in den Einstellu
 
 ## Dauer und Zeitauswertung 1
 
-Quests, JDIs und Rituale könnten optional ein Feld dafür bekommen, was man so glaubt, wie lange man dafür braucht (geschätzte Dauer). Daraus ergibt sich der Aufwand einer Kampagne (gesamt, erledigt, ausstehend); im Kalender ersetzt sie die feste Dauer von 30 Minuten für Termine mit Uhrzeit. 
+Quests, JDIs und Rituale könnten optional ein Feld dafür bekommen, was man so glaubt, wie lange man dafür braucht (geschätzte Dauer). Daraus ergibt sich der Aufwand einer Kampagne (gesamt, erledigt, ausstehend); im Kalender ersetzt sie die feste Dauer von 30 Minuten für Termine mit Uhrzeit. Ist eine Kampagne schon ein gutes Stück erledigt und hat noch keine [Belohnung](Funktionen/Belohnungen.md), weist die App darauf hin.
 
 ## Dauer und Zeitauswertung 2 (zuschaltbar)
 

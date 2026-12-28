@@ -39,7 +39,8 @@ Vor der Umsetzung zu klären:
 
 - Wie die Supervision beginnt (Hinweis zur gewählten Zeit, eigener Knopf) und ob sie eine eigene
   Ansicht ist oder ein Zustand der Seite Heute.
-- Ob die Zeiten der Supervision je Gerät gelten oder abgeglichen werden.
+- Ob die Zeiten der Supervision je Gerät gelten oder abgeglichen werden. Entschieden: abgeglichen,
+  wegen der Sperre der [Belohnungen](Belohnungen.md#sperre-durch-versäumte-lagerfeuer).
 - Ob Überfällige auf der Hauptseite immer sichtbar bleiben.
 
 ## Sortierung

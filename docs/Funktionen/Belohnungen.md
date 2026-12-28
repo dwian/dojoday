@@ -1,9 +1,63 @@
 # Belohnungen
 
-Stufe 3.
+Erste Veröffentlichung.
 
-**Belohnungen (Stufe 3)**
+Belohnungen wählt man selbst, etwa „Kinoabend“ oder „neues Buch“. Die App sagt, wann man sie sich
+verdient hat; einlösen muss man sie selbst.
 
-- Unabhängig von der Belohnung einer Kampagne. Vorbild ist das Plugin: Ein Katalog selbst gewählter Belohnungen, jede mit einer XP-Schwelle für den Charakter oder für ein Attribut.
-- Ist die Schwelle erreicht, kann die Belohnung eingelöst werden, auch wiederholt. Belohnungen eines Attributs sind gesperrt, solange es gegenüber einem anderen Attribut um 5 oder mehr Stufen vorn liegt (wie die Sperre der [Attribute](Attribute.md)).
-- Einzelheiten werden vor der Umsetzung abgestimmt.
+## Eine Belohnung
+
+- Titel.
+- Ziel und Bedingung:
+  - **Charakter:** erreicht eine bestimmte Stufe.
+  - **[Attribut](Attribute.md):** erreicht eine bestimmte Stufe.
+  - **[Kampagne](Kampagnen.md):** ist abgeschlossen.
+- Einmalig oder wiederkehrend (Charakter und Attribut): „alle N Stufen“. Weil höhere Stufen mehr XP
+  brauchen, kommen wiederkehrende Belohnungen mit der Zeit seltener.
+- Belohnungen kosten nichts. XP bleiben Fortschritt und werden keine Währung (zur Alternative siehe
+  [Belohnungen mit ausgegebenen XP](../Ideen.md#belohnungen-mit-ausgegebenen-xp)).
+
+## Ablauf
+
+- Ist die Bedingung erfüllt, ist die Belohnung **bereit**, auch wenn sie das beim Anlegen schon
+  ist.
+- **Einlösen** ist ein eigener Schritt mit dem Knopf „Eingelöst“. Eine wiederkehrende Belohnung ist
+  danach bis zur nächsten Schwelle gesperrt.
+- Belohnungen eines Attributs sind gesperrt, solange das Attribut gesperrt ist (fünf Stufen vor dem
+  niedrigsten). Belohnungen anderer Ziele betrifft das nicht.
+
+## Oberfläche
+
+- Eigene Seite „Belohnungen“, erreichbar über die Charakterkarte: Anlegen, Bearbeiten, Löschen und
+  der Stand je Belohnung (bereit, noch N Stufen, eingelöst).
+- Alle Belohnungen, auch die der Kampagnen, werden in diesem einen Dialog angelegt. Das
+  Kampagnenformular hat kein eigenes Feld mehr dafür. Beim Aktivsetzen einer Kampagne öffnet sich
+  der Dialog mit der Kampagne vorbelegt; eine Belohnung ist dort möglich, aber nicht Pflicht.
+- Bereite Belohnungen: ein Hinweis auf der Hauptseite. Auf [Heute](Heute.md) erscheint nur ein
+  Pokal oben rechts.
+
+## Sperre durch versäumte Lagerfeuer
+
+- Ein Lagerfeuer ([Supervision](Heute.md#überfällige-einträge)) gilt als **erledigt**, wenn am
+  Ende seines Zeitraums keine Quest mehr überfällig ist, sonst als **versäumt**.
+- Drei versäumte Lagerfeuer **in Folge** sperren die Seite „Belohnungen“: Sie ist ausgegraut,
+  ausnahmslos mit allen Belohnungen, und darüber liegt der Hinweis, dass erst eine Rast am
+  Lagerfeuer nötig ist. Ein bereiter Pokal auf Heute und der Hinweis auf der Hauptseite entfallen,
+  solange die Sperre gilt.
+- Ein erledigtes Lagerfeuer hebt die Sperre auf. Das geht auch außerhalb der Zeiten über „Jetzt
+  durchsehen“: Sobald nichts mehr überfällig ist, gilt das Lagerfeuer als erledigt.
+- Wer „Immer anzeigen“ gewählt hat, hat keine Lagerfeuer und kann nicht gesperrt werden.
+- Die Zeiten der Lagerfeuer und die Wahl zwischen „Immer anzeigen“ und „Nur am Lagerfeuer“ werden
+  abgeglichen und gelten auf allen Geräten (bisher je Gerät im localStorage). Ob ein Lagerfeuer
+  erledigt war, wird aus den Ereignissen berechnet: Stand der Quests am Ende des Zeitraums. Auch
+  ein Lagerfeuer von Hand braucht kein eigenes Ereignis: Überfällige verschwinden nur durch
+  Ereignisse (erledigt, neu geplant, gelöscht), der Zeitpunkt steht also fest. So kommen alle
+  Geräte zum selben Ergebnis.
+
+## Technik
+
+- Ereignisse `reward.created`, `reward.updated`, `reward.deleted`, `reward.claimed`; neue
+  Schemaversion.
+- Ob eine Belohnung bereit ist, wird wie XP aus den Ereignissen berechnet.
+- Die bisherige Belohnung einer Kampagne (Freitext, `campaign.rewardClaimed`) wird verworfen; es
+  gibt noch keine Nutzerdaten, die erhalten bleiben müssten.
