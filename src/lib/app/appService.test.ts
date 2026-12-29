@@ -315,18 +315,18 @@ describe("AppService", () => {
   describe("campaigns", () => {
     it("creates a campaign and quests with predecessor", async () => {
       const s = await AppService.open(new InMemoryEventStore());
-      const c = (await s.createCampaign({ title: " Move ", color: "teal", reward: " Food " }))!;
+      const c = (await s.createCampaign({ title: " Move ", color: "teal" }))!;
       const a = (await s.createCampaignQuest(c, { title: "Boxes", difficulty: "easy", attribute: "body" }, null))!;
       const b = (await s.createCampaignQuest(c, { title: "Pack", difficulty: "normal", attribute: "body" }, a))!;
       const st = s.state();
-      expect(st.campaigns.get(c)).toMatchObject({ title: "Move", reward: "Food" });
+      expect(st.campaigns.get(c)).toMatchObject({ title: "Move", active: false });
       expect(st.quests.get(b)).toMatchObject({ campaign: c, after: a });
     });
 
     it("rejects a predecessor that would form a cycle", async () => {
       const store = new InMemoryEventStore();
       const s = await AppService.open(store);
-      const c = (await s.createCampaign({ title: "K", color: "red", reward: "" }))!;
+      const c = (await s.createCampaign({ title: "K", color: "red" }))!;
       const a = (await s.createCampaignQuest(c, { title: "A", difficulty: "easy", attribute: "mind" }, null))!;
       const b = (await s.createCampaignQuest(c, { title: "B", difficulty: "easy", attribute: "mind" }, a))!;
       await s.setPredecessor(a, b);
@@ -335,14 +335,38 @@ describe("AppService", () => {
       expect(s.state().quests.get(b)!.after).toBeNull();
     });
 
-    it("limits running campaigns to four besides the Cloud Gate campaign", async () => {
+    it("creates planned campaigns, whose quests cannot be completed yet", async () => {
       const s = await AppService.open(new InMemoryEventStore());
-      const make = (title: string, skygate = false) => s.createCampaign({ title, color: "red", reward: "" }, skygate);
+      const c = (await s.createCampaign({ title: "Later", color: "red" }))!;
+      const q = (await s.createCampaignQuest(c, { title: "Q", difficulty: "easy", attribute: "mind" }, null))!;
+      expect(s.state().campaigns.get(c)?.active).toBe(false);
+      await expect(s.complete(q)).rejects.toMatchObject({ code: "campaignPlanned" });
+      await expect(s.setSkygate(c)).rejects.toMatchObject({ code: "campaignNotActive" });
+      const empty = (await s.createCampaign({ title: "Empty", color: "red" }))!;
+      await expect(s.activateCampaign(empty)).rejects.toMatchObject({ code: "campaignEmpty" });
+      await s.activateCampaign(c);
+      await s.complete(q);
+      expect(s.state().quests.get(q)?.completedAt).not.toBeNull();
+    });
+
+    it("limits active campaigns to four besides the Cloud Gate campaign", async () => {
+      const s = await AppService.open(new InMemoryEventStore());
+      const make = async (title: string, skygate = false) => {
+        const id = (await s.createCampaign({ title, color: "red" }))!;
+        await s.createCampaignQuest(id, { title: "Q", difficulty: "easy", attribute: "mind" }, null);
+        await s.activateCampaign(id, skygate);
+        return id;
+      };
       const ids = [];
-      for (const n of ["1", "2", "3", "4"]) ids.push((await make(n))!);
-      await expect(make("5")).rejects.toMatchObject({ code: "campaignLimit" });
-      const sky = (await make("Cloud Gate", true))!;
+      for (const n of ["1", "2", "3", "4"]) ids.push(await make(n));
+      // Any number of planned campaigns
+      const planned = (await s.createCampaign({ title: "5", color: "red" }))!;
+      await s.createCampaignQuest(planned, { title: "Q", difficulty: "easy", attribute: "mind" }, null);
+      await expect(s.activateCampaign(planned)).rejects.toMatchObject({ code: "campaignLimit" });
+      const sky = await make("Cloud Gate", true);
       expect(s.state().profile.skygate).toBe(sky);
+      // A sixth one cannot come in as skygate: the previous skygate would be the fifth regular one
+      await expect(s.activateCampaign(planned, true)).rejects.toMatchObject({ code: "campaignLimit" });
       // Giving up the skygate would make it the fifth regular campaign
       await expect(s.setSkygate(null)).rejects.toMatchObject({ code: "campaignLimit" });
       // Moving it to one of the four works: still four regular ones
@@ -350,30 +374,78 @@ describe("AppService", () => {
       expect(s.state().profile.skygate).toBe(ids[0]);
     });
 
-    it("checks the limit when restoring and reopening", async () => {
+    it("checks the limit when restoring, and keeps completed campaigns unchanged", async () => {
       const s = await AppService.open(new InMemoryEventStore());
-      const make = (title: string) => s.createCampaign({ title, color: "red", reward: "" });
-      const first = (await make("1"))!;
-      const q = (await s.createCampaignQuest(first, { title: "Q", difficulty: "easy", attribute: "mind" }, null))!;
+      const quest = (c: string) => s.createCampaignQuest(c, { title: "Q", difficulty: "easy", attribute: "mind" }, null);
+      const make = async (title: string) => {
+        const id = (await s.createCampaign({ title, color: "red" }))!;
+        await quest(id);
+        await s.activateCampaign(id);
+        return id;
+      };
+      const first = (await s.createCampaign({ title: "1", color: "red" }))!;
+      const q = (await quest(first))!;
+      await s.activateCampaign(first);
       await s.complete(q); // completed, no longer running
-      const gone = (await make("gone"))!;
+      const gone = await make("gone");
       await s.deleteCampaign(gone);
       for (const n of ["2", "3", "4", "5"]) await make(n);
       await expect(s.restoreCampaign(gone)).rejects.toMatchObject({ code: "campaignLimit" });
       await expect(
         s.createCampaignQuest(first, { title: "New", difficulty: "easy", attribute: "mind" }, null),
-      ).rejects.toMatchObject({ code: "campaignLimit" });
+      ).rejects.toMatchObject({ code: "campaignCompleted" });
+      await expect(s.updateCampaign(first, { title: "Other" })).rejects.toMatchObject({ code: "campaignCompleted" });
+      await expect(s.update(q, { title: "Other" })).rejects.toMatchObject({ code: "campaignCompleted" });
     });
 
-    it("sets the Cloud Gate campaign and confirms the reward only once", async () => {
-      const store = new InMemoryEventStore();
-      const s = await AppService.open(store);
-      const c = (await s.createCampaign({ title: "Cloud Gate", color: "yellow", reward: "Trip" }))!;
+    it("offers no completed quest as predecessor", async () => {
+      const s = await AppService.open(new InMemoryEventStore());
+      const c = (await s.createCampaign({ title: "K", color: "red" }))!;
+      const a = (await s.createCampaignQuest(c, { title: "A", difficulty: "easy", attribute: "mind" }, null))!;
+      const b = (await s.createCampaignQuest(c, { title: "B", difficulty: "easy", attribute: "mind" }, null))!;
+      await s.activateCampaign(c);
+      await s.complete(a);
+      await s.setPredecessor(b, a);
+      expect(s.state().quests.get(b)!.after).toBeNull();
+      const n = (await s.createCampaignQuest(c, { title: "N", difficulty: "easy", attribute: "mind" }, a))!;
+      expect(s.state().quests.get(n)!.after).toBeNull();
+    });
+
+    it("sets the Cloud Gate campaign", async () => {
+      const s = await AppService.open(new InMemoryEventStore());
+      const c = (await s.createCampaign({ title: "Cloud Gate", color: "yellow" }))!;
+      await s.createCampaignQuest(c, { title: "Q", difficulty: "easy", attribute: "mind" }, null);
+      await s.activateCampaign(c);
       await s.setSkygate(c);
       expect(s.state().profile.skygate).toBe(c);
-      await s.claimCampaignReward(c);
-      await s.claimCampaignReward(c);
-      expect((await store.load()).events.filter((e) => e.type === "campaign.rewardClaimed")).toHaveLength(1);
+    });
+  });
+
+  describe("rewards", () => {
+    it("claims a campaign reward once the campaign is completed, only once", async () => {
+      const store = new InMemoryEventStore();
+      const s = await AppService.open(store);
+      const c = (await s.createCampaign({ title: "Move", color: "teal" }))!;
+      const q = (await s.createCampaignQuest(c, { title: "Q", difficulty: "easy", attribute: "mind" }, null))!;
+      await s.activateCampaign(c);
+      const r = (await s.createReward({ title: " Eat out ", target: "campaign", campaign: c, level: 1, every: null }))!;
+      expect(s.state().rewards.get(r)?.title).toBe("Eat out");
+      await s.claimReward(r); // not ready yet
+      await s.complete(q);
+      await s.claimReward(r);
+      await s.claimReward(r);
+      expect((await store.load()).events.filter((e) => e.type === "reward.claimed")).toHaveLength(1);
+    });
+
+    it("rejects invalid levels and changes only level and recurrence of level rewards", async () => {
+      const s = await AppService.open(new InMemoryEventStore());
+      expect(await s.createReward({ title: "X", target: "character", level: 0, every: null })).toBeNull();
+      expect(await s.createReward({ title: "X", target: "attribute", level: 2, every: null })).toBeNull();
+      const r = (await s.createReward({ title: "Book", target: "attribute", attribute: "knowledge", level: 2, every: null }))!;
+      await s.updateReward(r, { level: 3, every: 2 });
+      expect(s.state().rewards.get(r)).toMatchObject({ attribute: "knowledge", level: 3, every: 2 });
+      await s.updateReward(r, { every: null });
+      expect(s.state().rewards.get(r)?.every).toBeNull();
     });
   });
 

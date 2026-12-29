@@ -125,10 +125,11 @@ describe("calendar sync", () => {
 
   it("shows locked campaign quests only once unlocked", async () => {
     const { app, cal, run } = await setup();
-    const c = (await app.createCampaign({ title: "K", color: "red", reward: "" }))!;
+    const c = (await app.createCampaign({ title: "K", color: "red" }))!;
     const fields = { difficulty: "easy" as const, attribute: "mind" as const, due: "2027-03-01" };
     const first = (await app.createCampaignQuest(c, { title: "Before", ...fields }, null))!;
     const second = (await app.createCampaignQuest(c, { title: "Then", ...fields }, first))!;
+    await app.activateCampaign(c);
     await run();
     expect(cal.items.has(itemName(second))).toBe(false);
     await app.complete(first);

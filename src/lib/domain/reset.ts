@@ -39,7 +39,7 @@ export function applyReset(data: EventPayloads["game.reset"], g: ResetTarget): v
 
   // Campaigns: deleted, completed and deselected ones are dropped (state before removing quests)
   for (const c of g.campaigns.values()) {
-    if (c.deleted || campaignStatus(c.id, g.quests) === "completed") removedCampaigns.add(c.id);
+    if (c.deleted || campaignStatus(c, g.quests) === "completed") removedCampaigns.add(c.id);
   }
   // Series: ended and deselected ones are dropped
   for (const t of g.templates.values()) if (t.ended) removedTemplates.add(t.id);
@@ -129,7 +129,7 @@ export function resetCandidates(s: CandidateSource): ResetCandidates {
       .sort(byTitle),
     templates: [...s.templates.values()].filter((t) => !t.ended).map(({ id, title }) => ({ id, title })).sort(byTitle),
     campaigns: [...s.campaigns.values()]
-      .filter((c) => !c.deleted && campaignStatus(c.id, s.quests) === "open")
+      .filter((c) => !c.deleted && campaignStatus(c, s.quests) !== "completed")
       .map((c) => ({ id: c.id, title: c.title, openQuests: open.filter((q) => q.campaign === c.id).length }))
       .sort(byTitle),
   };

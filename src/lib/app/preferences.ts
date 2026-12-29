@@ -3,7 +3,8 @@
  * its own file (displayMode.ts) because it is applied before the app loads.
  */
 
-import type { OverdueMode, SupervisionWindow } from "../domain/today";
+import type { OverdueSettings } from "../domain/events";
+import { overdueSettings } from "../domain/profile";
 
 const HIDE_SCHEDULED_KEY = "dojoday.hideScheduled";
 
@@ -51,44 +52,17 @@ export function saveStartPage(page: StartPage): void {
 
 const OVERDUE_KEY = "dojoday.overdue";
 
-/** Overdue entries on the "Today" page and the supervision windows (see domain/today.ts). */
-export interface OverduePreference {
-  mode: OverdueMode;
-  windows: SupervisionWindow[];
-}
-
-/** Offered when supervision is chosen for the first time: every morning, half an hour. */
-export const DEFAULT_SUPERVISION_WINDOW: SupervisionWindow = { days: [0, 1, 2, 3, 4, 5, 6], start: "08:00", minutes: 30 };
-
-function validWindow(w: unknown): w is SupervisionWindow {
-  if (typeof w !== "object" || w === null) return false;
-  const r = w as Record<string, unknown>;
-  return (
-    Array.isArray(r.days) &&
-    r.days.every((d) => Number.isInteger(d) && d >= 0 && d <= 6) &&
-    typeof r.start === "string" &&
-    /^([01]\d|2[0-3]):[0-5]\d$/.test(r.start) &&
-    typeof r.minutes === "number" &&
-    r.minutes > 0
-  );
-}
-
-export function loadOverdue(): OverduePreference {
+/**
+ * Supervision settings stored per device by earlier versions; returned once and removed, so
+ * the session can move them into the synced profile.
+ */
+export function takeLegacyOverdue(): OverdueSettings | null {
   try {
-    const raw = JSON.parse(localStorage.getItem(OVERDUE_KEY) ?? "null") as Partial<OverduePreference> | null;
-    if (raw && (raw.mode === "show" || raw.mode === "supervision")) {
-      return { mode: raw.mode, windows: Array.isArray(raw.windows) ? raw.windows.filter(validWindow) : [] };
-    }
+    const raw = localStorage.getItem(OVERDUE_KEY);
+    if (raw === null) return null;
+    localStorage.removeItem(OVERDUE_KEY);
+    return overdueSettings(JSON.parse(raw));
   } catch {
-    // Unreadable or missing: defaults
-  }
-  return { mode: "show", windows: [] };
-}
-
-export function saveOverdue(pref: OverduePreference): void {
-  try {
-    localStorage.setItem(OVERDUE_KEY, JSON.stringify(pref));
-  } catch {
-    // Without storage the choice lasts until the app restarts.
+    return null;
   }
 }

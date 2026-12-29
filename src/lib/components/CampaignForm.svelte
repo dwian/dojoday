@@ -1,5 +1,6 @@
 <script lang="ts">
-  // Form for new and edited campaigns on the campaign page: title, color, reward, skygate.
+  // Form for new and edited campaigns on the campaign page: title, color, skygate. Rewards are
+  // chosen on the rewards page.
   import { session } from "../app/session.svelte";
   import { CAMPAIGN_COLORS, type CampaignColor, type CampaignFields } from "../domain/events";
   import type { MessageKey } from "../i18n/de";
@@ -7,11 +8,13 @@
 
   interface Props {
     initial?: CampaignFields & { skygate: boolean };
+    /** Offer the skygate checkbox (active campaigns only) */
+    skygateChoice?: boolean;
     submitLabel: string;
     onsubmit: (fields: CampaignFields & { skygate: boolean }) => void | Promise<void>;
     oncancel: () => void;
   }
-  let { initial, submitLabel, onsubmit, oncancel }: Props = $props();
+  let { initial, skygateChoice = false, submitLabel, onsubmit, oncancel }: Props = $props();
 
   const t = $derived(session.t);
 
@@ -21,14 +24,12 @@
   // svelte-ignore state_referenced_locally
   let color: CampaignColor = $state(initial?.color ?? "blue");
   // svelte-ignore state_referenced_locally
-  let reward = $state(initial?.reward ?? "");
-  // svelte-ignore state_referenced_locally
   let skygate = $state(initial?.skygate ?? false);
 
   async function submit(event: Event) {
     event.preventDefault();
     if (!title.trim()) return;
-    await onsubmit({ title: title.trim(), color, reward: reward.trim(), skygate });
+    await onsubmit({ title: title.trim(), color, skygate });
   }
 
   function keydown(event: KeyboardEvent) {
@@ -61,17 +62,13 @@
       </label>
     {/each}
   </fieldset>
-  <input
-    placeholder={t("campaign.rewardPlaceholder")}
-    aria-label={t("campaign.rewardLabel")}
-    onkeydown={keydown}
-    bind:value={reward}
-  />
-  <label class="skygate">
-    <input type="checkbox" bind:checked={skygate} />
-    {t("campaign.skygate")}
-  </label>
-  <p class="hint">{t("campaign.skygateHint")}</p>
+  {#if skygateChoice}
+    <label class="skygate">
+      <input type="checkbox" bind:checked={skygate} />
+      {t("campaign.skygate")}
+    </label>
+    <p class="hint">{t("campaign.skygateHint")}</p>
+  {/if}
 </form>
 
 <style>

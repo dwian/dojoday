@@ -11,7 +11,6 @@ import {
   isActionable,
   isUnlocked,
   predecessorOptions,
-  rewardPending,
 } from "./campaigns";
 
 /** A device whose clock advances one second per event. */
@@ -51,7 +50,7 @@ const unlockedIds = (d: ReturnType<typeof device>) => {
 describe("campaigns", () => {
   it("creates a campaign and the fields of its quests", () => {
     const s = setup().state();
-    expect(s.campaigns.get(C)).toMatchObject({ title: "Move", color: "green", reward: "Eat out", deleted: false });
+    expect(s.campaigns.get(C)).toMatchObject({ title: "Move", color: "green", deleted: false, active: true });
     expect(s.quests.get("B")).toMatchObject({ campaign: C, after: "A" });
   });
 
@@ -107,20 +106,47 @@ describe("campaigns", () => {
     expect(campaignQuests(C, s.quests).map((q) => q.id)).toEqual(["A", "B", "D", "C"]);
   });
 
-  it("finishes when all quests are completed; the reward waits to be claimed", () => {
+  it("finishes when all quests are completed", () => {
     const d = setup();
     for (const id of ["A", "B", "C", "D"]) d.emit("quest.completed", id, {});
     let s = d.state();
-    expect(campaignStatus(C, s.quests)).toBe("completed");
-    expect(rewardPending(s.campaigns.get(C)!, s.quests)).toBe(true);
-    d.emit("campaign.rewardClaimed", C, {});
+    expect(campaignStatus(s.campaigns.get(C)!, s.quests)).toBe("completed");
+    // A quest created offline on another device: campaign active again
+    d.emit("quest.created", "E", { title: "Party", difficulty: "easy", campaign: C });
     s = d.state();
-    expect(rewardPending(s.campaigns.get(C)!, s.quests)).toBe(false);
-    // New quest: campaign open again, reward stays claimed
-    d.emit("quest.created", "E", { title: "Party", difficulty: "easy", campaign: C, after: "C" });
+    expect(campaignStatus(s.campaigns.get(C)!, s.quests)).toBe("active");
+  });
+
+  it("shows no quests of a planned campaign until it is activated", () => {
+    const d = device();
+    d.emit("campaign.created", "p", { title: "Later", color: "red", reward: "", planned: true });
+    d.emit("quest.created", "Q", { title: "Q", difficulty: "easy", campaign: "p" });
+    expect(campaignStatus(d.state().campaigns.get("p")!, d.state().quests)).toBe("planned");
+    expect(unlockedIds(d)).toEqual([]);
+    d.emit("campaign.activated", "p", {});
+    expect(campaignStatus(d.state().campaigns.get("p")!, d.state().quests)).toBe("active");
+    expect(unlockedIds(d)).toEqual(["Q"]);
+  });
+
+  it("drops a predecessor that was completed before it was chosen (offline on another device)", () => {
+    const d = setup();
+    d.emit("quest.completed", "A", {});
+    // Chosen after A's completion (in HLC order): no predecessor
+    d.emit("quest.created", "late", { title: "Late", difficulty: "easy", campaign: C, after: "A" });
+    let s = d.state();
+    expect(campaignQuests(C, s.quests).find((q) => q.id === "late")).toBeDefined();
+    expect(predecessorOptions(C, s.quests).map((q) => q.id)).not.toContain("A");
+    // Chosen before B's completion: B stays its predecessor and the chain continues
+    d.emit("quest.created", "next", { title: "Next", difficulty: "easy", campaign: C, after: "B" });
+    d.emit("quest.completed", "B", {});
     s = d.state();
-    expect(campaignStatus(C, s.quests)).toBe("open");
-    expect(s.campaigns.get(C)!.rewardClaimedAt).not.toBeNull();
+    expect(s.quests.get("next")!.after).toBe("B");
+    expect(campaignQuests(C, s.quests).map((q) => q.id).indexOf("next")).toBeGreaterThan(
+      campaignQuests(C, s.quests).map((q) => q.id).indexOf("B"),
+    );
+    expect(campaignQuests(C, s.quests).map((q) => q.id).indexOf("late")).toBeLessThan(
+      campaignQuests(C, s.quests).map((q) => q.id).indexOf("B"),
+    );
   });
 
   it("hides the open quests of a deleted campaign and shows them after restoring", () => {
@@ -131,10 +157,10 @@ describe("campaigns", () => {
     expect(unlockedIds(d)).toEqual(["A"]);
   });
 
-  it("changes title, colour and reward", () => {
+  it("changes title and colour", () => {
     const d = setup();
-    d.emit("campaign.updated", C, { color: "purple", reward: "Cinema" });
-    expect(d.state().campaigns.get(C)).toMatchObject({ title: "Move", color: "purple", reward: "Cinema" });
+    d.emit("campaign.updated", C, { color: "purple", title: "Moving" });
+    expect(d.state().campaigns.get(C)).toMatchObject({ title: "Moving", color: "purple" });
   });
 
   it("lets a quest without campaign but with a due date lock", () => {

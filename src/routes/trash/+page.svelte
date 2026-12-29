@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Trash: deleted quests, JDIs, rituals and campaigns (with all their open quests). Entries can be
+  // Trash: deleted quests, JDIs, rituals, campaigns (with all their open quests) and rewards. Entries can be
   // restored; there is no permanent delete because events are immutable (docs/Technik/Ereignisse.md).
   import { session } from "../../lib/app/session.svelte";
   import IconButton from "../../lib/components/IconButton.svelte";
@@ -20,11 +20,20 @@
     ...[...view.campaigns.values()]
       .filter((c) => c.deleted)
       .map((c) => ({ id: c.id, title: c.title, label: t("campaign.label"), type: "campaign" as const })),
+    ...[...view.rewards.values()]
+      .filter((r) => r.deleted)
+      .map((r) => ({ id: r.id, title: r.title, label: t("reward.titleLabel"), type: "reward" as const })),
   ]);
 
-  async function restore(id: string, type: "quest" | "ritual" | "campaign") {
+  async function restore(id: string, type: "quest" | "ritual" | "campaign" | "reward") {
     error = await session.act((s) =>
-      type === "ritual" ? s.restoreRitual(id) : type === "campaign" ? s.restoreCampaign(id) : s.restore(id),
+      type === "ritual"
+        ? s.restoreRitual(id)
+        : type === "campaign"
+          ? s.restoreCampaign(id)
+          : type === "reward"
+            ? s.restoreReward(id)
+            : s.restore(id),
     );
   }
 </script>

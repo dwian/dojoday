@@ -11,7 +11,6 @@
   import QuestSection from "../lib/components/home/QuestSection.svelte";
   import RitualSection from "../lib/components/home/RitualSection.svelte";
   import PageNav from "../lib/components/home/PageNav.svelte";
-  import { rewardPending } from "../lib/domain/campaigns";
   import { DONE_PREVIEW, completedNewestFirst } from "../lib/domain/lists";
 
   const t = $derived(session.t);
@@ -29,8 +28,6 @@
   }
 
   const done = $derived(completedNewestFirst(view.quests.values()));
-  /** Completed campaigns whose reward waits to be claimed */
-  const pendingRewards = $derived([...view.campaigns.values()].filter((c) => rewardPending(c, view.quests)));
 </script>
 
 {#if view.profile.salutation !== null}
@@ -42,11 +39,6 @@
 
   <BackupNotice />
 
-  {#each pendingRewards as c (c.id)}
-    <p class="notice" role="status">
-      <a href={resolve(`/campaigns?c=${c.id}`)}>{t("campaign.rewardPending", { reward: c.reward })}</a>
-    </p>
-  {/each}
 
   <CharacterCard />
   <JdiSection {act} bind:editingId />

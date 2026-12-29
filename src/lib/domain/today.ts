@@ -9,14 +9,16 @@ import { parseHlc } from "./hlc";
 import type { Quest } from "./quests";
 import { ritualStatus, type Ritual } from "./rituals";
 import { dueSortKey, formatDateTime, isScheduledAhead, parseDateTime } from "./schedule";
+import type { OverdueSettings, SupervisionWindow } from "./events";
 
 /** Overdue entries: always on the page, or only during a supervision. */
-export type OverdueMode = "show" | "supervision";
+export type OverdueMode = OverdueSettings["mode"];
 
 export interface TodayContent {
   /**
-   * Quests due or scheduled today or earlier, not overdue (see `overdue`). A quest scheduled for a
-   * time today appears from that time on; the time of a due date does not matter here.
+   * Quests due or scheduled today or earlier, not overdue (see `overdue`), and all unlocked quests
+   * of active campaigns. A quest scheduled for a later time appears from that time on; the time of
+   * a due date does not matter here.
    */
   quests: Quest[];
   /** Quests due on an earlier day */
@@ -35,21 +37,26 @@ export function overdueSince(q: Pick<Quest, "due">, today: Day): boolean {
   return p !== null && p.day < today;
 }
 
-/** Due or scheduled today or on an earlier day, and not scheduled for a later time. */
+/**
+ * Due or scheduled today or on an earlier day, or an (unlocked, see `isActionable`) quest of a
+ * campaign; in every case not scheduled for a later time.
+ */
 function isForToday(q: Quest, today: Day, now: Date): boolean {
   const due = q.due ? parseDateTime(q.due) : null;
   const scheduled = q.scheduled ? parseDateTime(q.scheduled) : null;
-  if (!((due !== null && due.day <= today) || (scheduled !== null && scheduled.day <= today))) return false;
+  const dated = (due !== null && due.day <= today) || (scheduled !== null && scheduled.day <= today);
+  if (!dated && !q.campaign) return false;
   return overdueSince(q, today) || !(q.scheduled && isScheduledAhead(q.scheduled, now, today));
 }
 
 /**
  * Sort by remaining time until due: overdue and timed entries first, entries due later or only
- * scheduled after them (earliest scheduled first).
+ * scheduled after them (earliest scheduled first). Campaign quests without due date come last.
  */
 export function byRemainingTime(a: Quest, b: Quest): number {
-  const ka = `${dueSortKey(a.due)}|${dueSortKey(a.scheduled)}|${a.id}`;
-  const kb = `${dueSortKey(b.due)}|${dueSortKey(b.scheduled)}|${b.id}`;
+  const last = (q: Quest) => (q.campaign && !q.due ? 1 : 0);
+  const ka = `${last(a)}|${dueSortKey(a.due)}|${dueSortKey(a.scheduled)}|${a.id}`;
+  const kb = `${last(b)}|${dueSortKey(b.due)}|${dueSortKey(b.scheduled)}|${b.id}`;
   return ka < kb ? -1 : ka > kb ? 1 : 0;
 }
 
@@ -95,13 +102,7 @@ export function moveDue(due: string | null, today: Day, days: number): string {
   return formatDateTime(addDays(today, days), p?.time ?? null);
 }
 
-/** Weekly time window for a supervision. `days`: 0 = Monday … 6 = Sunday. */
-export interface SupervisionWindow {
-  days: number[];
-  /** "HH:MM", local time */
-  start: string;
-  minutes: number;
-}
+export type { SupervisionWindow };
 
 /** Monday-based weekday (0 = Monday). */
 function weekday(d: Date): number {

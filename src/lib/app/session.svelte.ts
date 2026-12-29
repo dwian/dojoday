@@ -13,6 +13,7 @@ import { SqliteEventStore } from "../storage/sqliteEventStore";
 import { de, type MessageKey } from "../i18n/de";
 import { createTranslator, type Translate } from "../i18n/translator";
 import * as setup from "../sync/setup";
+import { takeLegacyOverdue } from "./preferences";
 
 /** User action on the service, see `Session.act` */
 export type UserAction = (s: AppService) => Promise<unknown>;
@@ -45,6 +46,12 @@ class Session {
     return this.service?.today() ?? "";
   });
 
+  /** Rewards locked after missed supervisions; recomputed whenever the view is refreshed. */
+  rewardsLocked: boolean = $derived.by(() => {
+    void this.view;
+    return this.service?.rewardsLocked() ?? false;
+  });
+
   private opening: Promise<void> | null = null;
 
   init(): Promise<void> {
@@ -59,6 +66,9 @@ class Session {
       const service = await AppService.open(store);
       // Create missing occurrences (e.g. after a longer break or on a new day).
       await service.ensureRecurring();
+      // Supervision settings used to be stored per device; they are synced now.
+      const legacy = takeLegacyOverdue();
+      if (legacy && service.state().profile.overdue.mode === "show") await service.setOverdue(legacy);
       this.service = service;
       this.view = service.state();
       this.sync = new SyncController(service, store, () => this.refresh());

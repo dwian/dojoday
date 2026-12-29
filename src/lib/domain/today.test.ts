@@ -51,6 +51,18 @@ describe("todayContent", () => {
     expect(ids(d.content(new Date(2027, 0, 10, 19, 0)).quests)).toEqual(["dueEvening", "both", "evening"]);
   });
 
+  it("lists unlocked quests of active campaigns, those without due date last", () => {
+    const d = device();
+    d.emit("campaign.created", "c", { title: "Move", color: "red" });
+    d.emit("quest.created", "first", { title: "Boxes", difficulty: "easy", campaign: "c" });
+    d.emit("quest.created", "next", { title: "Pack", difficulty: "easy", campaign: "c", after: "first" });
+    d.emit("quest.created", "dated", { title: "Lease", difficulty: "easy", campaign: "c", due: "2027-02-01" });
+    d.emit("quest.created", "plain", { title: "Scheduled", difficulty: "easy", scheduled: TODAY });
+    d.emit("campaign.created", "p", { title: "Later", color: "blue", planned: true });
+    d.emit("quest.created", "planned", { title: "Planned", difficulty: "easy", campaign: "p" });
+    expect(ids(d.content().quests)).toEqual(["dated", "plain", "first"]);
+  });
+
   it("keeps quests due on earlier days apart as overdue", () => {
     const d = device();
     d.emit("quest.created", "old", { title: "Old", difficulty: "easy", due: "2027-01-02" });

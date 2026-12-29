@@ -1,7 +1,8 @@
 <script lang="ts">
-  // Settings of the "Today" page (per device): overdue quests and supervision windows.
+  // Settings of the "Today" page: overdue quests and supervision windows, synced to all devices
+  // (the missed supervisions lock the rewards everywhere).
   import { session } from "../app/session.svelte";
-  import { DEFAULT_SUPERVISION_WINDOW, loadOverdue, saveOverdue, type OverduePreference } from "../app/preferences";
+  import type { OverdueSettings, SupervisionWindow } from "../domain/events";
   import type { OverdueMode } from "../domain/today";
   import type { MessageKey } from "../i18n/de";
   import Icon from "./Icon.svelte";
@@ -12,10 +13,16 @@
   const DURATIONS = [15, 30, 60, 120];
   const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6];
 
-  let pref = $state<OverduePreference>(loadOverdue());
+  /** Offered when supervision is chosen for the first time: every morning, half an hour. */
+  const DEFAULT_SUPERVISION_WINDOW: SupervisionWindow = { days: [0, 1, 2, 3, 4, 5, 6], start: "08:00", minutes: 30 };
 
-  function save() {
-    saveOverdue($state.snapshot(pref));
+  // Copy of the synced settings; edited here, saved as a whole.
+  let pref = $state<OverdueSettings>(structuredClone(session.view!.profile.overdue));
+  let error = $state("");
+
+  async function save() {
+    const next = $state.snapshot(pref);
+    error = await session.act((s) => s.setOverdue(next));
   }
 
   function chooseMode(mode: OverdueMode) {
@@ -88,6 +95,9 @@
     >
   {/if}
   <p class="hint">{t("settings.overdueHint")}</p>
+  {#if error}
+    <p class="error" role="alert">{error}</p>
+  {/if}
 </section>
 
 <style>

@@ -77,8 +77,17 @@ erDiagram
         string id PK
         string title
         string color
-        string reward "Freitext"
-        bool rewardClaimed
+        bool active "geplant oder aktiv"
+        bool deleted
+    }
+    REWARD {
+        string id PK
+        string title
+        string target "character, attribute, campaign"
+        string attribute "nur Ziel Attribut"
+        string campaign FK "nur Ziel Kampagne"
+        int level "ab Stufe"
+        int every "wiederkehrend alle N Stufen oder null"
         bool deleted
     }
     QUEST {
@@ -129,6 +138,7 @@ erDiagram
 
     PROFILE |o--o| CAMPAIGN : "Wolkentor"
     CAMPAIGN ||--o{ QUEST : "enthält"
+    CAMPAIGN |o--o{ REWARD : "Belohnung"
     QUEST |o--o| QUEST : "after"
     RECURRING ||--o{ QUEST : "erzeugt Termine"
     RITUAL ||--o{ RITUAL_STEP : "Checkliste"
@@ -136,6 +146,7 @@ erDiagram
     EVENT }o--|| QUEST : "quest.*"
     EVENT }o--|| RITUAL : "ritual.*"
     EVENT }o--|| CAMPAIGN : "campaign.*"
+    EVENT }o--|| REWARD : "reward.*"
     EVENT }o--|| RECURRING : "recurring.*"
 ```
 
@@ -143,13 +154,22 @@ erDiagram
   festgelegt wird. [JDIs](../Funktionen/JDIs.md) sind immer „Trivial“ und haben weder Attribut
   noch Termine.
 - **Kampagnen:** `campaign` und `after` bilden eine Kette. Eine Quest wird freigeschaltet, wenn
-  ihr Vorgänger erledigt ist ([Kampagnen](../Funktionen/Kampagnen.md)).
+  ihr Vorgänger erledigt ist ([Kampagnen](../Funktionen/Kampagnen.md)). Ein Vorgänger, der laut
+  HLC schon erledigt war, als `after` gesetzt wurde, zählt nicht. Neue Kampagnen entstehen mit
+  `planned: true` und werden mit `campaign.activated` aktiv (Schemaversion 3); Kampagnen ohne das
+  Feld stammen aus früheren Versionen und gelten als aktiv. Die Freitext-Belohnung früherer
+  Versionen (`reward`, `campaign.rewardClaimed`) wird ignoriert.
+- **Belohnungen:** `reward.claimed` zählt die Einlösungen; ob eine Belohnung bereit ist, wird aus
+  Stufen bzw. dem Abschluss der Kampagne berechnet ([Belohnungen](../Funktionen/Belohnungen.md)).
+  Ein Zurücksetzen behält die Belohnungen, ihre Einlösungen beginnen von vorn.
 - **Wiederkehrende Quests:** `RECURRING` ist die Vorlage. Jeder Termin ist eine gewöhnliche Quest
   mit `template`, die erste hat die ID `<template>:1`. `recurring.skipped` überspringt einen
   Termin ([Wiederkehrende Quests](../Funktionen/Wiederkehrende-Quests.md)).
 - **Rituale:** Ausführungen sind kein eigenes Objekt, sondern die Ereignisse `ritual.performed`
   mit dem Ritual-Tag. Abgehakte Punkte der Checkliste (`ritual.stepChecked`) gelten nur für die
   laufende Ausführung.
+- **Profil:** `profile.updated` setzt Anrede, Wolkentor-Kampagne und (ab Schemaversion 3) die
+  Einstellung der Lagerfeuer `overdue` als Ganzes.
 - **Spielweite Ereignisse:** `game.reset` und `game.restored` beziehen sich auf die feste
   Entität `game`, `profile.updated` auf das Profil.
 - **Nur berechnet, nie gespeichert:** XP, Level, Attribut-XP, Streaks, Sperren der Attribute und
@@ -163,4 +183,6 @@ erDiagram
 | Dasselbe Feld geändert | Die spätere Änderung gilt, die frühere bleibt im Protokoll |
 | Dieselbe Quest mehrfach abgehakt | XP nur einmal |
 | Gelöscht und gleichzeitig bearbeitet | Löschen gilt, Wiederherstellung aus dem Papierkorb |
+| Vorgänger gewählt, der auf einem anderen Gerät schon erledigt war | Die Quest hat keinen Vorgänger |
+| Quest in einer Kampagne angelegt, die auf einem anderen Gerät abgeschlossen wurde | Die Kampagne ist wieder aktiv |
 | Ritual mehrfach ausgeführt | Jede Ausführung mit Zeitstempel zählt, wenn sie mindestens 60 Sekunden nach der zuletzt gezählten liegt |

@@ -1,12 +1,13 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   // Campaign page: choose a campaign from a select, below all its quests with predecessor and
-  // status. Campaigns and their quests are created and edited here.
+  // status. Campaigns and their quests are created and edited here, planned campaigns activated.
+  // Quests are completed on the main page and on "Today", not here.
   import { page } from "$app/state";
+  import { goto } from "$app/navigation";
   import { session, type UserAction } from "../../lib/app/session.svelte";
   import CampaignForm from "../../lib/components/CampaignForm.svelte";
   import CampaignMarker from "../../lib/components/CampaignMarker.svelte";
-  import DoneButton from "../../lib/components/DoneButton.svelte";
   import EntryItem from "../../lib/components/EntryItem.svelte";
   import IconButton from "../../lib/components/IconButton.svelte";
   import QuestForm from "../../lib/components/QuestForm.svelte";
@@ -16,9 +17,10 @@
     campaignStatus,
     isUnlocked,
     predecessorOptions,
-    rewardPending,
     runningCampaigns,
+    withinCampaignLimit,
     type Campaign,
+    type CampaignStatus,
   } from "../../lib/domain/campaigns";
   import type { CampaignFields } from "../../lib/domain/events";
   import type { Quest } from "../../lib/domain/quests";
@@ -35,15 +37,17 @@
     error = await session.act(action);
   }
 
-  /** Existing campaigns: skygate first, then running, then completed, each by title. */
+  const statusOf = (c: Campaign) => campaignStatus(c, view.quests);
+  const ORDER: Record<CampaignStatus, number> = { active: 0, planned: 1, completed: 2 };
+
+  /** Existing campaigns: skygate first, then active, planned, completed, each by title. */
   const campaigns = $derived(
     [...view.campaigns.values()]
       .filter((c) => !c.deleted)
       .sort(
         (a, b) =>
           Number(b.id === view.profile.skygate) - Number(a.id === view.profile.skygate) ||
-          Number(campaignStatus(a.id, view.quests) === "completed") -
-            Number(campaignStatus(b.id, view.quests) === "completed") ||
+          ORDER[statusOf(a)] - ORDER[statusOf(b)] ||
           a.title.localeCompare(b.title),
       ),
   );
@@ -63,7 +67,7 @@
     const { skygate, ...rest } = fields;
     if (formMode === "new") {
       await act(async (s) => {
-        const id = await s.createCampaign(rest, skygate);
+        const id = await s.createCampaign(rest);
         if (id) selectedId = id;
       });
     } else if (selected) {
@@ -89,7 +93,18 @@
   const quests = $derived(selected ? campaignQuests(selected.id, view.quests) : []);
   const doneCount = $derived(quests.filter((q) => q.completedAt).length);
 
-  /** Limit reached: four regular campaigns are running and a skygate campaign is running too */
+  const selectedStatus = $derived(selected ? statusOf(selected) : null);
+
+  /** How the selected planned campaign can be activated: regular, only as skygate, or not at all */
+  const activation = $derived.by((): "regular" | "skygate" | "empty" | "none" => {
+    if (!selected || selectedStatus !== "planned") return "none";
+    if (quests.length === 0) return "empty";
+    const running = runningCampaigns(view.campaigns, view.quests).add(selected.id);
+    if (withinCampaignLimit(running, view.profile.skygate)) return "regular";
+    return withinCampaignLimit(running, selected.id) ? "skygate" : "none";
+  });
+
+  /** Four regular campaigns and the skygate campaign are active */
   const limitReached = $derived.by(() => {
     const running = runningCampaigns(view.campaigns, view.quests);
     const skygate = view.profile.skygate;
@@ -97,6 +112,17 @@
     return regular >= MAX_REGULAR_CAMPAIGNS && !!skygate && running.has(skygate);
   });
   const titleOf = (id: string) => view.quests.get(id)?.title ?? "";
+
+  /** Rewards bound to the selected campaign */
+  const rewards = $derived(selected ? [...view.rewards.values()].filter((r) => !r.deleted && r.campaign === selected.id) : []);
+
+  /** Activates the selected campaign and offers to choose its reward (optional). */
+  async function activate(skygate: boolean) {
+    if (!selected) return;
+    const id = selected.id;
+    await act((s) => s.activateCampaign(id, skygate));
+    if (!error) await goto(resolve(`/rewards?campaign=${encodeURIComponent(id)}`));
+  }
 
   function status(q: Quest): "done" | "unlocked" | "locked" {
     if (q.completedAt) return "done";
@@ -121,16 +147,13 @@
       <select aria-label={t("campaign.select")} value={selected?.id} onchange={(e) => (selectedId = e.currentTarget.value)}>
         {#each campaigns as c (c.id)}
           <option value={c.id}>
-            {c.title}{campaignStatus(c.id, view.quests) === "completed" ? ` (${t("campaign.completed")})` : ""}
+            {c.title}{statusOf(c) === "active" ? "" : ` (${t(`campaign.${statusOf(c)}` as MessageKey)})`}
           </option>
         {/each}
       </select>
     {/if}
-    <button class="secondary" disabled={limitReached} onclick={() => (formMode = "new")}>{t("campaign.new")}</button>
+    <button class="secondary" onclick={() => (formMode = "new")}>{t("campaign.new")}</button>
   </div>
-  {#if limitReached}
-    <p class="hint">{t("campaign.limitReached")}</p>
-  {/if}
   {#if campaigns.length === 0}
     <p class="hint">{t("campaign.empty")}</p>
   {/if}
@@ -139,7 +162,8 @@
 {#if selected && formMode !== "new"}
   {#if formMode === "edit"}
     <CampaignForm
-      initial={{ title: selected.title, color: selected.color, reward: selected.reward, skygate: view.profile.skygate === selected.id }}
+      initial={{ title: selected.title, color: selected.color, skygate: view.profile.skygate === selected.id }}
+      skygateChoice={selectedStatus === "active"}
       submitLabel={t("quest.save")}
       onsubmit={saveCampaign}
       oncancel={() => (formMode = null)}
@@ -149,23 +173,31 @@
       <div class="title-line">
         <h2><CampaignMarker campaign={selected} />{selected.title}</h2>
         <span class="actions">
-          <IconButton label={t("campaign.edit")} onclick={() => (formMode = "edit")}><Icon name="pencil" /></IconButton>
+          {#if selectedStatus !== "completed"}
+            <IconButton label={t("campaign.edit")} onclick={() => (formMode = "edit")}><Icon name="pencil" /></IconButton>
+          {/if}
           <IconButton kind="danger" label={t("campaign.delete")} onclick={() => (confirmDelete = true)}><Icon name="trash" /></IconButton>
         </span>
       </div>
       <div class="meta">{t("campaign.progress", { done: doneCount, total: quests.length })}</div>
-      {#if selected.reward}
-        {#if rewardPending(selected, view.quests)}
-          <div class="reward pending">
-            <span>{t("campaign.rewardPending", { reward: selected.reward })}</span>
-            <button onclick={() => act((s) => s.claimCampaignReward(selected!.id))}>{t("campaign.rewardClaim")}</button>
-          </div>
-        {:else if selected.rewardClaimedAt}
-          <div class="reward claimed"><Icon name="check" /> {t("campaign.rewardClaimed", { reward: selected.reward })}</div>
-        {:else}
-          <div class="reward">{t("campaign.reward", { reward: selected.reward })}</div>
+      {#if selectedStatus === "planned"}
+        <p class="hint">{t("campaign.plannedHint")}</p>
+        {#if activation === "regular"}
+          <div class="row"><button onclick={() => activate(false)}>{t("campaign.activate")}</button></div>
+        {:else if activation === "skygate"}
+          <p class="hint">{t("campaign.activateOnlySkygate")}</p>
+          <div class="row"><button onclick={() => activate(true)}>{t("campaign.activateSkygate")}</button></div>
+        {:else if activation === "empty"}
+          <p class="hint">{t("campaign.activateEmpty")}</p>
+        {:else if limitReached}
+          <p class="hint">{t("campaign.limitReached")}</p>
         {/if}
+      {:else if selectedStatus === "completed"}
+        <p class="hint">{t("campaign.completedHint")}</p>
       {/if}
+      {#each rewards as r (r.id)}
+        <div class="reward"><a href={resolve("/rewards")}>{t("campaign.reward", { reward: r.title })}</a></div>
+      {/each}
       {#if confirmDelete}
         <div class="confirm" role="alert">
           <span>{t("campaign.deleteConfirm")}</span>
@@ -178,7 +210,7 @@
 
   <h3 class="quests-heading">
     {t("quest.openHeading")}
-    <a class="icon-link add" href={resolve(`/quests/new?campaign=${encodeURIComponent(selected.id)}`)} aria-label={t("campaign.newQuest")} title={t("campaign.newQuest")}><Icon name="plus" /></a>
+    {#if selectedStatus !== "completed"}<a class="icon-link add" href={resolve(`/quests/new?campaign=${encodeURIComponent(selected.id)}`)} aria-label={t("campaign.newQuest")} title={t("campaign.newQuest")}><Icon name="plus" /></a>{/if}
   </h3>
 
   {#if quests.length === 0}
@@ -211,9 +243,6 @@
         {#snippet actions()}
           {#if status(q) !== "done"}
             <IconButton label={t("quest.edit")} onclick={() => (editingQuest = q.id)}><Icon name="pencil" /></IconButton>
-            {#if status(q) === "unlocked"}
-              <DoneButton label={t("quest.complete")} onclick={() => act((s) => s.complete(q.id))} />
-            {/if}
             <IconButton kind="danger" label={t("quest.delete")} onclick={() => act((s) => s.delete(q.id))}><Icon name="trash" /></IconButton>
           {/if}
         {/snippet}
@@ -268,21 +297,7 @@
     margin-top: 0.4rem;
   }
 
-  .reward.pending {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 600;
-    color: var(--ok);
-  }
 
-  .reward.claimed {
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-    color: var(--text-muted);
-  }
 
   .confirm {
     display: flex;

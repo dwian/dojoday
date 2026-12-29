@@ -1,6 +1,8 @@
 <script lang="ts">
-  // Completed quests and JDIs, newest first, on the start page and the done page. Titles can be edited, entries moved to the trash.
+  // Completed quests and JDIs, newest first, on the start page and the done page. Titles can be
+  // edited, entries moved to the trash, except in completed campaigns (they no longer change).
   import { session, type UserAction } from "../app/session.svelte";
+  import { campaignStatus } from "../domain/campaigns";
   import type { Attribute } from "../domain/events";
   import type { Quest } from "../domain/quests";
   import type { MessageKey } from "../i18n/de";
@@ -22,6 +24,12 @@
   async function act(action: UserAction) {
     onerror(await session.act(action));
   }
+
+  const view = $derived(session.view!);
+  const fixed = (q: Quest) => {
+    const c = q.campaign ? view.campaigns.get(q.campaign) : undefined;
+    return !!c && campaignStatus(c, view.quests) === "completed";
+  };
 
   const attributeKey = (a: Attribute) => `attribute.${a}` as MessageKey;
   const xpText = (q: Quest) => (q.lockedAtCompletion ? t("quest.lockedDone") : t("quest.xpValue", { xp: q.xp }));
@@ -49,8 +57,10 @@
       {/snippet}
       {#snippet name()}{q.title}{/snippet}
       {#snippet actions()}
-        <IconButton label={t("quest.edit")} onclick={() => (editingId = q.id)}><Icon name="pencil" /></IconButton>
-        <IconButton kind="danger" label={t("quest.delete")} onclick={() => act((s) => s.delete(q.id))}><Icon name="trash" /></IconButton>
+        {#if !fixed(q)}
+          <IconButton label={t("quest.edit")} onclick={() => (editingId = q.id)}><Icon name="pencil" /></IconButton>
+          <IconButton kind="danger" label={t("quest.delete")} onclick={() => act((s) => s.delete(q.id))}><Icon name="trash" /></IconButton>
+        {/if}
       {/snippet}
       {#snippet meta()}{metaText(q)}{/snippet}
     </EntryItem>

@@ -12,6 +12,8 @@ aus man sie geöffnet hat.
 
 - **Quests,** die heute oder an einem vergangenen Tag fällig oder geplant sind. Noch gesperrte
   Quests einer [Kampagne](Kampagnen.md) erscheinen nicht, wie auf der Hauptseite.
+- **Freigegebene Quests aktiver Kampagnen,** auch ohne Fälligkeit. Ohne Fälligkeit stehen sie immer
+  am Ende der Liste.
 - Eine Quest, die für eine Uhrzeit geplant ist, erscheint erst ab dieser Uhrzeit. So bleibt
   draußen, was ohnehin noch nicht zu erledigen ist, etwa eine Aufgabe für den Abend. Die Uhrzeit
   einer Fälligkeit spielt für die Anzeige keine Rolle.

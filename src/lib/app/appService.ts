@@ -23,9 +23,15 @@ import {
   type RitualFields,
   type RecurringFields,
   type CampaignFields,
+  type RewardFields,
+  type OverdueSettings,
+  isAttribute,
 } from "../domain/events";
 import { resetCandidates } from "../domain/reset";
-import { campaignStatus, predecessorOptions, runningCampaigns, withinCampaignLimit } from "../domain/campaigns";
+import { campaignQuests, campaignStatus, predecessorOptions, runningCampaigns, withinCampaignLimit } from "../domain/campaigns";
+import { rewardLevel, rewardStatus, type RewardTarget } from "../domain/rewards";
+import { rewardsLocked } from "../domain/supervisionLock";
+import { overdueSettings } from "../domain/profile";
 import { formatHlc, initialHlc, parseHlc, receive, tick, type Hlc } from "../domain/hlc";
 import { projectProfile, type Profile } from "../domain/profile";
 import { ritualDay } from "../domain/days";
@@ -40,7 +46,9 @@ export type Clock = () => number;
 
 /** Violated game rule; the UI shows the translation `error.<code>`. */
 export class DomainError extends Error {
-  constructor(readonly code: "campaignLimit") {
+  constructor(
+    readonly code: "campaignLimit" | "campaignNotActive" | "campaignCompleted" | "campaignPlanned" | "campaignEmpty" | "rewardsLocked",
+  ) {
     super(code);
     this.name = "DomainError";
   }
@@ -121,18 +129,37 @@ export class AppService {
     return { ...projectGame(visible), profile: projectProfile(visible) };
   }
 
+  /** Overdue quests on "Today" and the supervision windows; synced to all devices. */
+  async setOverdue(settings: OverdueSettings): Promise<void> {
+    const next = overdueSettings(settings);
+    if (!next || JSON.stringify(next) === JSON.stringify(this.state().profile.overdue)) return;
+    await this.emit("profile.updated", PROFILE_ENTITY, { overdue: next });
+  }
+
+  /** Three missed supervisions in a row lock all rewards (see supervisionLock.ts). */
+  rewardsLocked(now = new Date(this.now())): boolean {
+    const visible = visibleEvents(this.events);
+    const { overdue, supervisionSince } = projectProfile(visible);
+    if (overdue.mode !== "supervision" || supervisionSince === null) return false;
+    return rewardsLocked(visible, overdue.windows, supervisionSince, now);
+  }
+
   async setSalutation(salutation: Salutation): Promise<void> {
     if (this.state().profile.salutation === salutation) return;
     await this.emit("profile.updated", PROFILE_ENTITY, { salutation });
   }
 
   /**
-   * Sets the skygate campaign (null: none). There is at most one; the previous one becomes a
-   * regular campaign, which must not exceed the campaign limit.
+   * Sets the skygate campaign (null: none). Only an active campaign can be it. There is at most
+   * one; the previous one becomes a regular campaign, which must not exceed the campaign limit.
    */
   async setSkygate(campaign: string | null): Promise<void> {
     const state = this.state();
     if (state.profile.skygate === campaign) return;
+    if (campaign !== null) {
+      const c = state.campaigns.get(campaign);
+      if (!c || c.deleted || campaignStatus(c, state.quests) !== "active") throw new DomainError("campaignNotActive");
+    }
     this.checkCampaignLimit(runningCampaigns(state.campaigns, state.quests), campaign);
     await this.emit("profile.updated", PROFILE_ENTITY, { skygate: campaign });
   }
@@ -142,13 +169,12 @@ export class AppService {
     if (!withinCampaignLimit(running, skygate)) throw new DomainError("campaignLimit");
   }
 
-  /** Checks the limit if a change makes a completed campaign run again. */
-  private checkReopen(campaign: string): void {
+  /** A completed campaign has reached its goal: neither it nor its quests change any more. */
+  private checkChangeable(campaign: string | null): void {
+    if (!campaign) return;
     const state = this.state();
-    const running = runningCampaigns(state.campaigns, state.quests);
-    if (running.has(campaign)) return;
-    running.add(campaign);
-    this.checkCampaignLimit(running, state.profile.skygate);
+    const c = state.campaigns.get(campaign);
+    if (c && campaignStatus(c, state.quests) === "completed") throw new DomainError("campaignCompleted");
   }
 
   /** Without attribute the default ("mind") applies. */
@@ -182,6 +208,7 @@ export class AppService {
   async update(id: string, changes: Partial<QuestFields>): Promise<void> {
     const current = this.state().quests.get(id);
     if (!current) return;
+    this.checkChangeable(current.campaign);
     // JDIs: only the title can change
     if (current.kind === "jdi") changes = { title: changes.title };
     const diff: Partial<QuestFields> = {};
@@ -207,22 +234,27 @@ export class AppService {
   }
 
   async complete(id: string): Promise<void> {
+    const state = this.state();
+    const q = state.quests.get(id);
     // Completing an already completed quest creates no further event.
-    if (this.state().quests.get(id)?.completedAt) return;
+    if (q?.completedAt) return;
+    const c = q?.campaign ? state.campaigns.get(q.campaign) : undefined;
+    if (c && !c.active) throw new DomainError("campaignPlanned");
     await this.emit("quest.completed", id, {});
     await this.ensureRecurring();
   }
 
   async delete(id: string): Promise<void> {
+    this.checkChangeable(this.state().quests.get(id)?.campaign ?? null);
     await this.emit("quest.deleted", id, {});
     // For occurrences, deleting means "skip this time": the next one is created.
     await this.ensureRecurring();
   }
 
   async restore(id: string): Promise<void> {
-    // Restoring an open quest reopens its completed campaign.
+    // An open quest would reopen its completed campaign.
     const q = this.state().quests.get(id);
-    if (q?.campaign && !q.completedAt) this.checkReopen(q.campaign);
+    if (q?.campaign && !q.completedAt) this.checkChangeable(q.campaign);
     await this.emit("quest.restored", id, {});
   }
 
@@ -276,30 +308,42 @@ export class AppService {
 
   // ── Campaigns ───────────────────────────────────────────────────────────────
 
-  /** Fails with `campaignLimit` if four regular campaigns are already running. */
-  async createCampaign(fields: CampaignFields, skygate = false): Promise<string | null> {
+  /** New campaigns are planned; any number of them is allowed. */
+  async createCampaign(fields: CampaignFields): Promise<string | null> {
     const title = fields.title.trim();
     if (!title) return null;
-    const state = this.state();
     const id = newEntityId();
+    await this.emit("campaign.created", id, { title, color: fields.color, planned: true });
+    return id;
+  }
+
+  /**
+   * Activates a planned campaign, optionally as the skygate campaign. Fails with `campaignLimit`
+   * if four regular campaigns are active already (and, as skygate, if the previous skygate
+   * campaign would become the fifth).
+   */
+  async activateCampaign(id: string, skygate = false): Promise<void> {
+    const state = this.state();
+    const c = state.campaigns.get(id);
+    if (!c || c.deleted || c.active) return;
+    if (campaignQuests(id, state.quests).length === 0) throw new DomainError("campaignEmpty");
     const running = runningCampaigns(state.campaigns, state.quests).add(id);
     this.checkCampaignLimit(running, skygate ? id : state.profile.skygate);
-    await this.emit("campaign.created", id, { title, color: fields.color, reward: fields.reward.trim() });
+    await this.emit("campaign.activated", id, {});
     if (skygate) await this.emit("profile.updated", PROFILE_ENTITY, { skygate: id });
-    return id;
   }
 
   /** Only actual changes are stored. */
   async updateCampaign(id: string, changes: Partial<CampaignFields>): Promise<void> {
     const current = this.state().campaigns.get(id);
     if (!current) return;
+    this.checkChangeable(id);
     const diff: Partial<CampaignFields> = {};
     if (changes.title !== undefined) {
       const title = changes.title.trim();
       if (title && title !== current.title) diff.title = title;
     }
     if (changes.color !== undefined && changes.color !== current.color) diff.color = changes.color;
-    if (changes.reward !== undefined && changes.reward.trim() !== current.reward) diff.reward = changes.reward.trim();
     if (Object.keys(diff).length === 0) return;
     await this.emit("campaign.updated", id, diff);
   }
@@ -311,16 +355,80 @@ export class AppService {
 
   async restoreCampaign(id: string): Promise<void> {
     const state = this.state();
-    if (campaignStatus(id, state.quests) === "open") {
+    const c = state.campaigns.get(id);
+    if (c && campaignStatus(c, state.quests) === "active") {
       this.checkCampaignLimit(runningCampaigns(state.campaigns, state.quests).add(id), state.profile.skygate);
     }
     await this.emit("campaign.restored", id, {});
   }
 
-  async claimCampaignReward(id: string): Promise<void> {
-    const c = this.state().campaigns.get(id);
-    if (!c || c.rewardClaimedAt) return;
-    await this.emit("campaign.rewardClaimed", id, {});
+  // ── Rewards ─────────────────────────────────────────────────────────────────
+
+  /**
+   * Character and attribute rewards need a level (1…999), optionally recurring every `every`
+   * levels; campaign rewards become ready when the campaign is completed.
+   */
+  async createReward(
+    fields: RewardFields & { target: RewardTarget; attribute?: Attribute; campaign?: string },
+  ): Promise<string | null> {
+    const title = fields.title.trim();
+    if (!title) return null;
+    const id = newEntityId();
+    if (fields.target === "campaign") {
+      const c = fields.campaign ? this.state().campaigns.get(fields.campaign) : undefined;
+      if (!c || c.deleted) return null;
+      await this.emit("reward.created", id, { title, target: "campaign", campaign: c.id });
+      return id;
+    }
+    const level = rewardLevel(fields.level);
+    if (level === null) return null;
+    if (fields.target === "attribute" && !isAttribute(fields.attribute)) return null;
+    await this.emit("reward.created", id, {
+      title,
+      target: fields.target,
+      ...(fields.target === "attribute" ? { attribute: fields.attribute } : {}),
+      level,
+      every: rewardLevel(fields.every),
+    });
+    return id;
+  }
+
+  /** Only actual changes are stored; invalid levels are ignored. */
+  async updateReward(id: string, changes: Partial<RewardFields>): Promise<void> {
+    const current = this.state().rewards.get(id);
+    if (!current) return;
+    const diff: Partial<RewardFields> = {};
+    if (changes.title !== undefined) {
+      const title = changes.title.trim();
+      if (title && title !== current.title) diff.title = title;
+    }
+    if (current.target !== "campaign") {
+      const level = rewardLevel(changes.level);
+      if (level !== null && level !== current.level) diff.level = level;
+      if (changes.every !== undefined) {
+        const every = rewardLevel(changes.every);
+        if (every !== current.every) diff.every = every;
+      }
+    }
+    if (Object.keys(diff).length === 0) return;
+    await this.emit("reward.updated", id, diff);
+  }
+
+  /** Only a ready reward can be claimed. */
+  async claimReward(id: string): Promise<void> {
+    const state = this.state();
+    const r = state.rewards.get(id);
+    if (!r || r.deleted || rewardStatus(r, state).state !== "ready") return;
+    if (this.rewardsLocked()) throw new DomainError("rewardsLocked");
+    await this.emit("reward.claimed", id, {});
+  }
+
+  async deleteReward(id: string): Promise<void> {
+    await this.emit("reward.deleted", id, {});
+  }
+
+  async restoreReward(id: string): Promise<void> {
+    await this.emit("reward.restored", id, {});
   }
 
   /** `after`: optional predecessor. */
@@ -334,8 +442,7 @@ export class AppService {
     if (!c || c.deleted) return null;
     const title = fields.title.trim();
     if (!title) return null;
-    // A new quest reopens a completed campaign.
-    this.checkReopen(campaign);
+    this.checkChangeable(campaign);
     const valid = after && predecessorOptions(campaign, state.quests).some((q) => q.id === after) ? after : null;
     const id = newEntityId();
     const { due, scheduled } = fields;
@@ -356,6 +463,7 @@ export class AppService {
     const state = this.state();
     const q = state.quests.get(id);
     if (!q?.campaign || q.after === after) return;
+    this.checkChangeable(q.campaign);
     if (after && !predecessorOptions(q.campaign, state.quests, q).some((p) => p.id === after)) return;
     await this.emit("quest.updated", id, { after });
   }

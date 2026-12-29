@@ -6,7 +6,7 @@
   import { page } from "$app/state";
   import { session } from "../../../lib/app/session.svelte";
   import QuestForm, { type Repeat } from "../../../lib/components/QuestForm.svelte";
-  import { defaultPredecessor, predecessorOptions } from "../../../lib/domain/campaigns";
+  import { campaignStatus, defaultPredecessor, predecessorOptions } from "../../../lib/domain/campaigns";
   import type { QuestFields } from "../../../lib/domain/events";
 
   const t = $derived(session.t);
@@ -16,9 +16,11 @@
   const preset = page.url.searchParams.get("campaign");
   const back = preset ? resolve(`/campaigns?c=${encodeURIComponent(preset)}`) : resolve(session.home);
 
-  /** Campaigns to choose from (not deleted) */
+  /** Campaigns to choose from (not deleted, not completed) */
   const campaignChoices = $derived(
-    [...view.campaigns.values()].filter((c) => !c.deleted).map((c) => ({ id: c.id, title: c.title })),
+    [...view.campaigns.values()]
+      .filter((c) => !c.deleted && campaignStatus(c, view.quests) !== "completed")
+      .map((c) => ({ id: c.id, title: c.title })),
   );
   const afterOptions = (campaign: string) =>
     predecessorOptions(campaign, view.quests).map((p) => ({ id: p.id, title: p.title, external: p.campaign === null }));

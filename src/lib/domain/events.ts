@@ -12,7 +12,7 @@ import { formatHlc, parseHlc, type Hlc } from "./hlc";
  * older app versions then keep such events stored but skip them and ask for an update
  * (see `requiresNewerApp`), instead of misreading them.
  */
-const EVENT_SCHEMA_VERSION = 2;
+const EVENT_SCHEMA_VERSION = 3;
 
 const KNOWN_EVENT_TYPES: ReadonlySet<string> = new Set<EventType>([
   "quest.created",
@@ -39,6 +39,12 @@ const KNOWN_EVENT_TYPES: ReadonlySet<string> = new Set<EventType>([
   "campaign.deleted",
   "campaign.restored",
   "campaign.rewardClaimed",
+  "campaign.activated",
+  "reward.created",
+  "reward.updated",
+  "reward.claimed",
+  "reward.deleted",
+  "reward.restored",
   "game.reset",
   "game.restored",
 ]);
@@ -69,10 +75,25 @@ export type Salutation = "m" | "w" | "d" | "x";
 
 export const SALUTATIONS: readonly Salutation[] = ["m", "w", "d", "x"];
 
+/** Weekly supervision window ("Lagerfeuer"): `days` 0 = Monday … 6 = Sunday, `start` "HH:MM". */
+export interface SupervisionWindow {
+  days: number[];
+  start: string;
+  minutes: number;
+}
+
+/** Overdue quests on "Today": always shown, or only during the supervision windows. */
+export interface OverdueSettings {
+  mode: "show" | "supervision";
+  windows: SupervisionWindow[];
+}
+
 interface ProfileFields {
   salutation: Salutation;
   /** ID of the skygate campaign (at most one), shown on the character card */
   skygate: string | null;
+  /** Replaced as a whole (schema version 3) */
+  overdue: OverdueSettings;
 }
 
 /** Entity ID for events that affect the whole game state (`game.reset`, `game.restored`). */
@@ -177,8 +198,15 @@ export function isCampaignColor(v: unknown): v is CampaignColor {
 export interface CampaignFields {
   title: string;
   color: CampaignColor;
-  /** Special reward (free text) granted when the campaign is completed; empty = none */
-  reward: string;
+}
+
+/** Fields of a reward that can change; target, attribute and campaign are fixed at creation. */
+export interface RewardFields {
+  title: string;
+  /** Level that makes it ready (character and attribute), 1…999 */
+  level: number;
+  /** Recurring every this many levels; null = once */
+  every: number | null;
 }
 
 /** Payload type per event type. */
@@ -236,14 +264,40 @@ export interface EventPayloads {
   "recurring.restored": Record<string, never>;
   /** Skips future occurrence number `index`, e.g. deleted in the calendar. */
   "recurring.skipped": { index: number };
-  "campaign.created": CampaignFields;
+  /**
+   * `planned`: created as a planned campaign, activated later by `campaign.activated` (schema
+   * version 3). Campaigns without it were created before and count as active.
+   */
+  "campaign.created": CampaignFields & {
+    planned?: boolean;
+    /** Free-text reward of schema versions 1 and 2; ignored, see `reward.created` */
+    reward?: string;
+  };
   /** Changed fields only. */
-  "campaign.updated": Partial<CampaignFields>;
+  "campaign.updated": Partial<CampaignFields> & { reward?: string };
   /** Moves the campaign and all its open quests to the trash. */
   "campaign.deleted": Record<string, never>;
   "campaign.restored": Record<string, never>;
-  /** The reward was confirmed as claimed. */
+  /** Claimed free-text reward of schema versions 1 and 2; ignored. */
   "campaign.rewardClaimed": Record<string, never>;
+  /** A planned campaign becomes active. Added in schema version 3. */
+  "campaign.activated": Record<string, never>;
+  /**
+   * Reward (schema version 3). `target` with `attribute` or `campaign` is fixed at creation;
+   * `level` and `every` apply to character and attribute only.
+   */
+  "reward.created": Partial<RewardFields> & {
+    title: string;
+    target: "character" | "attribute" | "campaign";
+    attribute?: Attribute;
+    campaign?: string;
+  };
+  /** Changed fields only. */
+  "reward.updated": Partial<RewardFields>;
+  /** Claimed once more; a recurring reward moves on to its next threshold. */
+  "reward.claimed": Record<string, never>;
+  "reward.deleted": Record<string, never>;
+  "reward.restored": Record<string, never>;
   /**
    * Resets XP and streaks; completed entries, trash, ended series and completed campaigns are
    * dropped. The lists name the open entries that are *removed* in addition (not the kept

@@ -3,8 +3,8 @@
   // (docs/Funktionen/Heute.md). Overdue quests either appear in the list or wait for a supervision.
   import { onMount } from "svelte";
   import { resolve } from "$app/paths";
+  import { page } from "$app/state";
   import { session, type UserAction } from "../../lib/app/session.svelte";
-  import { loadOverdue } from "../../lib/app/preferences";
   import BackupNotice from "../../lib/components/home/BackupNotice.svelte";
   import HomeSection from "../../lib/components/home/HomeSection.svelte";
   import JdiSection from "../../lib/components/home/JdiSection.svelte";
@@ -12,6 +12,7 @@
   import Icon from "../../lib/components/Icon.svelte";
   import QuestEntry from "../../lib/components/QuestEntry.svelte";
   import RitualEntry from "../../lib/components/RitualEntry.svelte";
+  import { readyRewards } from "../../lib/domain/rewards";
   import { inSupervision, moveDue, nextSupervision, todayContent } from "../../lib/domain/today";
   import type { Quest } from "../../lib/domain/quests";
   import { formatLongDay, formatWeekdayTime } from "../../lib/i18n/list";
@@ -20,8 +21,8 @@
   const view = $derived(session.view!);
   const today = $derived(session.today);
 
-  // Per-device setting; read when the page opens (again after returning from the settings).
-  const overduePref = loadOverdue();
+  // Synced setting (profile)
+  const overduePref = $derived(view.profile.overdue);
 
   let actionError = $state("");
   let editingId = $state<string | null>(null);
@@ -40,11 +41,12 @@
     return () => clearInterval(timer);
   });
 
+  const readyCount = $derived(session.rewardsLocked ? 0 : readyRewards(view.rewards, view).length);
   const content = $derived(todayContent(view.quests, view.campaigns, view.rituals, today, now));
 
-  /** Supervision started by hand outside the windows */
-  let manual = $state(false);
-  const supervisionMode = overduePref.mode === "supervision";
+  /** Supervision started by hand outside the windows (also from the locked rewards page) */
+  let manual = $state(page.url.searchParams.has("campfire"));
+  const supervisionMode = $derived(overduePref.mode === "supervision");
   const inWindow = $derived(supervisionMode && inSupervision(overduePref.windows, now));
   const supervising = $derived(supervisionMode && (manual || (inWindow && content.overdue.length > 0)));
   const next = $derived(supervisionMode ? nextSupervision(overduePref.windows, now) : null);
@@ -67,11 +69,18 @@
   <header class="card">
     <h1>{t("today.heading")}</h1>
     <span class="date">{formatLongDay(today, "de")}</span>
-    {#if content.doneToday > 0}
-      <a class="done" href={resolve("/done")} title={t("today.doneLabel", { count: content.doneToday })} aria-label={t("today.doneLabel", { count: content.doneToday })}>
-        <Icon name="check" size={16} />{content.doneToday}
-      </a>
-    {/if}
+    <span class="right">
+      {#if content.doneToday > 0}
+        <a class="done" href={resolve("/done")} title={t("today.doneLabel", { count: content.doneToday })} aria-label={t("today.doneLabel", { count: content.doneToday })}>
+          <Icon name="check" size={16} />{content.doneToday}
+        </a>
+      {/if}
+      {#if readyCount > 0}
+        <a class="trophy" href={resolve("/rewards")} title={t("reward.readyCount", { count: readyCount })} aria-label={t("reward.readyCount", { count: readyCount })}>
+          <Icon name="trophy" size={18} />
+        </a>
+      {/if}
+    </span>
   </header>
 
   {#if session.service?.updateRequired}
@@ -159,12 +168,26 @@
     color: var(--text-muted);
   }
 
+  /* A reward is ready: trophy on the right, leads to the rewards page */
+  .trophy {
+    display: inline-flex;
+    align-items: center;
+    color: var(--crown);
+  }
+
+  /* Done count and trophy on the right of the header */
+  .right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-left: auto;
+  }
+
   /* Completed today: count with check mark, leads to the done list */
   .done {
     display: inline-flex;
     align-items: center;
     gap: 0.15rem;
-    margin-left: auto;
     color: var(--ok);
     font-weight: 600;
     text-decoration: none;

@@ -56,14 +56,16 @@ describe("reset", () => {
   it("treats campaigns as a whole; finished ones are dropped", async () => {
     const { s } = await service();
     const fields = { difficulty: "easy" as const, attribute: "mind" as const };
-    const kept = (await s.createCampaign({ title: "Keep", color: "red", reward: "" }))!;
+    const kept = (await s.createCampaign({ title: "Keep", color: "red" }))!;
     const a = (await s.createCampaignQuest(kept, { title: "A", ...fields }, null))!;
     const b = (await s.createCampaignQuest(kept, { title: "B", ...fields }, a))!;
+    await s.activateCampaign(kept);
     await s.complete(a);
-    const dropped = (await s.createCampaign({ title: "Gone", color: "blue", reward: "" }))!;
+    const dropped = (await s.createCampaign({ title: "Gone", color: "blue" }))!;
     const x = (await s.createCampaignQuest(dropped, { title: "X", ...fields }, null))!;
-    const finished = (await s.createCampaign({ title: "Done", color: "green", reward: "" }))!;
+    const finished = (await s.createCampaign({ title: "Done", color: "green" }))!;
     const f = (await s.createCampaignQuest(finished, { title: "F", ...fields }, null))!;
+    await s.activateCampaign(finished);
     await s.complete(f);
 
     const c = resetCandidates(s.state());

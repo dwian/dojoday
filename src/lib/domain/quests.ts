@@ -50,6 +50,8 @@ export interface Quest {
   readonly campaign: string | null;
   /** Predecessor (campaign quests only) */
   readonly after: string | null;
+  /** HLC at which `after` was set; a predecessor completed before that does not count */
+  readonly afterSetAt: string | null;
   /** HLC of the first completion */
   readonly completedAt: string | null;
   /** In the trash */
@@ -84,6 +86,7 @@ export function applyQuestEvent(e: AnyEvent, quests: Map<string, MutableQuest>, 
       template: e.data.template ?? null,
       campaign: typeof e.data.campaign === "string" && e.data.campaign ? e.data.campaign : null,
       after: e.data.campaign && typeof e.data.after === "string" && e.data.after ? e.data.after : null,
+      afterSetAt: e.hlc,
       completedAt: null,
       deleted: false,
       xp: 0,
@@ -106,6 +109,7 @@ export function applyQuestEvent(e: AnyEvent, quests: Map<string, MutableQuest>, 
       if (e.data.scheduled !== undefined) q.scheduled = dateOrNull(e.data.scheduled);
       if (e.data.after !== undefined && q.campaign) {
         q.after = typeof e.data.after === "string" && e.data.after ? e.data.after : null;
+        q.afterSetAt = e.hlc;
       }
       // Changing difficulty or attribute later does not move XP already granted.
       if (e.data.difficulty !== undefined) q.difficulty = e.data.difficulty;

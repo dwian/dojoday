@@ -11,12 +11,10 @@ export interface Campaign {
   readonly id: string;
   readonly title: string;
   readonly color: CampaignColor;
-  /** Special reward (free text), empty = none */
-  readonly reward: string;
   /** In the trash (together with all its open quests) */
   readonly deleted: boolean;
-  /** HLC of the "reward claimed" confirmation */
-  readonly rewardClaimedAt: string | null;
+  /** Active (set by hand); planned campaigns show none of their quests */
+  readonly active: boolean;
 }
 
 export type MutableCampaign = { -readonly [K in keyof Campaign]: Campaign[K] };
@@ -28,9 +26,8 @@ export function applyCampaignEvent(e: AnyEvent, campaigns: Map<string, MutableCa
       id: e.entity,
       title: e.data.title,
       color: isCampaignColor(e.data.color) ? e.data.color : "blue",
-      reward: typeof e.data.reward === "string" ? e.data.reward : "",
       deleted: false,
-      rewardClaimedAt: null,
+      active: e.data.planned !== true,
     });
     return;
   }
@@ -40,7 +37,6 @@ export function applyCampaignEvent(e: AnyEvent, campaigns: Map<string, MutableCa
     case "campaign.updated":
       if (e.data.title !== undefined) c.title = e.data.title;
       if (isCampaignColor(e.data.color)) c.color = e.data.color;
-      if (typeof e.data.reward === "string") c.reward = e.data.reward;
       break;
     case "campaign.deleted":
       c.deleted = true;
@@ -48,9 +44,8 @@ export function applyCampaignEvent(e: AnyEvent, campaigns: Map<string, MutableCa
     case "campaign.restored":
       c.deleted = false;
       break;
-    case "campaign.rewardClaimed":
-      // A claimed reward stays claimed even if the campaign is reopened.
-      if (c.rewardClaimedAt === null) c.rewardClaimedAt = e.hlc;
+    case "campaign.activated":
+      c.active = true;
       break;
   }
 }
@@ -65,6 +60,8 @@ function effectivePredecessor(q: Quest, quests: ReadonlyMap<string, Quest>): Que
     const p = quests.get(id);
     // Quests without campaign may lock, quests of other campaigns may not.
     if (!p || (p.campaign !== null && p.campaign !== q.campaign)) return null;
+    // Chosen offline after the predecessor was completed elsewhere: the quest has none.
+    if (p.completedAt && q.afterSetAt && p.completedAt < q.afterSetAt) return null;
     if (!p.deleted) return p;
     id = p.after;
   }
@@ -95,7 +92,9 @@ function leadsTo(start: Quest, target: string, quests: ReadonlyMap<string, Quest
  * Creates the list of possible predecessors of `q` in QuestForm
  */
 export function predecessorOptions(campaign: string, quests: ReadonlyMap<string, Quest>, q?: Quest): Quest[] {
-  const own = campaignQuests(campaign, quests).filter((c) => !q || (c.id !== q.id && !leadsTo(c, q.id, quests)));
+  const own = campaignQuests(campaign, quests).filter(
+    (c) => !c.completedAt && (!q || (c.id !== q.id && !leadsTo(c, q.id, quests))),
+  );
   const external = [...quests.values()]
     .filter((x) => x.kind === "quest" && x.campaign === null && x.due && !x.deleted && !x.completedAt)
     .sort((a, b) => (a.due! < b.due! ? -1 : a.due! > b.due! ? 1 : 0));
@@ -142,17 +141,13 @@ export function campaignQuests(campaign: string, quests: ReadonlyMap<string, Que
   return list.sort((a, b) => depthOf(a) - depthOf(b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
-export type CampaignStatus = "open" | "completed";
+export type CampaignStatus = "planned" | "active" | "completed";
 
-/** Completed if it has quests and all non-deleted ones are done. */
-export function campaignStatus(campaign: string, quests: ReadonlyMap<string, Quest>): CampaignStatus {
-  const list = campaignQuests(campaign, quests);
-  return list.length > 0 && list.every((q) => q.completedAt) ? "completed" : "open";
-}
-
-/** The campaign is completed, has a reward, and the reward has not been claimed yet. */
-export function rewardPending(c: Campaign, quests: ReadonlyMap<string, Quest>): boolean {
-  return !c.deleted && !!c.reward.trim() && c.rewardClaimedAt === null && campaignStatus(c.id, quests) === "completed";
+/** Completed: active, has quests and all non-deleted ones are done. */
+export function campaignStatus(c: Campaign, quests: ReadonlyMap<string, Quest>): CampaignStatus {
+  if (!c.active) return "planned";
+  const list = campaignQuests(c.id, quests);
+  return list.length > 0 && list.every((q) => q.completedAt) ? "completed" : "active";
 }
 
 /**
@@ -166,28 +161,29 @@ export function isActionable(
   if (q.deleted || q.completedAt) return false;
   if (!q.campaign) return true;
   const c = campaigns.get(q.campaign);
-  if (!c || c.deleted) return false;
+  if (!c || c.deleted || !c.active) return false;
   return isUnlocked(q, quests);
 }
 
-/** Maximum number of running campaigns besides the skygate campaign */
+/** Maximum number of active campaigns besides the skygate campaign */
 export const MAX_REGULAR_CAMPAIGNS = 4;
 
-/** Running campaigns: not deleted and not completed (including those without quests). */
+/** Running campaigns: active, not deleted and not completed (including those without quests). */
 export function runningCampaigns(
   campaigns: ReadonlyMap<string, Campaign>,
   quests: ReadonlyMap<string, Quest>,
 ): Set<string> {
   return new Set(
     [...campaigns.values()]
-      .filter((c) => !c.deleted && campaignStatus(c.id, quests) === "open")
+      .filter((c) => !c.deleted && campaignStatus(c, quests) === "active")
       .map((c) => c.id),
   );
 }
 
 /**
  * Checks the campaign limit. `running` and `skygate` describe the state after the planned
- * change; AppService calls this before creating, restoring or reopening a campaign.
+ * change; AppService calls this before activating or restoring a campaign and before changing
+ * the skygate campaign.
  */
 export function withinCampaignLimit(running: ReadonlySet<string>, skygate: string | null): boolean {
   let regular = 0;

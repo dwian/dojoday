@@ -15,7 +15,8 @@
     | "recycle"
     | "repeat"
     | "sun"
-    | "trash";
+    | "trash"
+    | "trophy";
 </script>
 
 <script lang="ts">
@@ -41,6 +42,7 @@
     repeat: { size: 14, body: repeat },
     sun: { size: 24, body: sun },
     trash: { size: 24, body: trash },
+    trophy: { size: 20, body: trophy },
   };
   const icon = $derived(icons[name]);
 </script>
@@ -157,4 +159,11 @@
   <path d="M4 6.5h16M9.5 6.5V4.5h5v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M6 6.5l1 13a1.5 1.5 0 0 0 1.5 1.4h7a1.5 1.5 0 0 0 1.5-1.4l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
   <path d="M10 10.5v6.5M14 10.5v6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+{/snippet}
+
+<!-- rewards -->
+{#snippet trophy()}
+  <path d="M7 4h10v5a5 5 0 0 1-10 0Z" fill="currentColor" />
+  <path d="M7 6H4.5v1.5A3.5 3.5 0 0 0 8 11M17 6h2.5v1.5A3.5 3.5 0 0 1 16 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M12 14v4M8.5 20.5h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
 {/snippet}

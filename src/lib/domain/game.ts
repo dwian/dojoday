@@ -9,6 +9,7 @@ import { applyQuestEvent, type MutableQuest, type Quest } from "./quests";
 import { applyRitualEvent, type MutableRitual, type Ritual } from "./rituals";
 import { applyRecurringEvent, type MutableTemplate, type RecurringTemplate } from "./recurring";
 import { applyCampaignEvent, type Campaign, type MutableCampaign } from "./campaigns";
+import { applyRewardEvent, resetRewards, type MutableReward, type Reward } from "./rewards";
 import { emptyXpTotals } from "./xp";
 import { applyReset } from "./reset";
 
@@ -18,6 +19,7 @@ export interface GameState {
   /** Recurring quest templates */
   readonly templates: ReadonlyMap<string, RecurringTemplate>;
   readonly campaigns: ReadonlyMap<string, Campaign>;
+  readonly rewards: ReadonlyMap<string, Reward>;
   readonly totalXp: number;
   /** Earned XP per attribute */
   readonly attributeXp: Readonly<Record<Attribute, number>>;
@@ -28,6 +30,7 @@ export function projectGame(events: Iterable<AnyEvent>): GameState {
   const rituals = new Map<string, MutableRitual>();
   const templates = new Map<string, MutableTemplate>();
   const campaigns = new Map<string, MutableCampaign>();
+  const rewards = new Map<string, MutableReward>();
   // Running totals. XP is never subtracted (not even on delete), so at any point they equal
   // the totals at the time of each completion.
   const xp = emptyXpTotals();
@@ -49,10 +52,14 @@ export function projectGame(events: Iterable<AnyEvent>): GameState {
       }
     }
     else if (e.type.startsWith("campaign.")) applyCampaignEvent(e, campaigns);
-    else if (e.type === "game.reset") applyReset(e.data, { quests, rituals, templates, campaigns, xp, removed });
+    else if (e.type.startsWith("reward.")) applyRewardEvent(e, rewards);
+    else if (e.type === "game.reset") {
+      applyReset(e.data, { quests, rituals, templates, campaigns, xp, removed });
+      resetRewards(rewards);
+    }
   }
 
-  return { quests, rituals, templates, campaigns, totalXp: xp.total, attributeXp: xp.byAttribute };
+  return { quests, rituals, templates, campaigns, rewards, totalXp: xp.total, attributeXp: xp.byAttribute };
 }
 
 /** Quest of a series or campaign removed by a reset, but synced later from another device */
