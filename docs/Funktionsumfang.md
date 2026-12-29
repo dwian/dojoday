@@ -40,7 +40,7 @@ Die erste Veröffentlichung umfasst die Stufen 1 und 2 und zusätzlich:
 - Kennwort der Synchronisation ändern.
 - „Überfällig“ nicht nur über die Farbe erkennbar.
 - Sprachen: Deutsch und Englisch. Englisch zuerst, weil es zeigt, ob die Übersetzung sauber funktioniert, und weil es Entwicklerinnen und Entwickler als Nutzende erreicht. FR, ES und PT folgen danach.
-- Hilfe: ein Knopf auf der Hauptseite neben den Einstellungen öffnet die Hilfeseiten auf GitHub (`tauri-plugin-opener`, nur `https:` freigegeben). Die Hilfetexte werden vorher überarbeitet.
+- Hilfe: ein Knopf auf der Hauptseite neben den Einstellungen öffnet die Hilfeseiten auf GitHub im Browser. Die Adresse steht fest im Rust-Teil (`open_help` in `src-tauri/src/lib.rs`, `tauri-plugin-opener`); die Oberfläche kann keine anderen Adressen öffnen. Die Hilfetexte werden vorher überarbeitet.
 
 Vor der Veröffentlichung zu prüfen: Abgleich mit einem echten Nextcloud-Server und die Release-APK von GitHub auf einem echten Telefon (auch die Ersteinrichtung für die Hilfe). Windows bleibt ungetestet, solange kein Windows-Rechner verfügbar ist.
 

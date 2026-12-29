@@ -29,6 +29,17 @@ fn migrations() -> Vec<Migration> {
     ]
 }
 
+/// Help pages on GitHub. Fixed here, so the UI cannot open any other address.
+const HELP_URL: &str = "https://github.com/dwian/dojoday/blob/main/docs/README.md#hilfe";
+
+#[tauri::command]
+fn open_help(app: tauri::AppHandle) -> Result<(), sync::CmdError> {
+    use tauri_plugin_opener::OpenerExt;
+    app.opener()
+        .open_url(HELP_URL, None::<&str>)
+        .map_err(|e| sync::err("OPEN_FAILED", e))
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let builder = tauri::Builder::default();
@@ -39,6 +50,7 @@ pub fn run() {
         // Local network permission (Android 17+), see plugins/localnet
         .plugin(tauri_plugin_localnet::init())
         .plugin(tauri_plugin_folder::init())
+        .plugin(tauri_plugin_opener::init())
         // The SQL plugin is registered here because the database path is only known at runtime.
         .setup(|app| {
             let url = storage::prepare(app.handle())?;
@@ -56,6 +68,7 @@ pub fn run() {
         .manage(backup::PendingImport::default())
         .invoke_handler(tauri::generate_handler![
             storage::db_url,
+            open_help,
             sync::sync_status,
             sync::sync_setup_new,
             sync::sync_pending_recovery_key,

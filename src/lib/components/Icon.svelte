@@ -8,6 +8,7 @@
     | "crown"
     | "flame"
     | "gear"
+    | "help"
     | "home"
     | "info"
     | "lock"
@@ -35,6 +36,7 @@
     crown: { size: 14, body: crown },
     flame: { size: 14, body: flame },
     gear: { size: 24, body: gear },
+    help: { size: 24, body: help },
     home: { size: 24, body: home },
     info: { size: 18, body: info },
     lock: { size: 16, body: lock },
@@ -108,6 +110,13 @@
     {/each}
   </g>
   <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="3.5" />
+{/snippet}
+
+<!-- help pages -->
+{#snippet help()}
+  <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2" />
+  <path d="M9.2 9.3a2.9 2.9 0 1 1 4.3 2.5c-.9.5-1.5 1.1-1.5 2.2v.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+  <circle cx="12" cy="17.4" r="1.3" fill="currentColor" />
 {/snippet}
 
 <!-- main page -->

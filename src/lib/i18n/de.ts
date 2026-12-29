@@ -268,6 +268,7 @@ export const de = {
   "error.campaignPlanned": "Die Kampagne ist noch geplant. Setze sie aktiv, um ihre Quests zu erledigen.",
 
   "nav.settings": "Einstellungen",
+  "nav.help": "Hilfe (öffnet den Browser)",
   "nav.back": "Zurück",
   "nav.trash": "Papierkorb",
   "nav.today": "Heute",
