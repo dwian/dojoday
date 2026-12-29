@@ -11,6 +11,7 @@
   import type { MessageKey } from "../../lib/i18n/de";
   import { syncErrorText } from "../../lib/sync/errorText";
   import { DISPLAY_MODES, loadDisplayMode, saveDisplayMode, type DisplayMode } from "../../lib/app/displayMode";
+  import { LANGUAGE_CHOICES, LANGUAGE_NAMES } from "../../lib/i18n/locale";
   import {
     START_PAGES,
     loadHideScheduled,
@@ -103,6 +104,15 @@
       <label class="choice">
         <input type="radio" name="display" checked={displayMode === mode} onchange={() => chooseDisplay(mode)} />
         {t(`display.${mode}` as MessageKey)}
+      </label>
+    {/each}
+  </div>
+  <div class="row" role="radiogroup" aria-label={t("settings.language")}>
+    <span>{t("settings.language")}:</span>
+    {#each LANGUAGE_CHOICES as l (l)}
+      <label class="choice">
+        <input type="radio" name="language" checked={session.language === l} onchange={() => session.setLanguage(l)} />
+        {l === "system" ? t("language.system") : LANGUAGE_NAMES[l]}
       </label>
     {/each}
   </div>

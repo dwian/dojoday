@@ -68,7 +68,7 @@
   <!-- Framed like the character card of the main page, so switching pages does not jump -->
   <header class="card">
     <h1>{t("today.heading")}</h1>
-    <span class="date">{formatLongDay(today, "de")}</span>
+    <span class="date">{formatLongDay(today, session.locale)}</span>
     <span class="right">
       {#if content.doneToday > 0}
         <a class="done" href={resolve("/done")} title={t("today.doneLabel", { count: content.doneToday })} aria-label={t("today.doneLabel", { count: content.doneToday })}>
@@ -138,7 +138,7 @@
   {#if supervisionMode && !supervising && content.overdue.length > 0}
     <p class="hint waiting">
       {t("today.overdueWaiting", { count: content.overdue.length })}
-      {#if next}{t("today.nextSupervision", { when: formatWeekdayTime(next, "de") })}{/if}
+      {#if next}{t("today.nextSupervision", { when: formatWeekdayTime(next, session.locale) })}{/if}
       <button class="link" onclick={() => (manual = true)}>{t("today.superviseNow")}</button>
     </p>
   {/if}

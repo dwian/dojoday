@@ -56,7 +56,7 @@
       parts.push({ text: t("ritual.progress", { done: s.doneToday, times: r.timesPerDay }) });
     }
     if (s.streak > 0) parts.push({ streak: s.streak });
-    if (s.dueBy) parts.push({ text: t("ritual.dueBy", { date: formatDay(s.dueBy, "de") }) });
+    if (s.dueBy) parts.push({ text: t("ritual.dueBy", { date: formatDay(s.dueBy, session.locale) }) });
     return parts;
   }
 
@@ -64,7 +64,7 @@
   function performLabel(): string {
     const s = status;
     if (s.completeToday) return t("ritual.doneToday");
-    if (s.xpFrom) return `${t("ritual.perform")} – ${t("ritual.xpFrom", { date: formatDay(s.xpFrom, "de") })}`;
+    if (s.xpFrom) return `${t("ritual.perform")} – ${t("ritual.xpFrom", { date: formatDay(s.xpFrom, session.locale) })}`;
     return t("ritual.perform");
   }
 </script>

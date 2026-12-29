@@ -12,6 +12,11 @@
     void session.init();
   });
 
+  // Language of the page for screen readers and hyphenation (app.html starts with "de")
+  $effect(() => {
+    document.documentElement.lang = session.locale;
+  });
+
   /** The start page setting applies once, when the app has loaded. */
   let started = false;
 

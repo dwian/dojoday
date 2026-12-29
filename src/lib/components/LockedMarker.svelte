@@ -17,7 +17,7 @@
     if (!locked) return "";
     const lowest = lowestAttributes(xp);
     return t("quest.lockedHint", {
-      attributes: joinList(lowest.map((a) => t(`attribute.${a}` as MessageKey)), "de"),
+      attributes: joinList(lowest.map((a) => t(`attribute.${a}` as MessageKey)), session.locale),
       count: lowest.length,
     });
   });

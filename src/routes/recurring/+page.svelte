@@ -34,7 +34,7 @@
     const q = openOccurrence(tpl);
     const p = q?.due ? parseDateTime(q.due) : null;
     if (!p) return null;
-    return t("recurring.next", { when: formatDay(p.day, "de") + (p.time ? ` ${p.time}` : "") });
+    return t("recurring.next", { when: formatDay(p.day, session.locale) + (p.time ? ` ${p.time}` : "") });
   }
 
   // Editing

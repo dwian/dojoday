@@ -206,7 +206,6 @@ export const de = {
   "reward.locked": "gesperrt, bis die anderen Attribute nachgezogen haben",
   "reward.claimedOnce": "eingelöst",
   "reward.claimedTimes": "{count, plural, one {einmal} other {#-mal}} eingelöst",
-  "reward.readyNotice": "Belohnung bereit: {title}",
   "reward.link": "Belohnungen",
   "reward.lockedHeading": "Die Belohnungen ruhen",
   "reward.lockedText":
@@ -304,6 +303,8 @@ export const de = {
   "settings.displayHeading": "Anzeige",
   "settings.displayHint": "Gilt nur für dieses Gerät.",
   "settings.startPage": "Beim Start öffnen",
+  "settings.language": "Sprache",
+  "language.system": "Wie das System",
   "startPage.main": "Hauptseite",
   "startPage.today": "Heute",
   "settings.todayHeading": "Heute",

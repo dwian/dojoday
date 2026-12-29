@@ -8,7 +8,7 @@ export function whenText(value: string, today: string, t: Translate): string {
   const p = parseDateTime(value);
   if (!p) return "";
   const rel = relativeDay(p.day, today);
-  const day = rel === "today" ? t("day.today") : rel === "tomorrow" ? t("day.tomorrow") : formatDay(p.day, "de");
+  const day = rel === "today" ? t("day.today") : rel === "tomorrow" ? t("day.tomorrow") : formatDay(p.day, t.locale);
   return p.time ? `${day} ${p.time}` : day;
 }
 

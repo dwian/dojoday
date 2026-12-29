@@ -10,7 +10,8 @@ import { SyncController } from "./syncController.svelte";
 import { CalendarController } from "./calendarController.svelte";
 import { BackupController } from "./backupController.svelte";
 import { SqliteEventStore } from "../storage/sqliteEventStore";
-import { de, type MessageKey } from "../i18n/de";
+import type { MessageKey } from "../i18n/de";
+import { loadLanguage, messagesFor, resolveLocale, saveLanguage, type LanguageChoice, type Locale } from "../i18n/locale";
 import { createTranslator, type Translate } from "../i18n/translator";
 import * as setup from "../sync/setup";
 import { takeLegacyOverdue } from "./preferences";
@@ -37,8 +38,17 @@ class Session {
 
   private store: EventStore | null = null;
 
-  /** Translator with the current salutation. */
-  t: Translate = $derived(createTranslator("de", de, this.view?.profile.salutation ?? null));
+  /** UI language chosen on this device ("system": the language of the operating system) */
+  language = $state<LanguageChoice>(loadLanguage());
+  locale: Locale = $derived(resolveLocale(this.language, typeof navigator === "undefined" ? [] : navigator.languages));
+
+  /** Translator with the current language and salutation. */
+  t: Translate = $derived(createTranslator(this.locale, messagesFor(this.locale), this.view?.profile.salutation ?? null));
+
+  setLanguage(choice: LanguageChoice) {
+    this.language = choice;
+    saveLanguage(choice);
+  }
 
   /** Current ritual day; recomputed whenever the view is refreshed. */
   today: string = $derived.by(() => {

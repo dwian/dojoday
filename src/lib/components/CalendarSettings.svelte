@@ -63,7 +63,7 @@
     }
   }
 
-  const timeFormat = new Intl.DateTimeFormat("de", { hour: "2-digit", minute: "2-digit" });
+  const timeFormat = $derived(new Intl.DateTimeFormat(session.locale, { hour: "2-digit", minute: "2-digit" }));
 </script>
 
 {#if cal?.configured}

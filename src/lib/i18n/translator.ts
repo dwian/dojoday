@@ -8,7 +8,8 @@ import type { Salutation } from "../domain/events";
 import type { MessageKey, Messages } from "./de";
 
 type Values = Record<string, PrimitiveType>;
-export type Translate = (key: MessageKey, values?: Values) => string;
+/** Translates a key; `locale` is the language, e.g. for date formats outside the texts. */
+export type Translate = ((key: MessageKey, values?: Values) => string) & { readonly locale: string };
 
 /** Without a chosen salutation the unspecified form applies. */
 export function createTranslator(
@@ -19,7 +20,7 @@ export function createTranslator(
   const cache = new Map<MessageKey, IntlMessageFormat>();
   const base = { salutation: salutation ?? "x" };
 
-  return (key, values) => {
+  const translate = (key: MessageKey, values?: Values): string => {
     let format = cache.get(key);
     if (!format) {
       const text = messages[key];
@@ -33,4 +34,5 @@ export function createTranslator(
     }
     return String(format.format({ ...base, ...values }));
   };
+  return Object.assign(translate, { locale });
 }
