@@ -400,6 +400,13 @@ export const de = {
   "sync.localNetworkDenied":
     "Der Server ist nicht erreichbar. Steht er im lokalen Netz, fehlt DojoDay die Berechtigung für Geräte im lokalen Netz. Du kannst sie in den Android-Einstellungen der App unter „Berechtigungen“ erteilen.",
 
+  "sync.password.change": "Kennwort ändern",
+  "sync.password.intro":
+    "Das neue Kennwort brauchst du nur, um weitere Geräte zu verbinden. Bereits verbundene Geräte gleichen ohne Änderung weiter ab. Der Wiederherstellungsschlüssel bleibt gültig.",
+  "sync.password.current": "Bisheriges Kennwort",
+  "sync.password.new": "Neues Kennwort",
+  "sync.password.submit": "Kennwort ändern",
+  "sync.password.done": "Das Kennwort ist geändert. Verwende es künftig, um weitere Geräte zu verbinden.",
   "sync.recovery.heading": "Dein Wiederherstellungsschlüssel",
   "sync.recovery.text":
     "Notiere diesen Schlüssel und bewahre ihn sicher auf, getrennt vom Gerät. Mit ihm kommst du an deine Daten, wenn du das Kennwort vergisst. Er wird nur jetzt angezeigt. Ohne Kennwort und Schlüssel sind die Daten nicht wiederherstellbar.",

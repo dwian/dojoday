@@ -56,3 +56,8 @@ export async function requestLocalNetwork(): Promise<boolean> {
     return false;
   }
 }
+
+/** New sync password; `current` must open the key file on the server. */
+export function changePassword(current: string, newPassword: string): Promise<void> {
+  return invoke<void>("sync_change_password", { current, newPassword });
+}

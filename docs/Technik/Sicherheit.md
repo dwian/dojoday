@@ -56,7 +56,12 @@ Die Schlüsseldatei enthält den Datenschlüssel zweimal verschlüsselt, einmal 
 Kennwortschlüssel und einmal mit dem Wiederherstellungsschlüssel. Ein neues Gerät braucht die
 WebDAV-Zugangsdaten und entweder das Kennwort oder den Wiederherstellungsschlüssel.
 
-Ein neues Kennwort erfordert keine Neuverschlüsselung. Es sperrt aber kein verlorenes Gerät aus. Ohne Kennwort, Wiederherstellungsschlüssel und eingerichtetes Gerät sind die Daten nicht wiederherstellbar.
+Ein neues Kennwort erfordert keine Neuverschlüsselung. Es sperrt aber kein verlorenes Gerät aus.
+Geändert wird es in den Einstellungen (`sync_change_password`): Das bisherige Kennwort muss die
+Schlüsseldatei öffnen und denselben Datenschlüssel ergeben, der auf dem Gerät liegt. Dann wird
+nur `by_password` mit neuem Salt neu verschlüsselt und die Schlüsseldatei überschrieben. Die App
+liest sie danach zurück und prüft sie mit dem neuen Kennwort; schlägt das fehl, schreibt sie die
+bisherige Datei zurück. Ohne Kennwort, Wiederherstellungsschlüssel und eingerichtetes Gerät sind die Daten nicht wiederherstellbar.
 
 ## Ablage im Cloudspeicher
 

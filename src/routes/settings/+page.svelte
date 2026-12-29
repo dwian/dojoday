@@ -22,6 +22,7 @@
   import TodaySettings from "../../lib/components/TodaySettings.svelte";
   import { deleteRemote, disconnect } from "../../lib/sync/setup";
   import SyncSetupForm from "../../lib/components/SyncSetupForm.svelte";
+  import SyncPasswordForm from "../../lib/components/SyncPasswordForm.svelte";
   import RecoveryKeyCard from "../../lib/components/RecoveryKeyCard.svelte";
   import BackLink from "../../lib/components/BackLink.svelte";
 
@@ -43,6 +44,7 @@
   let formError = $state("");
 
   let confirmDisconnect = $state(false);
+  let changingPassword = $state(false);
   let confirmDelete = $state(false);
   let deleteUnderstood = $state(false);
 
@@ -140,11 +142,15 @@
     <p>{t("sync.connectedTo", { url: sync.url ?? "", user: sync.user ?? "" })}</p>
     <div class="row">
       <button disabled={sync.running} onclick={() => sync?.run()}>{t("sync.now")}</button>
-      {#if !confirmDisconnect && !confirmDelete}
+      {#if !confirmDisconnect && !confirmDelete && !changingPassword}
+        <button class="secondary" onclick={() => (changingPassword = true)}>{t("sync.password.change")}</button>
         <button class="secondary" onclick={() => (confirmDisconnect = true)}>{t("sync.disconnect")}</button>
         <button class="secondary danger" onclick={() => (confirmDelete = true)}>{t("sync.deleteRemote")}</button>
       {/if}
     </div>
+    {#if changingPassword}
+      <SyncPasswordForm onclose={() => (changingPassword = false)} />
+    {/if}
     {#if confirmDelete}
       <div class="card">
         <p>{t("sync.deleteRemoteConfirm")}</p>

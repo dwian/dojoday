@@ -287,6 +287,57 @@ pub async fn sync_join(
     store_credentials(&config, &data_key)
 }
 
+/// Changes the sync password. The current password must open the key file on the server and
+/// yield the data key of this device. Other devices keep working (they store the data key);
+/// the new password is needed only to join with a further device. After writing, the key file
+/// is read back and checked; if that fails, the previous file is written again.
+#[tauri::command]
+pub async fn sync_change_password(current: String, new_password: String) -> Result<(), CmdError> {
+    let current = Zeroizing::new(current);
+    let new_password = Zeroizing::new(new_password);
+    let config = load_config()?;
+    let data_key = load_data_key()?;
+    let dav = connect(&config)?;
+    let old_json = dav
+        .get(KEYFILE)
+        .await?
+        .ok_or_else(|| err("SYNC_NOT_FOUND", "the folder contains no sync"))?;
+    let key_file: KeyFile = serde_json::from_slice(&old_json).map_err(|e| err("SYNC_CRYPTO", e))?;
+
+    let kf = key_file.clone();
+    let opened = blocking(move || crypto::unlock_with_password(&kf, &current)).await?;
+    if *opened != *data_key {
+        return Err(err("SYNC_DECRYPT", "key file belongs to another sync"));
+    }
+    let dk = data_key.clone();
+    let pw = new_password.clone();
+    let changed =
+        blocking(move || crypto::change_password(&key_file, &dk, &pw, KdfParams::RECOMMENDED))
+            .await?;
+    let json = serde_json::to_vec_pretty(&changed).map_err(|e| err("SYNC_CRYPTO", e))?;
+    dav.put(KEYFILE, json).await?;
+
+    // Read back: the new file must open with the new password.
+    let check = async {
+        let json = dav
+            .get(KEYFILE)
+            .await?
+            .ok_or_else(|| err("SYNC_NOT_FOUND", "key file vanished"))?;
+        let kf: KeyFile = serde_json::from_slice(&json).map_err(|e| err("SYNC_CRYPTO", e))?;
+        let opened = blocking(move || crypto::unlock_with_password(&kf, &new_password)).await?;
+        if *opened == *data_key {
+            Ok(())
+        } else {
+            Err(err("SYNC_CRYPTO", "key file check failed"))
+        }
+    };
+    if let Err(e) = check.await {
+        dav.put(KEYFILE, old_json).await?;
+        return Err(e);
+    }
+    Ok(())
+}
+
 /// Removes credentials and data key from this device; data on the server remains.
 #[tauri::command]
 pub async fn sync_disconnect() -> Result<(), CmdError> {

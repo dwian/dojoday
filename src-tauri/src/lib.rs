@@ -75,6 +75,7 @@ pub fn run() {
             sync::sync_confirm_recovery_key,
             sync::sync_join,
             sync::sync_disconnect,
+            sync::sync_change_password,
             sync::sync_delete_remote,
             sync::sync_list,
             sync::sync_upload,

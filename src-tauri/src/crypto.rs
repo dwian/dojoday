@@ -302,9 +302,8 @@ pub fn unlock_with_recovery(kf: &KeyFile, recovery_key: &[u8; KEY_LEN]) -> Resul
     )?)
 }
 
-/// New password: only the password entry is re-encrypted, with a new salt. Log files stay
-/// unchanged. Not yet connected to the UI.
-#[allow(dead_code)]
+/// New password: only the password entry is re-encrypted, with a new salt. Log files, the
+/// recovery key and the data key stay unchanged.
 pub fn change_password(
     kf: &KeyFile,
     data_key: &[u8; KEY_LEN],

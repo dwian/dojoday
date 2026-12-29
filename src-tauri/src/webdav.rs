@@ -292,6 +292,23 @@ impl WebDav {
     }
 }
 
+impl WebDav {
+    /// Writes a file, replacing an existing one. Only for the key file when the password
+    /// changes; log files are written with `put_new` only.
+    pub async fn put(&self, path: &str, content: Vec<u8>) -> Result<()> {
+        let req = self
+            .request(Method::PUT, self.url(path)?)
+            .header("Content-Type", "application/octet-stream")
+            .body(content);
+        let resp = self.send(req).await?;
+        match resp.status() {
+            StatusCode::CREATED | StatusCode::NO_CONTENT | StatusCode::OK => Ok(()),
+            StatusCode::CONFLICT | StatusCode::NOT_FOUND => Err(WebDavError::NotFound),
+            s => Err(WebDavError::Status(s.as_u16())),
+        }
+    }
+}
+
 /// Error text for network errors while reading a response (for other modules).
 pub(crate) fn network_error(e: &reqwest::Error) -> WebDavError {
     WebDavError::Network(error_chain(e))
@@ -516,6 +533,12 @@ mod tests {
         );
         assert_eq!(dav.get(&path).await.unwrap().unwrap(), b"eins");
         assert_eq!(dav.get(&format!("{dir}/missing.log")).await.unwrap(), None);
+        // `put` replaces (key file on password change)
+        let replaced = format!("{dir}/keyfile.json");
+        dav.put(&replaced, b"alt".to_vec()).await.unwrap();
+        dav.put(&replaced, b"neu".to_vec()).await.unwrap();
+        assert_eq!(dav.get(&replaced).await.unwrap().unwrap(), b"neu");
+        dav.delete(&replaced).await.unwrap();
 
         let entries = dav.list(&dir).await.unwrap();
         assert_eq!(
