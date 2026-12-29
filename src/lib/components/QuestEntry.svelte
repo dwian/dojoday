@@ -8,6 +8,7 @@
   import { rhythmText } from "../i18n/rhythm";
   import { dateParts } from "../i18n/when";
   import CampaignMarker from "./CampaignMarker.svelte";
+  import DateParts from "./DateParts.svelte";
   import DoneButton from "./DoneButton.svelte";
   import EntryItem from "./EntryItem.svelte";
   import Icon from "./Icon.svelte";
@@ -68,9 +69,7 @@
   {/snippet}
   {#snippet meta()}
     {t(`difficulty.${q.difficulty}` as MessageKey)} · {t(`attribute.${q.attribute}` as MessageKey)}
-    {#each dates as part, i (i)}
-      {" · "}<span class={{ overdue: part.overdue }}>{part.text}{#if part.overdue}<span class="visually-hidden">{t("quest.overdue")}</span>{/if}</span>
-    {/each}
+    <DateParts parts={dates} />
     {#if repeatLabel}
       <a class="repeat-link" href={resolve("/recurring")} aria-label={repeatLabel} title={repeatLabel}><Icon name="repeat" /></a>
     {/if}
@@ -91,8 +90,4 @@
     color: var(--text-muted);
   }
 
-  .overdue {
-    color: var(--danger);
-    font-weight: 600;
-  }
 </style>

@@ -1,5 +1,6 @@
 <script lang="ts" module>
   export type IconName =
+    | "alert"
     | "arrowLeft"
     | "calendar"
     | "check"
@@ -26,6 +27,7 @@
   let { name, size }: { name: IconName; size?: number } = $props();
 
   const icons: Record<IconName, { size: number; body: Snippet }> = {
+    alert: { size: 14, body: alert },
     arrowLeft: { size: 24, body: arrowLeft },
     calendar: { size: 22, body: calendar },
     check: { size: 24, body: check },
@@ -50,6 +52,13 @@
 <svg viewBox="0 0 24 24" width={size ?? icon.size} height={size ?? icon.size} aria-hidden="true">
   {@render icon.body()}
 </svg>
+
+<!-- warning sign, e.g. for overdue dates -->
+{#snippet alert()}
+  <path d="M12 3.5L21.5 20H2.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+  <path d="M12 9.5v4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="12" cy="17" r="1.4" fill="currentColor" />
+{/snippet}
 
 <!-- back to the previous page -->
 {#snippet arrowLeft()}

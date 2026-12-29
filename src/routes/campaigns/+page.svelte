@@ -28,6 +28,7 @@
   import { dateParts } from "../../lib/i18n/when";
   import Icon from "../../lib/components/Icon.svelte";
   import BackLink from "../../lib/components/BackLink.svelte";
+  import DateParts from "../../lib/components/DateParts.svelte";
 
   const t = $derived(session.t);
   const view = $derived(session.view!);
@@ -249,9 +250,7 @@
         {#snippet meta()}
           {t(`campaign.${status(q) === "done" ? "questDone" : status(q)}` as MessageKey)} · {t(`difficulty.${q.difficulty}` as MessageKey)} · {t(`attribute.${q.attribute}` as MessageKey)}
           {#if q.after && view.quests.get(q.after)}{" · "}{t("campaign.after", { title: titleOf(q.after) })}{/if}
-          {#each datesOf(q) as part, i (i)}
-            {" · "}<span class={{ overdue: part.overdue }}>{part.text}{#if part.overdue}<span class="visually-hidden">{t("quest.overdue")}</span>{/if}</span>
-          {/each}
+          <DateParts parts={datesOf(q)} />
         {/snippet}
       </EntryItem>
     {/each}
@@ -329,8 +328,4 @@
     margin-right: 0.3rem;
   }
 
-  .overdue {
-    color: var(--danger);
-    font-weight: 600;
-  }
 </style>
