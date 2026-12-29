@@ -21,6 +21,19 @@ describe("German texts", () => {
   });
 });
 
+describe("composed keys", () => {
+  it("exist for every status of a campaign and its quests", () => {
+    for (const status of ["completed", "locked", "unlocked", "questDone"]) {
+      expect(de, status).toHaveProperty(`campaign.${status}`);
+    }
+  });
+
+  it("return the key instead of failing when a text is missing", () => {
+    const t = createTranslator("de", de, null);
+    expect(t("campaign.nothing" as MessageKey)).toBe("campaign.nothing");
+  });
+});
+
 describe("gendering of titles", () => {
   const title = (s: "m" | "w" | "d" | "x" | null, key: MessageKey) =>
     createTranslator("de", de, s)(key);

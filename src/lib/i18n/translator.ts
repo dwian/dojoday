@@ -22,7 +22,13 @@ export function createTranslator(
   return (key, values) => {
     let format = cache.get(key);
     if (!format) {
-      format = new IntlMessageFormat(messages[key], locale);
+      const text = messages[key];
+      // A missing text (dynamic key) must not break the page; the key shows what is missing.
+      if (typeof text !== "string") {
+        console.error(`Missing text: ${key}`);
+        return key;
+      }
+      format = new IntlMessageFormat(text, locale);
       cache.set(key, format);
     }
     return String(format.format({ ...base, ...values }));

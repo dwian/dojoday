@@ -163,6 +163,8 @@ export const de = {
   "campaign.afterNone": "Keine (sofort freigegeben)",
   "campaign.after": "nach „{title}“",
   "campaign.locked": "gesperrt",
+  "campaign.unlocked": "freigegeben",
+  "campaign.questDone": "erledigt",
   "campaign.marker": "Kampagne: {title}",
   "campaign.none": "Keine Kampagne",
   "campaign.limitReached": "Höchstens vier laufende Kampagnen neben der Wolkentor-Kampagne.",
