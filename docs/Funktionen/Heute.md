@@ -37,13 +37,35 @@ In der Oberfläche und in der Hilfe heißt die Supervision **Lagerfeuer**: ein B
 Rollenspiel für die Pause, in der man in Ruhe ordnet und plant. „Supervision“ bleibt der Begriff
 für die Funktion in diesem Konzept und im Code.
 
-Vor der Umsetzung zu klären:
+Umsetzung:
 
-- Wie die Supervision beginnt (Hinweis zur gewählten Zeit, eigener Knopf) und ob sie eine eigene
-  Ansicht ist oder ein Zustand der Seite Heute.
-- Ob die Zeiten der Supervision je Gerät gelten oder abgeglichen werden. Entschieden: abgeglichen,
-  wegen der Sperre der [Belohnungen](Belohnungen.md#sperre-durch-versäumte-lagerfeuer).
-- Ob Überfällige auf der Hauptseite immer sichtbar bleiben.
+- **Ablauf:** Während eines Zeitraums erscheint oben auf Heute die Karte „Lagerfeuer“ mit
+  farbigem Rahmen, aber nur, wenn es Überfällige gibt. Außerhalb steht unten ein ruhiger Hinweis
+  („2 überfällige Quests warten auf das nächste Lagerfeuer. Nächste: Mo., 08:00.“) mit dem Knopf
+  „Jetzt durchsehen“. Keine Benachrichtigung, kein roter Zähler.
+- **Zustand der Seite Heute,** keine eigene Ansicht; so braucht es keinen weiteren
+  Navigationspunkt.
+- **Aktionen:** „Auf heute“ und „Auf morgen“ setzen eine neue Fälligkeit und behalten die
+  Uhrzeit; dazu Bearbeiten (für ein anderes Datum), Erledigt und Löschen.
+- **Zeiten:** abgeglichen und auf allen Geräten gleich, wegen der Sperre der
+  [Belohnungen](Belohnungen.md#sperre-durch-versäumte-lagerfeuer). Voreinstellung beim Wechsel auf
+  „Nur am Lagerfeuer“: täglich 08:00 für 30 Minuten; „Zeitraum hinzufügen“ schlägt samstags 10:00
+  für 2 Stunden vor.
+- **Was als überfällig gilt:** fällig an einem früheren Tag. Was heute um 10:00 fällig war, bleibt
+  nach 10:00 auf der Seite (rot), sonst verschwände es mitten am Tag.
+- **Hauptseite:** Dort bleiben Überfällige immer sichtbar; sie ist der Ort für den vollständigen
+  Überblick.
+
+## Weitere Festlegungen
+
+- **Rituale:** täglich, solange das Tagesziel nicht erreicht ist; wöchentlich und monatlich, sobald
+  eine Ausführung wieder XP bringt (vorher würde man sie umsonst erledigen). Heute erledigte
+  Rituale verschwinden und zählen im Häkchen oben rechts.
+- **Heute Erledigtes:** grünes Häkchen mit Zahl oben rechts, Link zur Liste „Erledigt“; keine
+  Liste auf der Seite selbst.
+- **Reihenfolge der Abschnitte:** JDIs, Rituale, Quests wie auf der Hauptseite. Der Charakter
+  fehlt bewusst; seine Stelle nimmt eine Karte mit Titel und Datum ein, damit beim Wechsel
+  zwischen den Seiten nichts springt.
 
 ## Sortierung
 
