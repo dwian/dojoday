@@ -2,6 +2,8 @@
   // Rituals on the main page.
   import { resolve } from "$app/paths";
   import { session, type UserAction } from "../../app/session.svelte";
+  import { doneTodayRitual } from "../../domain/today";
+  import DoneChip from "../DoneChip.svelte";
   import RitualEntry from "../RitualEntry.svelte";
   import HomeSection from "./HomeSection.svelte";
 
@@ -15,12 +17,18 @@
 
   const t = $derived(session.t);
   const view = $derived(session.view!);
-  const rituals = $derived([...view.rituals.values()].filter((r) => !r.deleted));
+  const all = $derived([...view.rituals.values()].filter((r) => !r.deleted));
+  /** Rituals performed today are hidden and counted next to the heading. */
+  const rituals = $derived(all.filter((r) => !doneTodayRitual(r, session.today)));
+  const doneToday = $derived(all.length - rituals.length);
 </script>
 
 <HomeSection heading={t("ritual.heading")} accent="ritual" add={{ href: resolve("/rituals/new"), label: t("ritual.newHeading") }}>
-  {#if rituals.length === 0}
+  {#snippet extra()}<DoneChip count={doneToday} />{/snippet}
+  {#if all.length === 0}
     <p class="hint">{t("ritual.empty")}</p>
+  {:else if rituals.length === 0}
+    <p class="hint">{t("ritual.allDoneToday")}</p>
   {/if}
   <ul class="entries">
     {#each rituals as r (r.id)}

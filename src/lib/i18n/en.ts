@@ -225,7 +225,6 @@ export const en: Messages = {
   "quest.lockedHint": "locked – no XP until {attributes} {count, plural, one {has} other {have}} caught up",
   "quest.lockedDone": "no XP (locked)",
   "quest.openHeading": "Quests",
-  "quest.doneHeading": "Done ({count})",
   "quest.empty": "No open quests.",
 
   "jdi.heading": "JDIs",
@@ -258,6 +257,7 @@ export const en: Messages = {
   "ritual.dueBy": "by {date}",
   "ritual.xpFrom": "XP from {date}",
   "ritual.doneToday": "Done today",
+  "ritual.allDoneToday": "All rituals done for today.",
   "ritual.perform": "Done",
 
   "error.load": "The data could not be loaded: {message}",
@@ -277,7 +277,6 @@ export const en: Messages = {
   "nav.main": "Main page",
 
   "today.heading": "Today",
-  "today.doneLabel": "{count, plural, one {# entry} other {# entries}} done today",
   "today.noQuests": "No quests are due today.",
   "today.empty": "Nothing planned for today.",
   "today.allDone": "Everything done for today.",
@@ -295,9 +294,8 @@ export const en: Messages = {
   "supervision.finish": "Done",
 
   "done.heading": "Done",
+  "done.todayLabel": "{count, plural, one {# entry} other {# entries}} done today",
   "done.empty": "Nothing done yet.",
-  "done.more": "More",
-  "done.moreLabel": "Show all {count} done",
   "trash.heading": "Trash",
   "trash.empty": "The trash is empty.",
 

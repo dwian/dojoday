@@ -22,8 +22,11 @@ Von oben nach unten:
 2. **JDIs:** kleine Aufgaben. Titel eintippen, Eingabe drücken, fertig.
 3. **Rituale:** deine Gewohnheiten. Neue legst du über das Plus neben der Überschrift an.
 4. **Quests:** deine Aufgaben. Neue legst du ebenfalls über das Plus an. Darunter führen Links zu
-   den **Kampagnen** und, sobald es welche gibt, zu den **wiederkehrenden Quests**.
-5. **Erledigt:** was du zuletzt geschafft hast.
+   den **Kampagnen**, zur Liste **Erledigt** und, sobald es welche gibt, zu den **wiederkehrenden
+   Quests**.
+
+Was du heute erledigt hast, verschwindet aus den Listen. Ein Daumen mit Zahl neben der Überschrift
+zeigt, wie viel es war.
 
 Oben rechts liegen das Symbol der Synchronisation, der **Papierkorb** und die **Einstellungen**.
 

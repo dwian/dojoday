@@ -9,6 +9,7 @@
   import HomeSection from "../../lib/components/home/HomeSection.svelte";
   import JdiSection from "../../lib/components/home/JdiSection.svelte";
   import PageNav from "../../lib/components/home/PageNav.svelte";
+  import DoneChip from "../../lib/components/DoneChip.svelte";
   import Icon from "../../lib/components/Icon.svelte";
   import QuestEntry from "../../lib/components/QuestEntry.svelte";
   import RitualEntry from "../../lib/components/RitualEntry.svelte";
@@ -70,11 +71,7 @@
     <h1>{t("today.heading")}</h1>
     <span class="date">{formatLongDay(today, session.locale)}</span>
     <span class="right">
-      {#if content.doneToday > 0}
-        <a class="done" href={resolve("/done")} title={t("today.doneLabel", { count: content.doneToday })} aria-label={t("today.doneLabel", { count: content.doneToday })}>
-          <Icon name="check" size={16} />{content.doneToday}
-        </a>
-      {/if}
+      <DoneChip count={content.doneToday} />
       {#if readyCount > 0}
         <a class="trophy" href={resolve("/rewards")} title={t("reward.readyCount", { count: readyCount })} aria-label={t("reward.readyCount", { count: readyCount })}>
           <Icon name="trophy" size={18} />
@@ -181,16 +178,6 @@
     align-items: center;
     gap: 0.6rem;
     margin-left: auto;
-  }
-
-  /* Completed today: count with check mark, leads to the done list */
-  .done {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.15rem;
-    color: var(--ok);
-    font-weight: 600;
-    text-decoration: none;
   }
 
   /* Colored frame so the supervision catches the eye; amber, not red (no alarm) */

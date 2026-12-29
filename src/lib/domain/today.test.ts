@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createEvent, type AnyEvent, type EventPayloads, type EventType } from "./events";
 import { initialHlc, tick, type Hlc } from "./hlc";
 import { projectGame } from "./game";
-import { inSupervision, moveDue, nextSupervision, todayContent, type SupervisionWindow } from "./today";
+import { doneTodayByKind, inSupervision, moveDue, nextSupervision, todayContent, type SupervisionWindow } from "./today";
 
 const TODAY = "2027-01-10";
 
@@ -16,6 +16,10 @@ function device() {
       now += 60_000;
       clock = tick(clock, now);
       events.push(createEvent(type, entity, data, clock) as AnyEvent);
+    },
+    counts: () => {
+      const s = projectGame(events);
+      return doneTodayByKind(s.quests, s.rituals, TODAY);
     },
     content: (now = new Date(2027, 0, 10, 12, 0)) => {
       const s = projectGame(events);
@@ -107,6 +111,22 @@ describe("todayContent", () => {
     d.emit("quest.created", "A", { title: "Boxes", difficulty: "easy", campaign: "c", due: TODAY });
     d.emit("quest.created", "B", { title: "Pack", difficulty: "easy", campaign: "c", after: "A", due: TODAY });
     expect(ids(d.content().quests)).toEqual(["A"]);
+  });
+});
+
+describe("doneTodayByKind", () => {
+  it("counts entries completed today per section", () => {
+    const d = device();
+    d.emit("quest.created", "j", { title: "Call", difficulty: "trivial", kind: "jdi" });
+    d.emit("quest.created", "q1", { title: "One", difficulty: "easy" });
+    d.emit("quest.created", "q2", { title: "Two", difficulty: "easy" });
+    d.emit("ritual.created", "r", { title: "Walk", difficulty: "easy", attribute: "body", frequency: "daily" });
+    d.emit("quest.completed", "j", {});
+    d.emit("quest.completed", "q1", {});
+    d.emit("quest.completed", "q2", {});
+    d.emit("quest.deleted", "q2", {});
+    d.emit("ritual.performed", "r", { day: TODAY });
+    expect(d.counts()).toEqual({ jdi: 1, quest: 1, ritual: 1 });
   });
 });
 

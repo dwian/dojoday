@@ -5,10 +5,6 @@ Die hier veröffentlichten Ideen sollen zur Abstimmung gestellt werden. Wie das 
 
 Erst einmal eine kurze Beschreibung der Ideen, unten kommt dann der technische Kram.
 
-## Erledigte Quests ausblenden
-
-Für den aktuellen Tag erledigte Rituale können auf der Hauptseite ausgeblendet werden. Aktuell werden alle Erledigten nach unten geordnet und geben einen Rattenschwanz, den wahrscheinlich niemand braucht. Stattdessen könnte die Anzahl der heute erledigten Quests rechts neben der Überschrift stehen (vllt. zusammen mit einem Daumen-hoch-Symbol in Orange). Alle früher erledigten Quests verschwinden einfach in eine extra Ansicht - wenn man mal sehen will, womit man so seine Zeit verbringt. Das Gleiche könnte man auch bei Ritualen und JDIs tun.
-
 ## Streak-Meilensteine als Belohnung
 
 Eine [Belohnung](Funktionen/Belohnungen.md) könnte auch an den Streak eines Rituals gebunden sein,

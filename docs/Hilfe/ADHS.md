@@ -45,7 +45,7 @@ Schon ein „Oh, das wollte ich ja auch noch machen“ genügt, und die Aufgabe 
   einer Woche einschlafen.
 - **Checklisten für Routinen.** Eine Morgenroutine mit Unterpunkten nimmt das Nachdenken ab, was
   als Nächstes kommt.
-- **Erfolge sehen.** Die Liste **Erledigt** auf der Hauptseite zeigt, was du geschafft hast, auch
+- **Erfolge sehen.** Die Liste **Erledigt** (Daumen neben den Überschriften) zeigt, was du geschafft hast, auch
   an Tagen, die sich unproduktiv anfühlen.
 
 ## Neu anfangen

@@ -9,9 +9,6 @@ export function completedNewestFirst(quests: Iterable<Quest>): Quest[] {
     .sort((a, b) => (a.completedAt! < b.completedAt! ? 1 : a.completedAt! > b.completedAt! ? -1 : 0));
 }
 
-/** Number of completed entries shown on the start page. */
-export const DONE_PREVIEW = 5;
-
 /**
  * Open quests or JDIs that can be worked on (campaign quests only once unlocked), sorted by due
  * date (JDIs have none). Used by the JDI and quest sections of the start page. With `hideScheduled`, entries

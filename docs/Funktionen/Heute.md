@@ -1,12 +1,11 @@
 # Heute (Tagesseite)
 
-Die Hauptseite zeigt alles: Charakter, JDIs, Rituale, Quests und Erledigtes. Mit der Zeit wird sie
-voll. Die Seite **Heute** zeigt nur, was für diesen Tag wichtig ist, vergleichbar mit der
+Die Hauptseite zeigt alles: Charakter, JDIs, Rituale und Quests. Mit der Zeit wird sie voll. Die Seite **Heute** zeigt nur, was für diesen Tag wichtig ist, vergleichbar mit der
 Tagesansicht eines Kalenders. Eine Wochen- oder Monatsseite ist nicht vorgesehen.
 
-Die Hauptseite bleibt bestehen und unverändert. Heute ist eine zusätzliche Seite. Unterseiten
-(Erledigt, Kampagnen, Papierkorb, Einstellungen, neue Quest) führen zu der Seite zurück, von der
-aus man sie geöffnet hat.
+Die Hauptseite bleibt bestehen. Heute ist eine zusätzliche Seite. Unterseiten (Erledigt,
+Kampagnen, Papierkorb, Einstellungen, neue Quest) führen zu der Seite zurück, von der aus man sie
+geöffnet hat.
 
 ## Inhalt
 
@@ -20,8 +19,16 @@ aus man sie geöffnet hat.
 - **Rituale,** die heute anstehen.
 - **JDIs:** alle offenen. JDIs haben keine Termine und sind immer aktiv. Das Motto für JDIs lautet:
   Mach sie oder wirf sie weg.
-- **Heute Erledigtes,** etwa als Zahl neben der Überschrift (siehe auch die Idee
-  [Erledigte Quests ausblenden](../Ideen.md#erledigte-quests-ausblenden)).
+- **Heute Erledigtes** als Zahl, siehe unten.
+
+## Erledigtes
+
+Auf der Hauptseite und auf Heute verschwindet, was erledigt ist. Heute ausgeführte Rituale
+verlassen die Liste, bis sie wieder anstehen. Neben den Überschriften JDIs, Rituale und Quests
+steht stattdessen ein Daumen mit der Zahl der heute erledigten Einträge, auf Heute eine
+Gesamtzahl. Ein Tipp darauf öffnet die Liste aller erledigten Einträge, die außerdem über den
+Link „Erledigt“ unter den Quests erreichbar ist. Der frühere Abschnitt „Erledigt“ auf der
+Hauptseite entfällt.
 
 ## Überfällige Einträge
 

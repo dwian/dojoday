@@ -67,12 +67,14 @@ function openToday(r: Ritual, today: Day): boolean {
   return s.doneToday === 0 && s.xpFrom === null;
 }
 
-function doneTodayRitual(r: Ritual, today: Day): boolean {
+/** Performed today (daily: target met). */
+export function doneTodayRitual(r: Ritual, today: Day): boolean {
   const s = ritualStatus(r, today);
   return r.frequency === "daily" ? s.completeToday : s.doneToday > 0;
 }
 
-function completedOn(q: Quest): Day | null {
+/** Ritual day of the completion, or null while open. */
+export function completedOn(q: Quest): Day | null {
   return q.completedAt ? ritualDay(new Date(parseHlc(q.completedAt).wall)) : null;
 }
 
@@ -93,6 +95,20 @@ export function todayContent(
     jdis: actionable.filter((q) => q.kind === "jdi").sort(byRemainingTime),
     rituals: liveRituals.filter((r) => openToday(r, today)),
     doneToday: doneQuests + liveRituals.filter((r) => doneTodayRitual(r, today)).length,
+  };
+}
+
+/** Entries completed today per section of the main page. */
+export function doneTodayByKind(
+  quests: ReadonlyMap<string, Quest>,
+  rituals: ReadonlyMap<string, Ritual>,
+  today: Day,
+): { jdi: number; quest: number; ritual: number } {
+  const done = [...quests.values()].filter((q) => !q.deleted && completedOn(q) === today);
+  return {
+    jdi: done.filter((q) => q.kind === "jdi").length,
+    quest: done.filter((q) => q.kind === "quest").length,
+    ritual: [...rituals.values()].filter((r) => !r.deleted && doneTodayRitual(r, today)).length,
   };
 }
 
