@@ -1,6 +1,6 @@
 /**
  * Runs the calendar sync and exposes its status to CalendarSettings and CalendarSyncButton.
- * Syncs when the app opens and on demand (docs/Funktionen/Kalender.md).
+ * Syncs when the app opens and on demand (docs/de/Funktionen/Kalender.md).
  */
 
 import type { AppService } from "./appService";

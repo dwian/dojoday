@@ -1,5 +1,5 @@
 /**
- * Due and scheduled dates of quests (docs/Funktionen/Faelligkeit-und-Planung.md).
+ * Due and scheduled dates of quests (docs/de/Funktionen/Faelligkeit-und-Planung.md).
  * Values are local time without time zone: "YYYY-MM-DD" or "YYYY-MM-DDTHH:MM".
  * A due date without time lasts until the end of that (ritual) day, with time until that moment.
  */

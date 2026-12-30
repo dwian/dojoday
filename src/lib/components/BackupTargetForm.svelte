@@ -1,6 +1,6 @@
 <script lang="ts">
   // Choose the backup target: WebDAV or a folder (in a cloud app, on an external medium or on the
-  // device), in the order of preference from docs/Funktionen/Datensicherung.md. Used by
+  // device), in the order of preference from docs/de/Funktionen/Datensicherung.md. Used by
   // BackupSettings and the setup assistant.
   import { session } from "../app/session.svelte";
   import { toBackupError } from "../app/backupController.svelte";

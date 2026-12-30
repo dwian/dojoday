@@ -1,5 +1,5 @@
 /**
- * Reset (docs/Funktionen/Zuruecksetzen.md). Effect of a `game.reset` event at its position in
+ * Reset (docs/de/Funktionen/Zuruecksetzen.md). Effect of a `game.reset` event at its position in
  * HLC order:
  * - XP (total and per attribute) and all streaks become zero,
  * - completed quests and JDIs, the trash, ended series and completed campaigns (with their

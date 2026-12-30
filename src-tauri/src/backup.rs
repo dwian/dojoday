@@ -1,4 +1,4 @@
-//! Backup files and targets (docs/Funktionen/Datensicherung.md).
+//! Backup files and targets (docs/de/Funktionen/Datensicherung.md).
 //!
 //! The UI sends the backup content (JSON of all events) and receives it back for a restore. Here
 //! it is compressed with gzip, encrypted with the backup password (`crypto::encrypt_backup`) and

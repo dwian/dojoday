@@ -1,5 +1,5 @@
 /**
- * Calendar sync (docs/Funktionen/Kalender.md), run by CalendarController on app start
+ * Calendar sync (docs/de/Funktionen/Kalender.md), run by CalendarController on app start
  * and on demand:
  * 1. Read back: own entries that changed in the calendar (different ETag) or were deleted are
  *    applied to their quests, open quests only.

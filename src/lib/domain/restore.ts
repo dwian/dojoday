@@ -1,5 +1,5 @@
 /**
- * Time machine (docs/Funktionen/Zeitmaschine.md). Events are immutable, so a `game.restored`
+ * Time machine (docs/de/Funktionen/Zeitmaschine.md). Events are immutable, so a `game.restored`
  * event hides all events between `until` and itself, on every device. Events after it count
  * again. A later journey to a point inside a hidden range makes that range visible again.
  */

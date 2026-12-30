@@ -1,5 +1,5 @@
 /**
- * Recurring quests (docs/Funktionen/Wiederkehrende-Quests.md).
+ * Recurring quests (docs/de/Funktionen/Wiederkehrende-Quests.md).
  *
  * A template creates occurrences as ordinary quests with ID `<template>:<k>`. At most one
  * occurrence is open; the next one is created once the previous one is completed or deleted

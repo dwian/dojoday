@@ -1,5 +1,5 @@
 /**
- * Content of a backup file before compression and encryption (docs/Funktionen/Datensicherung.md):
+ * Content of a backup file before compression and encryption (docs/de/Funktionen/Datensicherung.md):
  * all events as JSON. Device-specific data (device ID, sync state, credentials) is not included.
  */
 

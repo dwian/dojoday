@@ -1,6 +1,6 @@
 <script lang="ts">
   // "Today": only what is due or scheduled for today, the rituals still open and all JDIs
-  // (docs/Funktionen/Heute.md). Overdue quests either appear in the list or wait for a supervision.
+  // (docs/de/Funktionen/Heute.md). Overdue quests either appear in the list or wait for a supervision.
   import { onMount } from "svelte";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";

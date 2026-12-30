@@ -1,5 +1,5 @@
 /**
- * One backup run (docs/Funktionen/Datensicherung.md), driven by BackupController: write a new
+ * One backup run (docs/de/Funktionen/Datensicherung.md), driven by BackupController: write a new
  * backup, then delete old ones by the retention rules.
  */
 

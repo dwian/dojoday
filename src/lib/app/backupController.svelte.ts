@@ -1,6 +1,6 @@
 /**
  * Backup state and actions for the settings page, the start page prompt and the setup assistant
- * (docs/Funktionen/Datensicherung.md). Backs up on app start when due; if the target cannot be
+ * (docs/de/Funktionen/Datensicherung.md). Backs up on app start when due; if the target cannot be
  * reached, the start page asks whether to retry, change the target or postpone.
  */
 

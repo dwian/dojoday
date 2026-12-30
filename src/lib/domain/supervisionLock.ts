@@ -1,5 +1,5 @@
 /**
- * Lock of the rewards after missed supervisions ("Lagerfeuer", docs/Funktionen/Belohnungen.md).
+ * Lock of the rewards after missed supervisions ("Lagerfeuer", docs/de/Funktionen/Belohnungen.md).
  * A supervision is done if no quest is overdue when its window ends, otherwise missed. Three
  * missed supervisions in a row lock the rewards; any moment afterwards without overdue quests
  * (a supervision done, also outside the windows) lifts the lock.

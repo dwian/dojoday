@@ -1,5 +1,5 @@
 /**
- * Mapping between quests and calendar entries (VEVENT), docs/Funktionen/Kalender.md.
+ * Mapping between quests and calendar entries (VEVENT), docs/de/Funktionen/Kalender.md.
  * One entry per quest with a date (JDIs have none):
  * - scheduled and due: from the scheduled to the due date,
  * - only one of them: on that date,

@@ -1,5 +1,5 @@
 /**
- * Content of the "Today" page (docs/Funktionen/Heute.md): what is due or scheduled for today,
+ * Content of the "Today" page (docs/de/Funktionen/Heute.md): what is due or scheduled for today,
  * the rituals still open today, all open JDIs and the number of entries completed today.
  */
 

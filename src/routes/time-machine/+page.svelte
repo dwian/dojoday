@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Time machine (docs/Funktionen/Zeitmaschine.md): choose a moment in the past or undo an earlier
+  // Time machine (docs/de/Funktionen/Zeitmaschine.md): choose a moment in the past or undo an earlier
   // journey, check the preview, confirm. A fresh backup is made before every journey.
   import { resolve } from "$app/paths";
   import { goto } from "$app/navigation";

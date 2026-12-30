@@ -1,4 +1,4 @@
-//! Calendar access via CalDAV (docs/Funktionen/Kalender.md).
+//! Calendar access via CalDAV (docs/de/Funktionen/Kalender.md).
 //!
 //! Separate from sync: own credentials, own keystore entry. The app only reads and writes its
 //! own entries named `dojoday-<id>.ics`; other entries of the calendar are neither listed nor

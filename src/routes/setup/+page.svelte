@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Setup assistant on first start (docs/Funktionen/Datensicherung.md, "Einrichtungsassistent").
+  // Setup assistant on first start (docs/de/Funktionen/Datensicherung.md, "Einrichtungsassistent").
   // The backup is mandatory on every path; sync, calendar and salutation follow.
   import { resolve } from "$app/paths";
   import { goto } from "$app/navigation";

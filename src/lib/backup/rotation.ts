@@ -1,5 +1,5 @@
 /**
- * When to back up and which backups to delete (docs/Funktionen/Datensicherung.md). Retention
+ * When to back up and which backups to delete (docs/de/Funktionen/Datensicherung.md). Retention
  * keeps the newest backup of each of the most recent days, weeks and months that have one, like
  * `restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6`. Periods use local time.
  */

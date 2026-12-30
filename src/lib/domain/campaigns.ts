@@ -1,5 +1,5 @@
 /**
- * Campaigns (docs/Funktionen/Kampagnen.md).
+ * Campaigns (docs/de/Funktionen/Kampagnen.md).
  *
  * Implements the logic of quests in campaigns as documented
  */

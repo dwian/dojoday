@@ -1,5 +1,5 @@
 /**
- * Rewards (docs/Funktionen/Belohnungen.md): chosen by the player, earned by reaching a level of
+ * Rewards (docs/de/Funktionen/Belohnungen.md): chosen by the player, earned by reaching a level of
  * the character or an attribute, or by completing a campaign. Claiming costs nothing; whether a
  * reward is ready is always derived from the current game state.
  */

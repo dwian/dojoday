@@ -1,5 +1,5 @@
 /**
- * Ritual rules (docs/Funktionen/Rituale.md), applied per event by `projectGame` (game.ts).
+ * Ritual rules (docs/de/Funktionen/Rituale.md), applied per event by `projectGame` (game.ts).
  *
  * - An execution only counts if it is at least 60 seconds after the last counted one.
  * - Daily: XP once per day when the daily target is met; the streak grows if the previous day

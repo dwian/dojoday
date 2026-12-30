@@ -1,5 +1,5 @@
 //! Files in a user-chosen folder on Android, through the Storage Access Framework
-//! (docs/Funktionen/Datensicherung.md). The Android file picker of the dialog plugin cannot
+//! (docs/de/Funktionen/Datensicherung.md). The Android file picker of the dialog plugin cannot
 //! choose folders, and the fs plugin is limited to the app folder.
 //!
 //! - `plugin:folder|pick` (UI): lets the user choose a folder; returns its URI or null.

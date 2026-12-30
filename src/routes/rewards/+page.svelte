@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Rewards (docs/Funktionen/Belohnungen.md): ready ones first with "claimed", then those still
+  // Rewards (docs/de/Funktionen/Belohnungen.md): ready ones first with "claimed", then those still
   // to be earned, then those claimed for good. With `?campaign=<id>` (after activating a
   // campaign) the form opens with that campaign as target; choosing a reward is optional.
   import { goto } from "$app/navigation";

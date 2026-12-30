@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  // Reset (docs/Funktionen/Zuruecksetzen.md): choose the open entries to keep, then confirm explicitly.
+  // Reset (docs/de/Funktionen/Zuruecksetzen.md): choose the open entries to keep, then confirm explicitly.
   // Campaigns only as a whole, series with their open occurrence.
   import { goto } from "$app/navigation";
   import { session } from "../../lib/app/session.svelte";
