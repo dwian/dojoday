@@ -1,10 +1,30 @@
 # Erste Schritte
 
+## Installation
+
+Wenn du diesen Text hier auf GitHub gefunden hast, dann ist DojoDay bei dir vielleicht noch gar nicht installiert.
+
+**!!! Achtung Beta !!!**
+
+Bisher sind alle verfügbaren Versionen bei weitem noch nicht ausreichend getestet. Ich habe das selbst ausführlich getan, aber als Entwickler kommt man auf bestimmte Fehler gar nicht, weil man sich die 'richtige' Bedienung ja selber ausgedacht hat.
+Wenn du irgendetwas Seltsames, etwas Verbesserungswürdiges oder einfach einen Fehler findest, dann lasse es mich bitte über die GitHub Issues wissen.
+
+### Mobiltelefon
+
+Von GitHub lädst du dir die APK-Datei direkt aus dein Telefon. Da die Datei nicht von einem App-Store kommt, musst du dein Telefon erst in den Entwicklermodus bringen. Lass dir das für dein Telefon von der Suchmaschine deiner Wahl erklären. Es ist je nach Androidversion und Hersteller unterschiedlich.
+
+### Linux
+
+Du hast die Wahl zwischen RPM, DEB und AppImage. Je nach Paket und wie du DojoDay einsetzen willst, sind hier eventuell Nacharbeiten notwendig. Ansonsten einfach per Doppelklick installieren.
+
+### Windows
+DojoDay funktioniert nur unter Windows 11, ist aber auch hier bisher komplett ungetestet. Ein Überraschungspaket. 
+
 ## Beim ersten Start
 
 Ein Assistent führt in wenigen Schritten durch die Einrichtung. Zu Beginn wählst du einen Weg:
 
-- **Neu beginnen:** für den ersten Start.
+- **Neu beginnen:** für den allerersten Start.
 - **Sicherung einspielen:** wenn deine Daten verloren gegangen sind und du eine Sicherung hast.
 - **Mit einem anderen Gerät verbinden:** wenn DojoDay schon auf einem anderen Gerät mit Synchronisation läuft, siehe [Synchronisation einrichten](Synchronisation.md).
 
@@ -22,11 +42,8 @@ Von oben nach unten:
 2. **JDIs:** kleine Aufgaben. Titel eintippen, Eingabe drücken, fertig.
 3. **Rituale:** deine Gewohnheiten. Neue legst du über das Plus neben der Überschrift an.
 4. **Quests:** deine Aufgaben. Neue legst du ebenfalls über das Plus an. Darunter führen Links zu
-   den **Kampagnen**, zur Liste **Erledigt** und, sobald es welche gibt, zu den **wiederkehrenden
-   Quests**.
-
-Was du heute erledigt hast, verschwindet aus den Listen. Ein Daumen mit Zahl neben der Überschrift
-zeigt, wie viel es war.
+   den **Kampagnen** und, sobald es welche gibt, zu den **wiederkehrenden Quests**.
+5. **Erledigt:** was du zuletzt geschafft hast.
 
 Oben rechts liegen das Symbol der Synchronisation, der **Papierkorb** und die **Einstellungen**.
 

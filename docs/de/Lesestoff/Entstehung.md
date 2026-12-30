@@ -1,0 +1,21 @@
+# Entstehung
+
+Wer die "ganze Geschichte" der Entstehung von DojoDay und meinem persönlichen Weg mit Obsidian kennenlernen will, der kann sich gerne mal auf meiner [Webseite](https://www.drya.de) umsehen.
+
+Ansonsten hier die Kurzversion:
+
+Ende 2025 habe ich Obsidian für mich entdeckt. Die Idee eines zweiten Gehirns war sehr interessant und es hat bis zu einem gewissen Grad sogar funktioniert. Wer sich damit beschäftigen will, der findet die App auf [https://Obsidian.md]. Sei aber gewarnt: Ähnlich wie auch DojoDay, kann auch diese App zur Falle werden, denn es gibt inzwischen wahrscheinlich bald an die 3000 (!) Plugins für jeden nur erdenklichen Zweck. 
+
+Da ich auf die zahlreichen Warnungen in diversen Youtubevideos gehört hatte, war die App nach einigen Wochen auf Mobiltelefon und PC eingerichtet und miteinander synchronisiert. Alle Infos immer überall dabei zu haben und sie miteinander verknüpfen zu können, war tatsächlich ein riesen Gewinn. Immer alles aufschreiben zu können, was einem gerade durch den Kopf geht und es überall wieder nachlesen zu können, ist phantastisch. Vor allem, wenn das Telefon die Default-Tätigkeit ist- nix zu tun (oder Prokrastinationsdruck)? Zack! Telefon in der Hand. Weil Obsidian aber Spaß macht, ist man gleich in der App und guckt, was man irgendwann so ales gekritzelt hat und verbindet die alten mit neuen Gedanken.
+
+Genau deshalb funktionierte plötzlich, was Jahrzehnte vorher scheiterte: Todo-Liste schreiben, Tagesnotizen (Tagebuch), regelmäßige Erfassung von Gesundheitsdaten etc. All das funktionierte früher immer nur ein paar Wochen... maximal. Jetzt war es der Standard, genau darauf zu schauen, wenn ich nichts anderes machen wollte. Das hieß nicht unbedingt, dass ich die Todos dann auch alle brav abgearbeitet hätte. Aber immerhin vergaß ich sie nicht mehr einfach.
+
+Das lief dann plötzlich mehr als ein halbes Jahr fast lückenlos. Dann stiegen aber die Ansprüche. Ich baute eine Ansicht mit Diagrammen für den Blutdruckverlauf. Ich schrieb mir wiederkehrende Tasks auf: Für's Wäsche machen, Bett neu beziehen, Kontobuchungen überprüfen usw. Auch das funktionerte nicht perfekt, aber immerhin deutlich besser als vorher.
+
+Dann stieß ich allerdings an die ersten Grenzen. Termine musste ich im Kalender und in Obsidian als Task eintragen. Doppelte Arbeit. Redundanz. Widerlich! Tasks. die riesig waren und Aufgaben beschrieben, die sich über Wochen hinzogen. Nicht zu schaffen. Überfällige Aufgaben oder welche, die einfach nur im Weg waren, weil ich sie sowieso nur vielleicht irgendwann machen wollte. Die Aufgabenliste müllte zu.
+
+Das war die Geburtsstunde von DojoDay, auch wenn der Name viel später kam. Tagesnotizen mit Vorlagen, die einfach jeden Morgen automatisch aufgingen, sobald man die App öffnete. Strukturierte Aufgaben aus Einzelaufgaben, jede nur so lang, wie üblicherweise die Konzentration reicht. Viele weitere Ideen... und die ersten Grenzen. Einen Task zu einer Aufgabe im Kalender machen? Geht nicht; widerspricht schlicht den Designvorgaben der App. Nicht einmal Benachrichtigungen ließen sich machen. Aber es war das beste, was ich hatte. Nur dass das die Weiterentwicklung bremste und ich wollte doch diese Funktionen zu einem eigenen Plugin zusammenbauen. Ging nicht mehr: Hyperfokus aus.
+
+Ich nutze Obsidian trotzdem weiter mit annähernd dem gleichen Enthusiasmus wie vorher. Inzwischen hatte ich einige andere Diinge getan; unter anderem erste Erfahrungen mit der KI Claude gemacht. Kurz vor Weihnachten wollte ich dieses bereits begonnene Plugin fertig machen und stellte fest, dass die Updates für Obsidian, die inzwischen erschienen waren, mein Plugin ziemlich häßlich aussehen ließen. Zu der Zeit hieß es übrigens schon Dojoday.
+
+Am 25.12.2026 fragte ich Claude, ob er sich mein Plugin-Repository mal ansehen könnte und ob man daraus nicht eine Android-App machen könnte. Am Abend des 27. hatte ich eine App, die auf Android, Linux und (angeblich auch) Windows11 lief. Die wesentlichen Funktionen waren enthalten und noch einige, die ich vorher nicht bauen konnte. Ab den 30.12. fing ich an, meine lückenhafte und teils nicht mehr korrekte Dokumentation (und z.B. diesen Text) zu schreiben. So war das. 

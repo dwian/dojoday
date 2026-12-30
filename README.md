@@ -18,7 +18,7 @@
 ## English
 
 > **Status:** early version (0.1.0). Linux and Android. Windows packages are built but untested.
-> The user interface is currently **German only**; more languages are planned.
+> The user interface is German or English; more languages are planned. English translations for the help pages are not yet finished.
 
 ### What is DojoDay?
 
@@ -68,7 +68,7 @@ npm run tauri dev
 
 ### Documentation
 
-The documentation is in German: a [user guide](docs/README.md#hilfe) with tips for ADHD, and
+The documentation is in German: a [user guide](docs/de/README.md#hilfe) with tips for ADHD, and
 [docs/](docs/README.md) with features, architecture, security and notes for contributors.
 
 ### How DojoDay was made

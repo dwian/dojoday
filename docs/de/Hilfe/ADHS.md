@@ -1,12 +1,11 @@
 # Tipps bei ADHS
 
-DojoDay ist mit Blick auf ADHS entstanden. Es ersetzt keine Diagnose und keine Behandlung, kann
+DojoDay ist mit Blick auf ADHS entstanden und weil es mir, nach vielen Versuchen mit anderen Tools, wirklich geholfen hat. Es ersetzt keine Diagnose und keine Behandlung, kann
 aber den Alltag etwas leichter machen.
 
 ## Vorweg
 
-Viele werden sich in den folgenden Beschreibungen wiedererkennen, mit oder ohne Diagnose. Wir sind
-alle nach demselben Bauplan gebaut. Aber so, wie fast alle Menschen Beine haben und trotzdem
+Viele werden sich in den folgenden Beschreibungen wiedererkennen, mit oder ohne Diagnose. Wir sind alle nach demselben Bauplan gebaut. Aber so, wie fast alle Menschen Beine haben und trotzdem
 verschieden laufen, ist es auch mit dem Kopf: ADHS ist ein Spektrum, kein Entweder-oder.
 
 Deshalb eine Bitte an alle, die sich nicht betroffen fühlen: Sätze wie „Das kenne ich auch“ oder
