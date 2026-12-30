@@ -16,7 +16,7 @@ scheitert sie, findet keine Reise statt.
 
 ## Umsetzung im Ereignismodell
 
-Ereignisse sind unveränderlich ([Ereignisse](../Technik/Ereignisse.md)). Eine Reise schreibt
+Ereignisse sind unveränderlich ([Ereignisse](../../Technik/Ereignisse.md)). Eine Reise schreibt
 deshalb ein Ereignis `game.restored` mit dem Ziel `until` (ein HLC-Wert; eingeführt mit
 Schemaversion 2). Es blendet alle Ereignisse zwischen `until` und sich selbst aus, auf allen
 Geräten. Änderungen danach gelten wieder normal. Gelöscht wird nichts.
@@ -31,7 +31,7 @@ Reisen gegen ein unabhängiges Modell der erlebten Zeitlinie prüft, und einen T
 
 Datenmenge: Eine Reise schreibt ein Ereignis von etwa 200 Byte. Die ausgeblendeten Ereignisse
 bleiben im Protokoll, der Speicherbedarf sinkt also nicht. Erst die geplante Zusammenfassung der
-Altdaten ([Synchronisation](../Technik/Synchronisation.md#ablage-im-cloudspeicher)) darf sie
+Altdaten ([Synchronisation](../../Technik/Synchronisation.md#ablage-im-cloudspeicher)) darf sie
 entfernen; die Sicherung vor jeder Reise bewahrt sie dafür auf.
 
 ## Grenzen

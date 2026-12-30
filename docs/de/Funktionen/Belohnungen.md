@@ -15,7 +15,7 @@ verdient hat; einlösen muss man sie selbst.
 - Einmalig oder wiederkehrend (Charakter und Attribut): „alle N Stufen“. Weil höhere Stufen mehr XP
   brauchen, kommen wiederkehrende Belohnungen mit der Zeit seltener.
 - Belohnungen kosten nichts. XP bleiben Fortschritt und werden keine Währung (zur Alternative siehe
-  [Belohnungen mit ausgegebenen XP](../Ideen.md#belohnungen-mit-ausgegebenen-xp)).
+  [Belohnungen mit ausgegebenen XP](../../Ideen.md#belohnungen-mit-ausgegebenen-xp)).
 
 ## Ablauf
 

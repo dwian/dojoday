@@ -28,9 +28,12 @@ Romans verwenden. Im Code heißt die Wolkentor-Kampagne `skygate`.
 **Lagerfeuer** (die Supervision überfälliger Quests) heißt im Englischen **campfire**. Die Titel
 sind im Englischen nicht gegendert; der Dan wird als Ordnungszahl geschrieben („2nd Dan“).
 
-Die Hilfeseiten unter `docs/Hilfe/` gibt es bisher nur auf Deutsch.
+Die Benutzerdokumentation steht auf Deutsch unter `docs/de/` und auf Englisch unter `docs/en/`,
+mit englischen Dateinamen (`Help/`, `Features/`, `Reading/`). Änderungen an einer Seite sind in
+der anderen Sprache nachzuführen. Verweise auf Seiten, die es nur auf Deutsch gibt (`docs/Technik/`,
+`docs/Entwicklung/`, `docs/Ideen.md`), tragen in der englischen Fassung den Zusatz „in German“.
 
-Welche Formen die Titel je Anrede haben, steht unter [Anrede](../Funktionen/Anrede.md).
+Welche Formen die Titel je Anrede haben, steht unter [Anrede](../de/Funktionen/Anrede.md).
 
 [^icu]: FormatJS: [Message syntax](https://formatjs.github.io/docs/core-concepts/icu-syntax)
 [^kirkus]: Kirkus Reviews: [Freedom™ by Daniel Suarez](https://www.kirkusreviews.com/book-reviews/daniel-suarez/freedomtm/)

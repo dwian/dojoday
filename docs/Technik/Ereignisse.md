@@ -151,20 +151,20 @@ erDiagram
 ```
 
 - **Quest und JDI** sind dasselbe Objekt, unterschieden durch `kind`, das beim Anlegen
-  festgelegt wird. [JDIs](../Funktionen/JDIs.md) sind immer „Trivial“ und haben weder Attribut
+  festgelegt wird. [JDIs](../de/Funktionen/JDIs.md) sind immer „Trivial“ und haben weder Attribut
   noch Termine.
 - **Kampagnen:** `campaign` und `after` bilden eine Kette. Eine Quest wird freigeschaltet, wenn
-  ihr Vorgänger erledigt ist ([Kampagnen](../Funktionen/Kampagnen.md)). Ein Vorgänger, der laut
+  ihr Vorgänger erledigt ist ([Kampagnen](../de/Funktionen/Kampagnen.md)). Ein Vorgänger, der laut
   HLC schon erledigt war, als `after` gesetzt wurde, zählt nicht. Neue Kampagnen entstehen mit
   `planned: true` und werden mit `campaign.activated` aktiv (Schemaversion 3); Kampagnen ohne das
   Feld stammen aus früheren Versionen und gelten als aktiv. Die Freitext-Belohnung früherer
   Versionen (`reward`, `campaign.rewardClaimed`) wird ignoriert.
 - **Belohnungen:** `reward.claimed` zählt die Einlösungen; ob eine Belohnung bereit ist, wird aus
-  Stufen bzw. dem Abschluss der Kampagne berechnet ([Belohnungen](../Funktionen/Belohnungen.md)).
+  Stufen bzw. dem Abschluss der Kampagne berechnet ([Belohnungen](../de/Funktionen/Belohnungen.md)).
   Ein Zurücksetzen behält die Belohnungen, ihre Einlösungen beginnen von vorn.
 - **Wiederkehrende Quests:** `RECURRING` ist die Vorlage. Jeder Termin ist eine gewöhnliche Quest
   mit `template`, die erste hat die ID `<template>:1`. `recurring.skipped` überspringt einen
-  Termin ([Wiederkehrende Quests](../Funktionen/Wiederkehrende-Quests.md)).
+  Termin ([Wiederkehrende Quests](../de/Funktionen/Wiederkehrende-Quests.md)).
 - **Rituale:** Ausführungen sind kein eigenes Objekt, sondern die Ereignisse `ritual.performed`
   mit dem Ritual-Tag. Abgehakte Punkte der Checkliste (`ritual.stepChecked`) gelten nur für die
   laufende Ausführung.

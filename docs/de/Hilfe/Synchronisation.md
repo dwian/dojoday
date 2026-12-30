@@ -5,7 +5,7 @@ ist freiwillig; ohne sie funktioniert DojoDay vollständig auf einem Gerät.
 
 Die Daten liegen dabei auf einem WebDAV-Speicher, zum Beispiel einer Nextcloud. Sie werden auf
 dem Gerät verschlüsselt, bevor sie hochgeladen werden. Der Server erhält keine lesbaren Inhalte.
-Wie das funktioniert, steht unter [Sicherheit und Verschlüsselung](../Technik/Sicherheit.md).
+Wie das funktioniert, steht unter [Sicherheit und Verschlüsselung](../../Technik/Sicherheit.md).
 
 ## Das brauchst du
 

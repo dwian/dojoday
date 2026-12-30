@@ -27,7 +27,7 @@ Die App soll dir helfen, nicht dich dauernd beschäftigen oder verwirren. Deshal
 
 Du entscheidest, wo du es nutzen willst: DojoDay gibt's für Linux, Android und Windows 11.
 
-Windows bleibt vorerst ungetestet, da ich keinen Windows-Rechner habe; Windows 10 wird nicht offiziell unterstützt (siehe [Lizenzen](de/Entwicklung/Lizenzen.md)).
+Windows bleibt vorerst ungetestet, da ich keinen Windows-Rechner habe; Windows 10 wird nicht offiziell unterstützt (siehe [Lizenzen](Entwicklung/Lizenzen.md)).
 
 Mehrere Installationen lassen sich koppeln, d.h. du hast dein DojoDay unterwegs auf dem Telefon dabei, kannst dich aber abends auch an den PC setzen und alles durchgehen und ordnen oder deinen nächsten Tag planen (Tag planen wäre schon wieder ein Ritual ;-)).
 
@@ -42,7 +42,7 @@ Für alle, die DojoDay benutzen:
 - [Erste Schritte](de/Hilfe/Erste-Schritte.md)
 - [Begriffe](de/Hilfe/Begriffe.md): XP, JDI, Quest, Ritual, Kampagne, Wolkentor, Attribute
 - [Tipps bei ADHS](de/Hilfe/ADHS.md)
-- [Synchronisation einrichten](Hilfe/Synchronisation.md)
+- [Synchronisation einrichten](de/Hilfe/Synchronisation.md)
 - [Kalender](de/Hilfe/Kalender.md)
 - [Datensicherung](de/Hilfe/Datensicherung.md)
 - [Zurücksetzen](de/Hilfe/Zuruecksetzen.md)

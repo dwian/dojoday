@@ -14,4 +14,4 @@ Regeln für XP:
 - Abhaken zurücknehmen ist in Stufe 1 nicht vorgesehen.
 
 Was gilt, wenn zwei Geräte dieselbe Quest ändern, steht unter
-[Ereignisse und Konflikte](../Technik/Ereignisse.md#konfliktregeln).
+[Ereignisse und Konflikte](../../Technik/Ereignisse.md#konfliktregeln).

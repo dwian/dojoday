@@ -50,8 +50,8 @@ Einerseits will ich DojoDay nicht überfrachten, andererseits habe ich beispiels
 
 Es bezeichnet in den japanischen Budō-Disziplinen eine still sitzende Konzentration vor und nach dem Training und ist eine  Praxis aus dem Zen-Buddhismus.
 Der Sinn ist, sich vor dem Beginn des Alltags einmal daraus zu lösen und sich auf sich selbst zu besinnen.
-Die hinterlegten Fragen stammen aus verschiedenen Praktiken und haben mir oft sehr dabei geholfen, mich nicht schon morgens vom Alltag einsaugen und fressen zu lassen. Sie sind Meditation ohen Meditieren.
+Die hinterlegten Fragen stammen aus verschiedenen Praktiken und haben mir oft sehr dabei geholfen, mich nicht schon morgens vom Alltag einsaugen und fressen zu lassen. Sie sind Meditation ohne Meditieren.
 
-## Health-Check
+## (todo) Health-Check
 
 In diesem Modul kann man ganz banal jeden Tag ein paar Daten zur eigenen Gesundheitspflege hinterlassen und später über die Zeit auswerten.

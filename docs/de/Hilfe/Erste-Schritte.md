@@ -11,7 +11,7 @@ Wenn du irgendetwas Seltsames, etwas Verbesserungswürdiges oder einfach einen F
 
 ### Mobiltelefon
 
-Von GitHub lädst du dir die APK-Datei direkt aus dein Telefon. Da die Datei nicht von einem App-Store kommt, musst du dein Telefon erst in den Entwicklermodus bringen. Lass dir das für dein Telefon von der Suchmaschine deiner Wahl erklären. Es ist je nach Androidversion und Hersteller unterschiedlich.
+Von GitHub lädst du dir die APK-Datei direkt auf dein Telefon. Da die Datei nicht aus einem App-Store kommt, musst du deinem Telefon erst erlauben, Apps aus unbekannten Quellen zu installieren. Lass dir das für dein Telefon von der Suchmaschine deiner Wahl erklären. Es ist je nach Androidversion und Hersteller unterschiedlich.
 
 ### Linux
 

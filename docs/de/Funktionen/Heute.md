@@ -96,4 +96,4 @@ Zur Umsetzung:
 ## Pomodoro-Timer
 
 Ein Pomodoro-Timer bekäme eine eigene Seite. Er gehört zur Idee
-[Dauer und Zeitauswertung](../Ideen.md) und ist eine optionale Ergänzung.
+[Dauer und Zeitauswertung](../../Ideen.md) und ist eine optionale Ergänzung.

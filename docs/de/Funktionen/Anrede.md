@@ -19,4 +19,4 @@ Stufe 1.
 | ab 9 | N. Dan | gleich | gleich |
 
 Wie die Varianten in den Sprachdateien geschrieben werden, steht unter
-[Texte und Übersetzungen](../Entwicklung/Uebersetzungen.md).
+[Texte und Übersetzungen](../../Entwicklung/Uebersetzungen.md).

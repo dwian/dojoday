@@ -16,7 +16,7 @@ Motivation noch frisch ist. Eine Schrittanzeige zeigt, wie viele Schritte noch k
    - **Neu beginnen.**
    - **Sicherung einspielen** (nach Datenverlust, siehe [Wiederherstellen](#wiederherstellen)).
    - **Mit einem anderen Gerät verbinden:** zuerst der bestehenden
-     [Synchronisation](../Technik/Synchronisation.md) beitreten, danach weiter wie unten.
+     [Synchronisation](../../Technik/Synchronisation.md) beitreten, danach weiter wie unten.
 2. **Ziel der Sicherung.** Der Assistent erklärt, dass jede Sicherung komprimiert und
    verschlüsselt wird und der Speicherort keine Inhalte lesen kann. Zur Wahl stehen, in dieser
    Reihenfolge:
@@ -69,11 +69,11 @@ In den Einstellungen lässt sich die Datensicherung jederzeit ändern:
 
 ## Format
 
-- Inhalt: alle [Ereignisse](../Technik/Ereignisse.md) der Datenbank, als JSON serialisiert, dazu
+- Inhalt: alle [Ereignisse](../../Technik/Ereignisse.md) der Datenbank, als JSON serialisiert, dazu
   Formatversion, Zeitpunkt und App-Version. Gerätebezogene Daten (Geräte-ID, Abgleichstand,
   Zugangsdaten, Anzeigemodus) gehören nicht dazu.
 - Das JSON wird komprimiert und danach **immer verschlüsselt**, mit denselben Verfahren wie die
-  Protokolldateien (siehe [Sicherheit](../Technik/Sicherheit.md)).
+  Protokolldateien (siehe [Sicherheit](../../Technik/Sicherheit.md)).
 - Dateiname mit dem Zeitpunkt in UTC, etwa `dojoday-20261227T013509Z.backup`, im Cloudspeicher
   im Unterordner `backup/`.
 - Ist ein einziges Ereignis fehlerhaft, wird die ganze Sicherung abgelehnt, statt sie teilweise

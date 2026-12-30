@@ -1,6 +1,6 @@
 # Kalender (CalDAV)
 
-Stufe 2. Die Kalenderanbindung ist von der [Synchronisation](../Technik/Synchronisation.md)
+Stufe 2. Die Kalenderanbindung ist von der [Synchronisation](../../Technik/Synchronisation.md)
 getrennt und standardmäßig ausgeschaltet.
 
 - Die App schreibt Termine in einen bestehenden Kalender des Nutzers, damit sie sich optisch mit den übrigen Terminen verbinden, und liest Änderungen an ihren eigenen Einträgen zurück. Einträge aus anderen Quellen sind für die App ohne Bedeutung. Erkannt werden eigene Einträge an ihrer festen UID, die aus der Quest-ID gebildet wird.
@@ -26,6 +26,6 @@ getrennt und standardmäßig ausgeschaltet.
   `dojoday-<id>.ics`. Die Zugangsdaten liegen im Schlüsselspeicher unter `caldav-config`.
 - Der Abgleichstand ist je Gerät in der Datenbank gespeichert (Meta-Schlüssel `calendar_state`).
 
-Ein lokaler Testserver ist unter [Testserver](../Entwicklung/Testserver.md) beschrieben.
+Ein lokaler Testserver ist unter [Testserver](../../Entwicklung/Testserver.md) beschrieben.
 
 [^gnu]: Free Software Foundation: [Various Licenses and Comments about Them](https://www.gnu.org/licenses/license-list.html)

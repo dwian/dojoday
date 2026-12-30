@@ -27,7 +27,7 @@ Die App soll dir helfen, nicht dich dauernd beschäftigen oder verwirren. Deshal
 
 Du entscheidest, wo du es nutzen willst: DojoDay gibt's für Linux, Android und Windows 11.
 
-Windows bleibt vorerst ungetestet, da ich keinen Windows-Rechner habe; Windows 10 wird nicht offiziell unterstützt (siehe [Lizenzen](Entwicklung/Lizenzen.md)).
+Windows bleibt vorerst ungetestet, da ich keinen Windows-Rechner habe; Windows 10 wird nicht offiziell unterstützt (siehe [Lizenzen](../Entwicklung/Lizenzen.md)).
 
 Mehrere Installationen lassen sich koppeln, d.h. du hast dein DojoDay unterwegs auf dem Telefon dabei, kannst dich aber abends auch an den PC setzen und alles durchgehen und ordnen oder deinen nächsten Tag planen (Tag planen wäre schon wieder ein Ritual ;-)).
 

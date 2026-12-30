@@ -27,13 +27,13 @@ Einen Überblick über Schichten und Datenflüsse gibt die [Landkarte](Landkarte
 | `src-tauri/src` | Rust: Verschlüsselung (`crypto.rs`), Abgleich (`sync.rs`, `webdav.rs`), Kalender (`caldav.rs`), Schlüsselspeicher (`secrets.rs`), Datensicherung (`backup.rs`) |
 | `src-tauri/migrations` | SQL-Migrationen |
 | `plugins/localnet` | lokales Tauri-Plugin (Kotlin) für die Android-Berechtigung `ACCESS_LOCAL_NETWORK` |
-| `plugins/folder` | lokales Tauri-Plugin (Kotlin): frei gewählter Ordner unter Android für die [Datensicherung](../Funktionen/Datensicherung.md) |
+| `plugins/folder` | lokales Tauri-Plugin (Kotlin): frei gewählter Ordner unter Android für die [Datensicherung](../de/Funktionen/Datensicherung.md) |
 
 Grundsätze:
 
 - Die Oberfläche kennt keine Speicherdetails.
 - XP und Level werden aus den Ereignissen berechnet, nicht gespeichert oder synchronisiert.
 - Synchronisiert wird nur über eine Anbieter-Schnittstelle, erster Anbieter ist WebDAV. Die
-  [Kalenderanbindung](../Funktionen/Kalender.md) (CalDAV) ist davon getrennt.
+  [Kalenderanbindung](../de/Funktionen/Kalender.md) (CalDAV) ist davon getrennt.
 
 [^tauri-sql]: Tauri: [SQL-Plugin](https://v2.tauri.app/plugin/sql/)

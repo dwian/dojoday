@@ -27,7 +27,7 @@ The app should help you, not keep you busy or confuse you all the time. That's w
 
 You decide where you want to use it: DojoDay is available for Linux, Android and Windows 11.
 
-Windows remains untested for now, since I don't have a Windows computer; Windows 10 is not officially supported (see [Licenses](../de/Entwicklung/Lizenzen.md), in German).
+Windows remains untested for now, since I don't have a Windows computer; Windows 10 is not officially supported (see [Licenses](../Entwicklung/Lizenzen.md), in German).
 
 Several installations can be paired, which means you have your DojoDay with you on your phone when you're out, but you can also sit down at your PC in the evening to go through and sort everything or plan your next day (planning your day would be yet another ritual ;-)).
 
@@ -37,34 +37,40 @@ Everything is open source: it is published under GPL-3.0 on GitHub.
 
 ## Help
 
-For everyone who uses DojoDay. The pages are not translated yet; the links lead to the German versions.
+For everyone who uses DojoDay:
 
-- [Getting started](../de/Hilfe/Erste-Schritte.md)
-- [Terms](../de/Hilfe/Begriffe.md): XP, JDI, quest, ritual, campaign, Cloud Gate, attributes
-- [Tips for ADHD](../de/Hilfe/ADHS.md)
-- [Setting up synchronization](../de/Hilfe/Synchronisation.md)
-- [Calendar](../de/Hilfe/Kalender.md)
-- [Backup](../de/Hilfe/Datensicherung.md)
-- [Reset](../de/Hilfe/Zuruecksetzen.md)
-- [Time machine](../de/Hilfe/Zeitmaschine.md)
+- [Getting started](Help/Getting-Started.md)
+- [Terms](Help/Terms.md): XP, JDI, quest, ritual, campaign, Cloud Gate, attributes
+- [Tips for ADHD](Help/ADHD.md)
+- [Setting up sync](Help/Sync.md)
+- [Calendar](Help/Calendar.md)
+- [Backup](Help/Backup.md)
+- [Reset](Help/Reset.md)
+- [Time machine](Help/Time-Machine.md)
 
 ## Features
 
-Not translated yet either; the links lead to the German versions.
+- [XP, levels and titles](Features/XP-and-Levels.md)
+- [Salutation and gender-fair texts](Features/Salutation.md)
+- [Attributes](Features/Attributes.md)
+- [Quests](Features/Quests.md)
+- [JDIs](Features/JDIs.md)
+- [Due dates and scheduling](Features/Due-Dates-and-Scheduling.md)
+- [Rituals](Features/Rituals.md)
+- [Recurring quests](Features/Recurring-Quests.md)
+- [Campaigns](Features/Campaigns.md)
+- [Today (day page)](Features/Today.md)
+- [Calendar (CalDAV)](Features/Calendar.md)
+- [Reset](Features/Reset.md)
+- [Time machine](Features/Time-Machine.md)
+- [Backup](Features/Backup.md)
+- [Rewards](Features/Rewards.md) (stage 3)
+- [Health page](Features/Health-Page.md) (stage 3)
 
-- [XP, levels and titles](../de/Funktionen/XP-und-Level.md)
-- [Salutation and gender-fair texts](../de/Funktionen/Anrede.md)
-- [Attributes](../de/Funktionen/Attribute.md)
-- [Quests](../de/Funktionen/Quests.md)
-- [JDIs](../de/Funktionen/JDIs.md)
-- [Due dates and scheduling](../de/Funktionen/Faelligkeit-und-Planung.md)
-- [Rituals](../de/Funktionen/Rituale.md)
-- [Recurring quests](../de/Funktionen/Wiederkehrende-Quests.md)
-- [Campaigns](../de/Funktionen/Kampagnen.md)
-- [Today (day page)](../de/Funktionen/Heute.md)
-- [Calendar (CalDAV)](../de/Funktionen/Kalender.md)
-- [Reset](../de/Funktionen/Zuruecksetzen.md)
-- [Time machine](../de/Funktionen/Zeitmaschine.md)
-- [Backup](../de/Funktionen/Datensicherung.md)
-- [Rewards](../de/Funktionen/Belohnungen.md) (stage 3)
-- [Health page](../de/Funktionen/Health-Seite.md) (stage 3)
+The pages on architecture, security and development (`docs/Technik/`, `docs/Entwicklung/`) and
+the list of ideas are in German only so far.
+
+## Further reading
+
+- [Origins](Reading/Origins.md)
+- [Background](Reading/Background.md)

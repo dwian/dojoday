@@ -15,7 +15,7 @@
   Tauri-Plugin mit Kotlin-Teil[^tauri-mobile]; Hintergrund unter
   [Synchronisation](../Technik/Synchronisation.md#lokales-netz-unter-android).
 - Einen frei gewählten Ordner für die Datensicherung stellt das Plugin `plugins/folder` bereit
-  (Storage Access Framework), siehe [Datensicherung](../Funktionen/Datensicherung.md).
+  (Storage Access Framework), siehe [Datensicherung](../de/Funktionen/Datensicherung.md).
 
 [^tauri-sign]: Tauri: [Android-Code-Signierung](https://v2.tauri.app/distribute/sign/android/)
 [^tauri-mobile]: Tauri: [Mobile Plugin Development](https://v2.tauri.app/develop/plugins/develop-mobile/)

@@ -112,7 +112,7 @@ Dateien werden nach dem Hochladen nicht mehr geändert. Neue Dateien werden mit
 
 ### Sicherungsdateien
 
-Eine [Datensicherung](../Funktionen/Datensicherung.md) muss sich nach vollständigem Datenverlust
+Eine [Datensicherung](../de/Funktionen/Datensicherung.md) muss sich nach vollständigem Datenverlust
 öffnen lassen, also ohne Datenschlüssel und Schlüsselspeicher. Sie wird deshalb nicht mit dem
 Datenschlüssel verschlüsselt, sondern mit einem Schlüssel, der mit Argon2id aus dem eigenen
 Sicherungskennwort abgeleitet ist, mit neuem Salt für jede Datei. Den Inhalt (JSON aller
