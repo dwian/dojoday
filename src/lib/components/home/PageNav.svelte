@@ -22,7 +22,7 @@
     <a class="icon-link" href={resolve("/")} aria-label={t("nav.main")} title={t("nav.main")}><Icon name="home" /></a>
   {/if}
   <a class="icon-link" href={resolve("/trash")} aria-label={t("nav.trash")} title={t("nav.trash")}><Icon name="trash" /></a>
-  <button class="icon-button" onclick={openHelp} aria-label={t("nav.help")} title={t("nav.help")}><Icon name="help" /></button>
+  <button class="icon-button" onclick={() => openHelp(session.locale)} aria-label={t("nav.help")} title={t("nav.help")}><Icon name="help" /></button>
   <a class="icon-link" href={resolve("/settings")} aria-label={t("nav.settings")} title={t("nav.settings")}><Icon name="gear" /></a>
 </nav>
 

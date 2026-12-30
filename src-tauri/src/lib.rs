@@ -29,14 +29,21 @@ fn migrations() -> Vec<Migration> {
     ]
 }
 
-/// Help pages on GitHub. Fixed here, so the UI cannot open any other address.
-const HELP_URL: &str = "https://github.com/dwian/dojoday/blob/main/docs/README.md#hilfe";
+/// Help pages on GitHub per UI language. Fixed here, so the UI cannot open any other address.
+fn help_url(language: &str) -> Option<&'static str> {
+    match language {
+        "de" => Some("https://github.com/dwian/dojoday/blob/main/docs/de/README.md#hilfe"),
+        "en" => Some("https://github.com/dwian/dojoday/blob/main/docs/en/README.md#help"),
+        _ => None,
+    }
+}
 
 #[tauri::command]
-fn open_help(app: tauri::AppHandle) -> Result<(), sync::CmdError> {
+fn open_help(app: tauri::AppHandle, language: String) -> Result<(), sync::CmdError> {
     use tauri_plugin_opener::OpenerExt;
+    let url = help_url(&language).ok_or_else(|| sync::err("UNKNOWN_LANGUAGE", &language))?;
     app.opener()
-        .open_url(HELP_URL, None::<&str>)
+        .open_url(url, None::<&str>)
         .map_err(|e| sync::err("OPEN_FAILED", e))
 }
 
