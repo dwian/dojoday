@@ -1,7 +1,8 @@
 /**
- * XP and level rules, taken from the Obsidian plugin.
- * Level curve: level N needs base × N! XP on top of the previous level
- * (level 1: 500, level 2: 1000, level 3: 3000, …).
+ * XP and level rules, mostly taken from the Obsidian plugin.
+ * Level curve: level N needs base × F(N) XP on top of the previous level, with the Fibonacci
+ * numbers F = 1, 2, 3, 5, 8, … (level 1: 500, level 2: 1000, level 3: 1500, level 4: 2500, …).
+ * The plugin used base × N!, which made the higher titles unreachable.
  */
 
 import { ATTRIBUTES, type Attribute, type Difficulty } from "./events";
@@ -89,19 +90,19 @@ export function ritualXp(difficulty: Difficulty, streak: number): number {
 /** Highest computed level; guards against endless loops with absurd values. */
 const LEVEL_CAP = 100;
 
-/** n!, capped at Number.MAX_SAFE_INTEGER instead of Infinity */
-function factorial(n: number): number {
-  let result = 1;
-  for (let i = 2; i <= n; i++) {
-    result *= i;
-    if (result > Number.MAX_SAFE_INTEGER) return Number.MAX_SAFE_INTEGER;
+/** Fibonacci number F(n) with F(1) = 1, F(2) = 2, capped at Number.MAX_SAFE_INTEGER */
+function fibonacci(n: number): number {
+  let [previous, current] = [1, 1];
+  for (let i = 1; i < n; i++) {
+    [previous, current] = [current, previous + current];
+    if (current > Number.MAX_SAFE_INTEGER) return Number.MAX_SAFE_INTEGER;
   }
-  return result;
+  return current;
 }
 
 /** XP needed to go from level N−1 to level N. */
 export function xpForLevel(level: number, base = XP_BASE_PER_LEVEL): number {
-  return level <= 0 ? 0 : base * factorial(level);
+  return level <= 0 ? 0 : base * fibonacci(level);
 }
 
 /** Total XP needed for level N, starting from 0. */

@@ -13,17 +13,17 @@ import {
   xpToNextLevel,
 } from "./xp";
 
-describe("level curve base × N!", () => {
+describe("level curve base × Fibonacci", () => {
   it("computes the XP per level", () => {
     expect(xpForLevel(0)).toBe(0);
-    expect(xpForLevel(1)).toBe(500);
-    expect(xpForLevel(2)).toBe(1000);
-    expect(xpForLevel(3)).toBe(3000);
-    expect(xpForLevel(4)).toBe(12000);
+    expect([1, 2, 3, 4, 5, 6, 7, 8].map((n) => xpForLevel(n))).toEqual([
+      500, 1000, 1500, 2500, 4000, 6500, 10500, 17000,
+    ]);
   });
 
   it("sums the XP up to a level", () => {
-    expect(totalXpForLevel(3)).toBe(500 + 1000 + 3000);
+    expect(totalXpForLevel(3)).toBe(500 + 1000 + 1500);
+    expect(totalXpForLevel(8)).toBe(43500);
   });
 
   it("determines the level from the total XP", () => {
@@ -32,7 +32,9 @@ describe("level curve base × N!", () => {
     expect(levelFromXp(500)).toBe(1);
     expect(levelFromXp(1499)).toBe(1);
     expect(levelFromXp(1500)).toBe(2);
-    expect(levelFromXp(4500)).toBe(3);
+    expect(levelFromXp(3000)).toBe(3);
+    expect(levelFromXp(43499)).toBe(7);
+    expect(levelFromXp(43500)).toBe(8);
   });
 
   it("computes the missing XP up to the next level", () => {
