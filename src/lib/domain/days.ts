@@ -67,3 +67,7 @@ export function startOfWeek(day: Day): Day {
 export function startOfMonth(day: Day): Day {
   return `${day.slice(0, 8)}01`;
 }
+
+export function startOfYear(day: Day): Day {
+  return `${day.slice(0, 5)}01-01`;
+}

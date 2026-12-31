@@ -1,9 +1,9 @@
 /**
  * Ritual rules (docs/de/Funktionen/Rituale.md), applied per event by `projectGame` (game.ts).
  *
- * - Periods are calendar based: the ritual day, the week from Monday, the month.
+ * - Periods are calendar based: the ritual day, the week from Monday, the month, the year.
  * - An execution only counts if it is at least 60 seconds after the last counted one;
- *   weekly/monthly rituals count at most one execution per day.
+ *   weekly, monthly and yearly rituals count at most one execution per day.
  * - XP once per period when its target is met; partial executions earn nothing. The streak
  *   grows if the previous period was met, otherwise it restarts at 1.
  * - Attribute lock: a locked execution still counts for the streak but earns no XP.
@@ -12,9 +12,10 @@
  * agree.
  */
 
-import { addDays, addMonths, isDay, startOfMonth, startOfWeek, type Day } from "./days";
+import { addDays, addMonths, isDay, startOfMonth, startOfWeek, startOfYear, type Day } from "./days";
 import {
   DEFAULT_RITUAL_ATTRIBUTE,
+  FREQUENCIES,
   TIMES_OPTIONS,
   isAttribute,
   type AnyEvent,
@@ -47,7 +48,7 @@ export interface Ritual {
   readonly period: Day | null;
   /** … counted executions in it … */
   readonly countInPeriod: number;
-  /** … and their days (weekly/monthly only, for the one-per-day rule) */
+  /** … and their days (not daily, for the one-per-day rule) */
   readonly periodDays: readonly Day[];
   /** Time (ms) of the last counted execution, for the 60-second rule */
   readonly lastAcceptedAt: number | null;
@@ -90,12 +91,14 @@ function validSteps(v: unknown): RitualStep[] {
 export function periodOf(frequency: Frequency, day: Day): Day {
   if (frequency === "weekly") return startOfWeek(day);
   if (frequency === "monthly") return startOfMonth(day);
+  if (frequency === "yearly") return startOfYear(day);
   return day;
 }
 
 /** First day of the period after the one starting at `start`. */
 function nextPeriod(frequency: Frequency, start: Day): Day {
   if (frequency === "monthly") return addMonths(start, 1);
+  if (frequency === "yearly") return addMonths(start, 12);
   return addDays(start, frequency === "weekly" ? 7 : 1);
 }
 
@@ -135,7 +138,7 @@ function perform(r: MutableRitual, day: Day, at: number, xp: XpTotals) {
 export function applyRitualEvent(e: AnyEvent, rituals: Map<string, MutableRitual>, xp: XpTotals): void {
   if (e.type === "ritual.created") {
     if (rituals.has(e.entity)) return;
-    const frequency: Frequency = e.data.frequency === "weekly" || e.data.frequency === "monthly" ? e.data.frequency : "daily";
+    const frequency: Frequency = FREQUENCIES.includes(e.data.frequency) ? e.data.frequency : "daily";
     const options = TIMES_OPTIONS[frequency];
     const times = Math.trunc(Number((frequency === "daily" ? e.data.timesPerDay : e.data.timesPerPeriod) ?? 1));
     rituals.set(e.entity, {
@@ -215,9 +218,9 @@ export interface RitualStatus {
   done: number;
   /** Target of the current period met */
   complete: boolean;
-  /** Weekly/monthly: already performed today, so no further execution counts today */
+  /** Not daily: already performed today, so no further execution counts today */
   performedToday: boolean;
-  /** Weekly/monthly while the target is not met: last day of the current period */
+  /** Not daily, while the target is not met: last day of the current period */
   dueBy: Day | null;
 }
 

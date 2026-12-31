@@ -61,8 +61,8 @@ Implementation:
 
 ## Further decisions
 
-- **Rituals:** as long as the target of the current period isn't met; weekly and monthly ones no
-  longer on a day they were performed (a second performance wouldn't count). Rituals done today
+- **Rituals:** as long as the target of the current period isn't met; weekly, monthly and yearly
+  ones no longer on a day they were performed (a second performance wouldn't count). Rituals done today
   disappear and are counted in the check mark at the top right.
 - **Done today:** green check mark with a number at the top right, link to the "Done" list; no list
   on the page itself.

@@ -65,8 +65,8 @@ Umsetzung:
 
 ## Weitere Festlegungen
 
-- **Rituale:** solange das Soll des laufenden Zeitraums nicht erfüllt ist; wöchentliche und
-  monatliche nicht mehr am Tag einer Ausführung (eine zweite würde nicht zählen). Heute erledigte
+- **Rituale:** solange das Soll des laufenden Zeitraums nicht erfüllt ist; wöchentliche,
+  monatliche und jährliche nicht mehr am Tag einer Ausführung (eine zweite würde nicht zählen). Heute erledigte
   Rituale verschwinden und zählen im Häkchen oben rechts.
 - **Heute Erledigtes:** grünes Häkchen mit Zahl oben rechts, Link zur Liste „Erledigt“; keine
   Liste auf der Seite selbst.

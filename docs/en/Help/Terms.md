@@ -25,7 +25,7 @@ With **Repeat**, a quest becomes a recurring quest, for example "tax return, yea
 
 ## Ritual
 
-A habit you perform daily, weekly or monthly, also several times if you like, for example "2× a week".
+A habit you perform daily, weekly, monthly or yearly, also several times if you like, for example "2× a week".
 Every performance in a row extends the [**streak**](../Reading/Background.md#repetition-and-habit), and a long streak brings more XP. A ritual can have a checklist with **sub-items**, for example a morning routine. It only counts once all items are checked.
 
 A ritual day starts at 3 a.m. What you do at half past midnight still counts for the previous day.

@@ -25,7 +25,7 @@ Mit **Wiederholen** wird eine Quest zur wiederkehrenden Quest, etwa „Steuererk
 
 ## Ritual
 
-Eine Gewohnheit, die du täglich, wöchentlich oder monatlich ausführst, auf Wunsch auch mehrmals, etwa „2× pro Woche“.
+Eine Gewohnheit, die du täglich, wöchentlich, monatlich oder jährlich ausführst, auf Wunsch auch mehrmals, etwa „2× pro Woche“.
 Jede Ausführung in Folge verlängert den [**Streak**](../Lesestoff/Hintergruende.md#wiederholungen-und-gewohnheit), und ein langer Streak bringt mehr XP. Ein Ritual kann eine Checkliste mit **Unterpunkten** haben, etwa eine Morgenroutine. Es zählt erst, wenn alle Punkte abgehakt sind.
 
 Ein Ritual-Tag beginnt um 3 Uhr nachts. Was du um halb eins erledigst, zählt noch für den Vortag.

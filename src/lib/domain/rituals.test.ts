@@ -196,6 +196,42 @@ describe("monthly rituals", () => {
   });
 });
 
+describe("yearly rituals", () => {
+  const yearly = (d: Device, timesPerPeriod?: number) =>
+    d.emit("ritual.created", R, {
+      title: "Dentist",
+      difficulty: "normal",
+      attribute: "body",
+      frequency: "yearly",
+      ...(timesPerPeriod ? { timesPerPeriod } : {}),
+    });
+
+  it("keep the streak from December 31 to January 1", () => {
+    const a = new Device("a");
+    expect(ritual([yearly(a), a.perform(R, "2027-12-31"), a.perform(R, "2028-01-01")]).streak).toBe(2);
+  });
+
+  it("break when a calendar year passes without the target", () => {
+    const a = new Device("a");
+    expect(ritual([yearly(a), a.perform(R, "2027-01-01"), a.perform(R, "2029-12-31")]).streak).toBe(1);
+  });
+
+  it("grant XP once the yearly target is met and allow up to 30", () => {
+    const a = new Device("a");
+    const events = [yearly(a, 2), a.perform(R, "2027-03-01")];
+    expect(projectGame(events).totalXp).toBe(0);
+    events.push(a.perform(R, "2027-09-01"));
+    expect(projectGame(events).totalXp).toBe(22);
+    const b = new Device("b");
+    expect(ritual([yearly(b, 99)]).target).toBe(30);
+  });
+
+  it("name December 31 as deadline", () => {
+    const a = new Device("a");
+    expect(ritualStatus(ritual([yearly(a, 2)]), "2027-05-10").dueBy).toBe("2027-12-31");
+  });
+});
+
 describe("rituals and attributes", () => {
   it("count towards the streak with a locked attribute but grant no XP", () => {
     const a = new Device("a");

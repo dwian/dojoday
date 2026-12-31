@@ -657,8 +657,9 @@ export class AppService {
   }
 
   /**
-   * Records an execution. Executions that obviously have no effect (target met, weekly/monthly
-   * already performed today, less than 60 seconds after the last one) are not stored at all. The game logic decides about XP.
+   * Records an execution. Executions that obviously have no effect (target met, non-daily ritual
+   * already performed today, less than 60 seconds after the last one) are not stored at all.
+   * The game logic decides about XP.
    */
   async performRitual(id: string): Promise<void> {
     const r = this.state().rituals.get(id);

@@ -131,9 +131,9 @@ export interface QuestFields {
 }
 
 /** Fixed at creation. */
-export type Frequency = "daily" | "weekly" | "monthly";
+export type Frequency = "daily" | "weekly" | "monthly" | "yearly";
 
-export const FREQUENCIES: readonly Frequency[] = ["daily", "weekly", "monthly"];
+export const FREQUENCIES: readonly Frequency[] = ["daily", "weekly", "monthly", "yearly"];
 
 /** Default attribute for new rituals ("body", as in the Obsidian plugin). */
 export const DEFAULT_RITUAL_ATTRIBUTE: Attribute = "body";
@@ -146,6 +146,7 @@ export const TIMES_OPTIONS: Readonly<Record<Frequency, readonly number[]>> = {
   daily: [1, 2, 3, 5, 10],
   weekly: [1, 2, 3, 4, 5],
   monthly: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  yearly: Array.from({ length: 30 }, (_, i) => i + 1),
 };
 
 /** Checklist item of a ritual */
@@ -236,8 +237,8 @@ export interface EventPayloads {
   /** Changed fields only. */
   "profile.updated": Partial<ProfileFields>;
   /**
-   * Target per period (default 1): `timesPerDay` for daily, `timesPerPeriod` for weekly and
-   * monthly rituals.
+   * Target per period (default 1): `timesPerDay` for daily, `timesPerPeriod` for weekly,
+   * monthly and yearly rituals.
    * `steps`: checklist items, unordered.
    */
   "ritual.created": RitualFields & {
