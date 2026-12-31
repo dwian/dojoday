@@ -41,12 +41,12 @@ percent-encoding = "2"
 flate2 = "1.1.11"
 tauri-plugin-localnet = { version = "0.1.0", path = "../plugins/localnet" }
 tauri-plugin-folder = { version = "0.1.0", path = "../plugins/folder" }
+# Opens the help pages in the browser (fixed address, see lib.rs)
+tauri-plugin-opener = "2.7.3"
 
 # Folder and file dialogs for backups; Android uses plugins/folder instead
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 tauri-plugin-dialog = "2.9.0"
-# Opens the help pages in the browser (fixed address, see lib.rs)
-tauri-plugin-opener = "2.7.3"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 # crypto-rust: encrypted transfer to the Secret Service (RustCrypto instead of OpenSSL)
