@@ -39,7 +39,7 @@ import { isDateTimeValue } from "../domain/schedule";
 import { occurrenceNumber, pendingOccurrences } from "../domain/recurring";
 import { projectGame, type GameState } from "../domain/game";
 import { journeys, visibleEvents, type Journey } from "../domain/restore";
-import { MIN_PERFORM_GAP_MS, checkedToday } from "../domain/rituals";
+import { MIN_PERFORM_GAP_MS, blockedToday, checkedToday, ritualStatus } from "../domain/rituals";
 import type { EventStore } from "../storage/eventStore";
 
 export type Clock = () => number;
@@ -577,14 +577,14 @@ export class AppService {
   }
 
   /**
-   * Without attribute "body" applies; `timesPerDay` only for daily rituals.
+   * Without attribute "body" applies; `times`: target per period (default 1).
    * `steps`: titles of the checklist items; empty ones are skipped.
    */
   async createRitual(
     fields: Omit<RitualFields, "attribute"> & {
       attribute?: Attribute;
       frequency: Frequency;
-      timesPerDay?: number;
+      times?: number;
       steps?: string[];
     },
   ): Promise<string | null> {
@@ -597,7 +597,7 @@ export class AppService {
       difficulty: fields.difficulty,
       attribute: fields.attribute ?? DEFAULT_RITUAL_ATTRIBUTE,
       frequency: fields.frequency,
-      ...(fields.frequency === "daily" ? { timesPerDay: fields.timesPerDay ?? 1 } : {}),
+      ...(fields.frequency === "daily" ? { timesPerDay: fields.times ?? 1 } : { timesPerPeriod: fields.times ?? 1 }),
       ...(steps.length > 0 ? { steps } : {}),
     });
     return id;
@@ -634,7 +634,7 @@ export class AppService {
     const r = this.state().rituals.get(ritualId);
     if (!r || r.deleted || !r.steps.some((s) => s.id === stepId)) return;
     const day = this.today();
-    if (r.frequency === "daily" && r.lastCountedDay === day) return; // daily target met
+    if (blockedToday(ritualStatus(r, day))) return;
     if (checkedToday(r, day).has(stepId) === checked) return;
     await this.emit("ritual.stepChecked", ritualId, { id: stepId, day, checked });
     const after = this.state().rituals.get(ritualId)!;
@@ -657,14 +657,14 @@ export class AppService {
   }
 
   /**
-   * Records an execution. Executions that obviously have no effect (daily target met, less than
-   * 60 seconds after the last one) are not stored at all. The game logic decides about XP.
+   * Records an execution. Executions that obviously have no effect (target met, weekly/monthly
+   * already performed today, less than 60 seconds after the last one) are not stored at all. The game logic decides about XP.
    */
   async performRitual(id: string): Promise<void> {
     const r = this.state().rituals.get(id);
     if (!r || r.deleted) return;
     const day = this.today();
-    if (r.frequency === "daily" && r.lastCountedDay === day) return;
+    if (blockedToday(ritualStatus(r, day))) return;
     if (r.lastAcceptedAt !== null && this.now() - r.lastAcceptedAt < MIN_PERFORM_GAP_MS) return;
     await this.emit("ritual.performed", id, { day });
   }

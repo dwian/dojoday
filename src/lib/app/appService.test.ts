@@ -245,7 +245,7 @@ describe("AppService", () => {
       const store = new InMemoryEventStore();
       let now = new Date(2027, 0, 5, 10, 0).getTime();
       const s = await AppService.open(store, () => now);
-      const id = (await s.createRitual({ title: "Water", difficulty: "trivial", frequency: "daily", timesPerDay: 2 }))!;
+      const id = (await s.createRitual({ title: "Water", difficulty: "trivial", frequency: "daily", times: 2 }))!;
       await s.performRitual(id);
       now += 10_000; // within 60 seconds
       await s.performRitual(id);

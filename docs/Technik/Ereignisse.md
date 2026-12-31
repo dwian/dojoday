@@ -121,7 +121,8 @@ erDiagram
         string difficulty
         string attribute
         string frequency "daily weekly monthly, fest"
-        int timesPerDay "nur täglich, 1 bis 10"
+        int timesPerDay "Soll, nur täglich, 1 bis 10"
+        int timesPerPeriod "Soll, wöchentlich 1 bis 5, monatlich 1 bis 10"
         bool deleted
     }
     RITUAL_STEP {

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Ritual with info line (streak), performing and checklist; used on the main page and on "Today".
   import { session, type UserAction } from "../app/session.svelte";
-  import { checkedToday, ritualStatus, type Ritual } from "../domain/rituals";
+  import { blockedToday, checkedToday, ritualStatus, type Ritual } from "../domain/rituals";
   import type { MessageKey } from "../i18n/de";
   import { formatDay } from "../i18n/list";
   import DoneButton from "./DoneButton.svelte";
@@ -23,6 +23,7 @@
   const t = $derived(session.t);
   const today = $derived(session.today);
   const status = $derived(ritualStatus(r, today));
+  const blocked = $derived(blockedToday(status));
 
   /** Checklist open */
   let open = $state(false);
@@ -40,36 +41,29 @@
   function ritualMeta(): MetaPart[] {
     const s = status;
     const parts: MetaPart[] = [
-      {
-        text:
-          r.frequency === "daily"
-            ? t("ritual.timesPerDayOption", { times: r.timesPerDay })
-            : t(`frequency.${r.frequency}` as MessageKey),
-      },
+      { text: t("ritual.timesOption", { frequency: r.frequency, times: r.target }) },
       { text: t(`attribute.${r.attribute}` as MessageKey) },
     ];
     const ticked = checkedToday(r, today).size;
-    if (r.steps.length > 0 && ticked > 0 && !s.completeToday) {
+    if (r.steps.length > 0 && ticked > 0 && !blocked) {
       parts.push({ text: t("ritual.stepsProgress", { done: ticked, total: r.steps.length }) });
     }
-    if (r.frequency === "daily" && r.timesPerDay > 1 && !s.completeToday) {
-      parts.push({ text: t("ritual.progress", { done: s.doneToday, times: r.timesPerDay }) });
+    if (r.target > 1 && !s.complete) {
+      parts.push({ text: t("ritual.progress", { frequency: r.frequency, done: s.done, times: r.target }) });
     }
     if (s.streak > 0) parts.push({ streak: s.streak });
     if (s.dueBy) parts.push({ text: t("ritual.dueBy", { date: formatDay(s.dueBy, session.locale) }) });
     return parts;
   }
 
-  /** Label of the done button; "XP ab …" only appears here (tooltip), not in the info line. */
   function performLabel(): string {
-    const s = status;
-    if (s.completeToday) return t("ritual.doneToday");
-    if (s.xpFrom) return `${t("ritual.perform")} – ${t("ritual.xpFrom", { date: formatDay(s.xpFrom, session.locale) })}`;
+    if (status.complete) return t("ritual.donePeriod", { frequency: r.frequency });
+    if (status.performedToday) return t("ritual.doneToday");
     return t("ritual.perform");
   }
 </script>
 
-<EntryItem editing={editingId === r.id} muted={status.completeToday}>
+<EntryItem editing={editingId === r.id} muted={blocked}>
   {#snippet editor()}
     <RitualForm
       initial={{ title: r.title, difficulty: r.difficulty, attribute: r.attribute }}
@@ -90,7 +84,7 @@
     <IconButton label={t("quest.edit")} onclick={() => (editingId = r.id)}><Icon name="pencil" /></IconButton>
     <DoneButton
       label={r.steps.length > 0 ? `${t("ritual.checklist")} – ${performLabel()}` : performLabel()}
-      disabled={status.completeToday}
+      disabled={blocked}
       onclick={() => (r.steps.length > 0 ? (open = !open) : act((s) => s.performRitual(r.id)))}
     />
     <IconButton kind="danger" label={t("quest.delete")} onclick={() => act((s) => s.deleteRitual(r.id))}><Icon name="trash" /></IconButton>
@@ -109,7 +103,7 @@
     {/each}
     <LockedMarker attribute={r.attribute} />
   {/snippet}
-  {#if open && !status.completeToday}
+  {#if open && !blocked}
     <ul class="checklist">
       {#each r.steps as step (step.id)}
         <li>

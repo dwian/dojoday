@@ -34,7 +34,7 @@ describe("reset", () => {
     const st = s.state();
     expect(st.totalXp).toBe(0);
     expect(Object.values(st.attributeXp).every((x) => x === 0)).toBe(true);
-    expect(st.rituals.get(r)).toMatchObject({ streak: 0, bestStreak: 0, xp: 0, lastCountedDay: null });
+    expect(st.rituals.get(r)).toMatchObject({ streak: 0, bestStreak: 0, xp: 0, lastMetPeriod: null });
     expect(st.quests.has(done)).toBe(false);
     expect(st.quests.has(trashed)).toBe(false);
   });

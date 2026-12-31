@@ -57,3 +57,13 @@ export function addMonths(day: Day, n: number): Day {
   const lastDay = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
   return fromUtc(Date.UTC(target.getUTCFullYear(), target.getUTCMonth(), Math.min(d, lastDay)));
 }
+
+/** Monday of the week containing `day`. */
+export function startOfWeek(day: Day): Day {
+  const weekday = (new Date(toUtc(day)).getUTCDay() + 6) % 7; // Monday = 0
+  return addDays(day, -weekday);
+}
+
+export function startOfMonth(day: Day): Day {
+  return `${day.slice(0, 8)}01`;
+}

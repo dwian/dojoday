@@ -17,7 +17,7 @@ async function setup(timesPerDay = 1) {
     title: "Morning routine",
     difficulty: "normal",
     frequency: "daily",
-    timesPerDay,
+    times: timesPerDay,
     steps: ["Teeth", " Stretching ", "", "Day plan"],
   }))!;
   const steps = () => s.state().rituals.get(id)!.steps;
@@ -41,7 +41,7 @@ describe("ritual steps", () => {
     await s.checkStep(id, b.id, true);
     const r = s.state().rituals.get(id)!;
     expect(s.state().totalXp).toBeGreaterThan(0);
-    expect(ritualStatus(r, today()).completeToday).toBe(true);
+    expect(ritualStatus(r, today()).complete).toBe(true);
     expect(checkedToday(r, today()).size).toBe(0);
   });
 
@@ -56,10 +56,10 @@ describe("ritual steps", () => {
   it("starts over after each performance for rituals several times a day", async () => {
     const { s, id, steps, advance, today } = await setup(2);
     for (const x of steps()) await s.checkStep(id, x.id, true);
-    expect(ritualStatus(s.state().rituals.get(id)!, today())).toMatchObject({ doneToday: 1, completeToday: false });
+    expect(ritualStatus(s.state().rituals.get(id)!, today())).toMatchObject({ done: 1, complete: false });
     advance(MIN);
     for (const x of steps()) await s.checkStep(id, x.id, true);
-    expect(ritualStatus(s.state().rituals.get(id)!, today())).toMatchObject({ doneToday: 2, completeToday: true });
+    expect(ritualStatus(s.state().rituals.get(id)!, today())).toMatchObject({ done: 2, complete: true });
   });
 
   it("clears the checklist on the next day", async () => {

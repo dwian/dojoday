@@ -68,7 +68,7 @@ describe("daily rituals", () => {
     const created = daily(a, 3);
     const two = [created, a.perform(R, day(0)), a.perform(R, day(0))];
     expect(projectGame(two).totalXp).toBe(0);
-    expect(ritual(two).countOnDay).toBe(2);
+    expect(ritual(two).countInPeriod).toBe(2);
     const three = [...two, a.perform(R, day(0))];
     expect(projectGame(three).totalXp).toBe(22);
     const four = [...three, a.perform(R, day(0))];
@@ -78,7 +78,7 @@ describe("daily rituals", () => {
   it("do not count a performance within 60 seconds of the last one", () => {
     const a = new Device("a");
     const r = ritual([daily(a, 2), a.perform(R, day(0)), a.perform(R, day(0), 30_000)]);
-    expect(r.countOnDay).toBe(1);
+    expect(r.countInPeriod).toBe(1);
   });
 
   it("grant XP only once if two devices complete on the same day", () => {
@@ -100,15 +100,17 @@ describe("daily rituals", () => {
 });
 
 describe("weekly rituals", () => {
-  it("follow the example from the concept", () => {
+  // D0 is a Monday: day(0..6) is the first week, day(7..13) the second.
+  it("grant XP once per calendar week", () => {
     const a = new Device("a");
     const events: AnyEvent[] = [weekly(a)];
     const steps: [number, number, number][] = [
       // [day, expected streak, expected total XP]
-      [0, 1, 22], // XP, streak 1
-      [3, 1, 22], // too early: no XP, deadline day 10
-      [6, 2, 45], // 6 days since day 0: XP, streak 2 (+23)
-      [14, 1, 67], // day 13 passed: streak restarts, XP (+22)
+      [0, 1, 22], // Monday: XP, streak 1
+      [3, 1, 22], // same week: target already met
+      [13, 2, 45], // Sunday of the next week: XP, streak 2 (+23)
+      [14, 3, 68], // Monday after: next week, streak 3 (+23)
+      [28, 1, 90], // a week without execution: streak restarts (+22)
     ];
     for (const [n, streak, total] of steps) {
       events.push(a.perform(R, day(n)));
@@ -118,44 +120,79 @@ describe("weekly rituals", () => {
     }
   });
 
-  it("keep the streak with a completion exactly on day 7", () => {
+  it("grant XP only once the weekly target is met", () => {
     const a = new Device("a");
-    const r = ritual([weekly(a), a.perform(R, day(0)), a.perform(R, day(7))]);
-    expect(r.streak).toBe(2);
+    const created = a.emit("ritual.created", R, {
+      title: "Gym",
+      difficulty: "normal",
+      attribute: "body",
+      frequency: "weekly",
+      timesPerPeriod: 3,
+    });
+    const events = [created, a.perform(R, day(0)), a.perform(R, day(2))];
+    expect(projectGame(events).totalXp).toBe(0);
+    events.push(a.perform(R, day(4)));
+    expect(projectGame(events).totalXp).toBe(22);
+    events.push(a.perform(R, day(5)));
+    expect(projectGame(events).totalXp).toBe(22); // more than the target earns nothing
   });
 
-  it("break on day 8 without completion", () => {
+  it("count only one execution per day", () => {
     const a = new Device("a");
-    const r = ritual([weekly(a), a.perform(R, day(0)), a.perform(R, day(8))]);
-    expect(r.streak).toBe(1);
+    const created = a.emit("ritual.created", R, {
+      title: "Gym",
+      difficulty: "normal",
+      attribute: "body",
+      frequency: "weekly",
+      timesPerPeriod: 2,
+    });
+    const r = ritual([created, a.perform(R, day(0)), a.perform(R, day(0), 3_600_000)]);
+    expect(r.countInPeriod).toBe(1);
+    expect(r.streak).toBe(0);
   });
 
-  it("grant XP from day 5, not before", () => {
+  it("clamp the target to the largest option", () => {
     const a = new Device("a");
-    const base = [weekly(a), a.perform(R, day(0))];
-    expect(projectGame([...base, a.perform(R, day(4))]).totalXp).toBe(22);
-    const b = new Device("b");
-    const base2 = [weekly(b), b.perform(R, day(0))];
-    expect(projectGame([...base2, b.perform(R, day(5))]).totalXp).toBe(45);
+    const created = a.emit("ritual.created", R, {
+      title: "Gym",
+      difficulty: "normal",
+      attribute: "body",
+      frequency: "weekly",
+      timesPerPeriod: 99,
+    });
+    expect(ritual([created]).target).toBe(5);
   });
 });
 
 describe("monthly rituals", () => {
-  const monthly = (d: Device) =>
-    d.emit("ritual.created", R, { title: "Invoice", difficulty: "normal", attribute: "knowledge", frequency: "monthly" });
+  const monthly = (d: Device, timesPerPeriod?: number) =>
+    d.emit("ritual.created", R, {
+      title: "Invoice",
+      difficulty: "normal",
+      attribute: "knowledge",
+      frequency: "monthly",
+      ...(timesPerPeriod ? { timesPerPeriod } : {}),
+    });
 
-  it("grant XP from 2/3 of the month length (January: 21 days)", () => {
+  it("keep the streak from the last day of one month to the first of the next", () => {
     const a = new Device("a");
-    expect(projectGame([monthly(a), a.perform(R, "2027-01-15"), a.perform(R, "2027-02-04")]).totalXp).toBe(22);
-    const b = new Device("b");
-    expect(projectGame([monthly(b), b.perform(R, "2027-01-15"), b.perform(R, "2027-02-05")]).totalXp).toBe(45);
+    const r = ritual([monthly(a), a.perform(R, "2027-01-31"), a.perform(R, "2027-02-01")]);
+    expect(r.streak).toBe(2);
   });
 
-  it("break when the same day in the following month has passed", () => {
+  it("break when a calendar month passes without the target", () => {
     const a = new Device("a");
-    expect(ritual([monthly(a), a.perform(R, "2027-01-15"), a.perform(R, "2027-02-15")]).streak).toBe(2);
-    const b = new Device("b");
-    expect(ritual([monthly(b), b.perform(R, "2027-01-15"), b.perform(R, "2027-02-16")]).streak).toBe(1);
+    expect(ritual([monthly(a), a.perform(R, "2027-01-01"), a.perform(R, "2027-03-31")]).streak).toBe(1);
+  });
+
+  it("grant XP for twice a month only after the second execution", () => {
+    const a = new Device("a");
+    const events = [monthly(a, 2), a.perform(R, "2027-01-03")];
+    expect(projectGame(events).totalXp).toBe(0);
+    events.push(a.perform(R, "2027-01-20"));
+    expect(projectGame(events).totalXp).toBe(22);
+    events.push(a.perform(R, "2027-02-28")); // one of two in February: not met
+    expect(projectGame(events).totalXp).toBe(22);
   });
 });
 
@@ -194,17 +231,23 @@ describe("status display", () => {
     const a = new Device("a");
     const r = ritual([daily(a), a.perform(R, day(0)), a.perform(R, day(1))]);
     expect(ritualStatus(r, day(1)).streak).toBe(2);
-    expect(ritualStatus(r, day(1)).completeToday).toBe(true);
+    expect(ritualStatus(r, day(1)).complete).toBe(true);
     expect(ritualStatus(r, day(2)).streak).toBe(2); // still time today
     expect(ritualStatus(r, day(3)).streak).toBe(0);
   });
 
-  it("names deadline and earliest day for XP for weekly rituals", () => {
+  it("names the end of the week as deadline and blocks a second execution on the same day", () => {
     const a = new Device("a");
-    const r = ritual([weekly(a), a.perform(R, day(0)), a.perform(R, day(3))]);
-    const s = ritualStatus(r, day(3));
-    expect(s.xpFrom).toBe(day(5));
-    expect(s.dueBy).toBe(day(10));
-    expect(ritualStatus(r, day(11)).streak).toBe(0);
+    const created = a.emit("ritual.created", R, {
+      title: "Gym",
+      difficulty: "normal",
+      attribute: "body",
+      frequency: "weekly",
+      timesPerPeriod: 2,
+    });
+    const r = ritual([created, a.perform(R, day(2))]);
+    expect(ritualStatus(r, day(2))).toMatchObject({ done: 1, complete: false, performedToday: true, dueBy: day(6) });
+    expect(ritualStatus(r, day(3))).toMatchObject({ done: 1, performedToday: false });
+    expect(ritualStatus(r, day(7))).toMatchObject({ done: 0, dueBy: day(13), streak: 0 });
   });
 });

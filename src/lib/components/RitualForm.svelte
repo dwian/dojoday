@@ -1,12 +1,12 @@
 <script lang="ts" module>
   import type { Frequency as F, RitualFields as RF } from "../domain/events";
   import type { EditableStep as ES } from "./StepsEditor.svelte";
-  export type NewRitual = RF & { frequency: F; timesPerDay: number; steps: ES[] };
+  export type NewRitual = RF & { frequency: F; times: number; steps: ES[] };
 </script>
 
 <script lang="ts">
   // Form for new and edited rituals, used inline in the ritual list and on the "new ritual" page.
-  // Narrow: title and buttons, then difficulty and attribute, then frequency and daily target
+  // Narrow: title and buttons, then difficulty and attribute, then frequency and target
   // (new rituals only). Wide: two rows.
   import { session } from "../app/session.svelte";
   import {
@@ -14,7 +14,7 @@
     DEFAULT_RITUAL_ATTRIBUTE,
     DIFFICULTIES,
     FREQUENCIES,
-    TIMES_PER_DAY_OPTIONS,
+    TIMES_OPTIONS,
     type Attribute,
     type Difficulty,
     type Frequency,
@@ -26,7 +26,7 @@
   import Icon from "./Icon.svelte";
 
   interface Props {
-    /** Initial values when editing; frequency and daily target are hidden then. */
+    /** Initial values when editing; frequency and target are hidden then. */
     initial?: RitualFields;
     /** Checklist items when editing */
     initialSteps?: readonly RitualStep[];
@@ -54,7 +54,14 @@
   // svelte-ignore state_referenced_locally
   let steps = $state<EditableStep[]>(initialSteps.map((s) => ({ id: s.id, title: s.title })));
   let frequency: Frequency = $state("daily");
-  let timesPerDay = $state(1);
+  let times = $state(1);
+  const timesOptions = $derived(TIMES_OPTIONS[frequency]);
+
+  /** A new frequency starts with target 1. */
+  function setFrequency(v: Frequency) {
+    frequency = v;
+    times = 1;
+  }
 
 
   async function submit(event: Event) {
@@ -62,10 +69,10 @@
     if (!title.trim()) return;
     // Read props before awaiting: the page may have removed the form by then.
     const reset = !initial;
-    await onsubmit({ title: title.trim(), difficulty, attribute, frequency, timesPerDay, steps: steps.filter((s) => s.title.trim()) });
+    await onsubmit({ title: title.trim(), difficulty, attribute, frequency, times, steps: steps.filter((s) => s.title.trim()) });
     if (reset) {
       title = "";
-      timesPerDay = 1;
+      times = 1;
       steps = [];
     }
   }
@@ -99,18 +106,16 @@
     {#if !editing}
       <label class="form-label" for="{uid}-frequency">{t("ritual.frequencyLabel")}</label>
       <div class="control">
-        <EnumSelect id="{uid}-frequency" options={FREQUENCIES} prefix="frequency" onkeydown={keydown} bind:value={frequency} />
+        <EnumSelect id="{uid}-frequency" options={FREQUENCIES} prefix="frequency" onkeydown={keydown} bind:value={() => frequency, setFrequency} />
       </div>
-      {#if frequency === "daily"}
-        <label class="form-label" for="{uid}-times">{t("ritual.timesPerDayLabel")}</label>
-        <div class="control">
-          <select id="{uid}-times" onkeydown={keydown} bind:value={timesPerDay}>
-            {#each TIMES_PER_DAY_OPTIONS as n (n)}
-              <option value={n}>{t("ritual.timesPerDayOption", { times: n })}</option>
-            {/each}
-          </select>
-        </div>
-      {/if}
+      <label class="form-label" for="{uid}-times">{t("ritual.timesLabel", { frequency })}</label>
+      <div class="control">
+        <select id="{uid}-times" onkeydown={keydown} bind:value={times}>
+          {#each timesOptions as n (n)}
+            <option value={n}>{t("ritual.timesOption", { frequency, times: n })}</option>
+          {/each}
+        </select>
+      </div>
     {/if}
     <span class="form-label steps-label">{t("ritual.stepsLabel")}</span>
     <div class="control">
@@ -153,14 +158,12 @@
     bind:value={attribute}
   />
   {#if !editing}
-    <EnumSelect class="frequency" options={FREQUENCIES} prefix="frequency" aria-label={t("ritual.frequencyLabel")} bind:value={frequency} />
-    {#if frequency === "daily"}
-      <select class="times" aria-label={t("ritual.timesPerDayLabel")} bind:value={timesPerDay}>
-        {#each TIMES_PER_DAY_OPTIONS as n (n)}
-          <option value={n}>{t("ritual.timesPerDayOption", { times: n })}</option>
-        {/each}
-      </select>
-    {/if}
+    <EnumSelect class="frequency" options={FREQUENCIES} prefix="frequency" aria-label={t("ritual.frequencyLabel")} bind:value={() => frequency, setFrequency} />
+    <select class="times" aria-label={t("ritual.timesLabel", { frequency })} bind:value={times}>
+      {#each timesOptions as n (n)}
+        <option value={n}>{t("ritual.timesOption", { frequency, times: n })}</option>
+      {/each}
+    </select>
   {/if}
   <button class="icon ok" type="submit" aria-label={submitLabel} title={submitLabel}><Icon name="check" /></button>
   {#if oncancel}

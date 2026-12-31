@@ -7,7 +7,7 @@ import { isActionable, type Campaign } from "./campaigns";
 import { addDays, ritualDay, type Day } from "./days";
 import { parseHlc } from "./hlc";
 import type { Quest } from "./quests";
-import { ritualStatus, type Ritual } from "./rituals";
+import { blockedToday, ritualStatus, type Ritual } from "./rituals";
 import { dueSortKey, formatDateTime, isScheduledAhead, parseDateTime } from "./schedule";
 import type { OverdueSettings, SupervisionWindow } from "./events";
 
@@ -60,17 +60,15 @@ export function byRemainingTime(a: Quest, b: Quest): number {
   return ka < kb ? -1 : ka > kb ? 1 : 0;
 }
 
-/** Ritual can still be performed today and earns something (weekly/monthly: XP again). */
+/** Ritual can still be performed today and counts towards its target. */
 function openToday(r: Ritual, today: Day): boolean {
-  const s = ritualStatus(r, today);
-  if (r.frequency === "daily") return !s.completeToday;
-  return s.doneToday === 0 && s.xpFrom === null;
+  return !blockedToday(ritualStatus(r, today));
 }
 
 /** Performed today (daily: target met). */
 export function doneTodayRitual(r: Ritual, today: Day): boolean {
   const s = ritualStatus(r, today);
-  return r.frequency === "daily" ? s.completeToday : s.doneToday > 0;
+  return r.frequency === "daily" ? s.complete : s.performedToday;
 }
 
 /** Ritual day of the completion, or null while open. */

@@ -1,22 +1,21 @@
 /**
  * Ritual rules (docs/de/Funktionen/Rituale.md), applied per event by `projectGame` (game.ts).
  *
- * - An execution only counts if it is at least 60 seconds after the last counted one.
- * - Daily: XP once per day when the daily target is met; the streak grows if the previous day
- *   was met, otherwise it restarts at 1.
- * - Weekly/monthly: the streak breaks when the period after the last execution has passed.
- *   XP and streak +1 only if at least 2/3 of the period have passed since the last counted
- *   execution; earlier executions only extend the deadline.
+ * - Periods are calendar based: the ritual day, the week from Monday, the month.
+ * - An execution only counts if it is at least 60 seconds after the last counted one;
+ *   weekly/monthly rituals count at most one execution per day.
+ * - XP once per period when its target is met; partial executions earn nothing. The streak
+ *   grows if the previous period was met, otherwise it restarts at 1.
  * - Attribute lock: a locked execution still counts for the streak but earns no XP.
  *
  * Results depend only on the ritual day stored in the event and on HLC order, so all devices
  * agree.
  */
 
-import { addDays, addMonths, daysBetween, isDay, type Day } from "./days";
+import { addDays, addMonths, isDay, startOfMonth, startOfWeek, type Day } from "./days";
 import {
   DEFAULT_RITUAL_ATTRIBUTE,
-  MAX_TIMES_PER_DAY,
+  TIMES_OPTIONS,
   isAttribute,
   type AnyEvent,
   type Attribute,
@@ -36,19 +35,20 @@ export interface Ritual {
   readonly difficulty: Difficulty;
   readonly attribute: Attribute;
   readonly frequency: Frequency;
-  /** Daily target (daily rituals only, otherwise 1) */
-  readonly timesPerDay: number;
+  /** Target per period */
+  readonly target: number;
   readonly deleted: boolean;
   /** Streak after the last counted execution, regardless of today's date (see `ritualStatus`) */
   readonly streak: number;
   readonly bestStreak: number;
-  /** Day of the last counted execution */
-  readonly lastCountedDay: Day | null;
-  /** Day of any last execution; sets the deadline for weekly/monthly rituals */
-  readonly lastAnyDay: Day | null;
-  /** Daily: day and number of executions on that day */
-  readonly countDay: Day | null;
-  readonly countOnDay: number;
+  /** First day of the last period whose target was met */
+  readonly lastMetPeriod: Day | null;
+  /** First day of the period of the last counted execution … */
+  readonly period: Day | null;
+  /** … counted executions in it … */
+  readonly countInPeriod: number;
+  /** … and their days (weekly/monthly only, for the one-per-day rule) */
+  readonly periodDays: readonly Day[];
   /** Time (ms) of the last counted execution, for the 60-second rule */
   readonly lastAcceptedAt: number | null;
   /** Total XP earned */
@@ -63,6 +63,7 @@ export interface Ritual {
 
 export type MutableRitual = { -readonly [K in keyof Ritual]: Ritual[K] } & {
   steps: RitualStep[];
+  periodDays: Day[];
   checked: Set<string>;
 };
 
@@ -85,15 +86,17 @@ function validSteps(v: unknown): RitualStep[] {
     .map((s) => ({ id: s.id, title: s.title.trim() }));
 }
 
-/** End of the period starting at `from` (weekly: 7 days, monthly: same date next month). */
-function periodEnd(frequency: Frequency, from: Day): Day {
-  return frequency === "monthly" ? addMonths(from, 1) : addDays(from, frequency === "weekly" ? 7 : 1);
+/** First day of the period containing `day`. */
+export function periodOf(frequency: Frequency, day: Day): Day {
+  if (frequency === "weekly") return startOfWeek(day);
+  if (frequency === "monthly") return startOfMonth(day);
+  return day;
 }
 
-/** Minimum days between counted executions for XP: 2/3 of the period, rounded up (weekly: 5). */
-function minDaysForXp(frequency: Frequency, from: Day): number {
-  if (frequency === "daily") return 1;
-  return Math.ceil((daysBetween(from, periodEnd(frequency, from)) * 2) / 3);
+/** First day of the period after the one starting at `start`. */
+function nextPeriod(frequency: Frequency, start: Day): Day {
+  if (frequency === "monthly") return addMonths(start, 1);
+  return addDays(start, frequency === "weekly" ? 7 : 1);
 }
 
 function award(r: MutableRitual, xp: XpTotals) {
@@ -107,36 +110,23 @@ function award(r: MutableRitual, xp: XpTotals) {
 function perform(r: MutableRitual, day: Day, at: number, xp: XpTotals) {
   if (r.deleted) return;
   if (r.lastAcceptedAt !== null && at - r.lastAcceptedAt < MIN_PERFORM_GAP_MS) return;
-
-  if (r.frequency === "daily") {
-    // A day already counted, or an earlier one, does not count again.
-    if (r.lastCountedDay !== null && day <= r.lastCountedDay) return;
-    r.lastAcceptedAt = at;
-    if (r.countDay !== day) {
-      r.countDay = day;
-      r.countOnDay = 0;
-    }
-    r.countOnDay++;
-    if (r.countOnDay < r.timesPerDay) return; // daily target not met yet
-    r.streak = r.lastCountedDay !== null && daysBetween(r.lastCountedDay, day) === 1 ? r.streak + 1 : 1;
-    r.lastCountedDay = day;
-    r.bestStreak = Math.max(r.bestStreak, r.streak);
-    award(r, xp);
-    return;
+  const period = periodOf(r.frequency, day);
+  if (r.period !== null && period < r.period) return; // earlier periods are closed
+  if (period === r.lastMetPeriod) return; // target already met
+  if (period !== r.period) {
+    r.period = period;
+    r.countInPeriod = 0;
+    r.periodDays = [];
   }
-
-  // Weekly and monthly
-  if (r.lastAnyDay !== null && day < r.lastAnyDay) return; // older days are ignored
+  if (r.frequency !== "daily") {
+    if (r.periodDays.includes(day)) return;
+    r.periodDays.push(day);
+  }
   r.lastAcceptedAt = at;
-  if (r.lastAnyDay !== null && day > periodEnd(r.frequency, r.lastAnyDay)) r.streak = 0;
-  const counted =
-    r.streak === 0 ||
-    r.lastCountedDay === null ||
-    daysBetween(r.lastCountedDay, day) >= minDaysForXp(r.frequency, r.lastCountedDay);
-  r.lastAnyDay = day;
-  if (!counted) return;
-  r.streak++;
-  r.lastCountedDay = day;
+  r.countInPeriod++;
+  if (r.countInPeriod < r.target) return;
+  r.streak = r.lastMetPeriod !== null && nextPeriod(r.frequency, r.lastMetPeriod) === period ? r.streak + 1 : 1;
+  r.lastMetPeriod = period;
   r.bestStreak = Math.max(r.bestStreak, r.streak);
   award(r, xp);
 }
@@ -146,21 +136,22 @@ export function applyRitualEvent(e: AnyEvent, rituals: Map<string, MutableRitual
   if (e.type === "ritual.created") {
     if (rituals.has(e.entity)) return;
     const frequency: Frequency = e.data.frequency === "weekly" || e.data.frequency === "monthly" ? e.data.frequency : "daily";
-    const times = Math.trunc(Number(e.data.timesPerDay ?? 1));
+    const options = TIMES_OPTIONS[frequency];
+    const times = Math.trunc(Number((frequency === "daily" ? e.data.timesPerDay : e.data.timesPerPeriod) ?? 1));
     rituals.set(e.entity, {
       id: e.entity,
       title: e.data.title,
       difficulty: e.data.difficulty,
       attribute: isAttribute(e.data.attribute) ? e.data.attribute : DEFAULT_RITUAL_ATTRIBUTE,
       frequency,
-      timesPerDay: frequency === "daily" ? Math.min(Math.max(1, times || 1), MAX_TIMES_PER_DAY) : 1,
+      target: Math.min(Math.max(1, times || 1), options[options.length - 1]),
       deleted: false,
       streak: 0,
       bestStreak: 0,
-      lastCountedDay: null,
-      lastAnyDay: null,
-      countDay: null,
-      countOnDay: 0,
+      lastMetPeriod: null,
+      period: null,
+      countInPeriod: 0,
+      periodDays: [],
       lastAcceptedAt: null,
       xp: 0,
       steps: validSteps(e.data.steps),
@@ -220,38 +211,32 @@ export function applyRitualEvent(e: AnyEvent, rituals: Map<string, MutableRitual
 export interface RitualStatus {
   /** Current streak; 0 if it has broken since */
   streak: number;
-  /** Daily: executions today */
-  doneToday: number;
-  /** Daily: today's target met */
-  completeToday: boolean;
-  /** Weekly/monthly: from this day on an execution earns XP again (null: right away) */
-  xpFrom: Day | null;
-  /** Weekly/monthly: deadline to keep the streak */
+  /** Counted executions in the current period */
+  done: number;
+  /** Target of the current period met */
+  complete: boolean;
+  /** Weekly/monthly: already performed today, so no further execution counts today */
+  performedToday: boolean;
+  /** Weekly/monthly while the target is not met: last day of the current period */
   dueBy: Day | null;
 }
 
 export function ritualStatus(r: Ritual, today: Day): RitualStatus {
-  if (r.frequency === "daily") {
-    const alive =
-      r.lastCountedDay !== null && (r.lastCountedDay === today || daysBetween(r.lastCountedDay, today) === 1);
-    const doneToday = r.countDay === today ? r.countOnDay : 0;
-    return {
-      streak: alive ? r.streak : 0,
-      doneToday,
-      completeToday: r.lastCountedDay === today,
-      xpFrom: null,
-      dueBy: null,
-    };
-  }
-  const dueBy = r.lastAnyDay !== null ? periodEnd(r.frequency, r.lastAnyDay) : null;
-  const alive = dueBy !== null && today <= dueBy;
-  const xpFrom =
-    alive && r.lastCountedDay !== null ? addDays(r.lastCountedDay, minDaysForXp(r.frequency, r.lastCountedDay)) : null;
+  const current = periodOf(r.frequency, today);
+  const alive =
+    r.lastMetPeriod !== null && (r.lastMetPeriod === current || nextPeriod(r.frequency, r.lastMetPeriod) === current);
+  const inCurrent = r.period === current;
+  const complete = r.lastMetPeriod === current;
   return {
     streak: alive ? r.streak : 0,
-    doneToday: r.lastAnyDay === today ? 1 : 0,
-    completeToday: false,
-    xpFrom: xpFrom !== null && xpFrom > today ? xpFrom : null,
-    dueBy: alive ? dueBy : null,
+    done: inCurrent ? r.countInPeriod : 0,
+    complete,
+    performedToday: inCurrent && r.periodDays.includes(today),
+    dueBy: r.frequency === "daily" || complete ? null : addDays(nextPeriod(r.frequency, current), -1),
   };
+}
+
+/** No further execution counts today. */
+export function blockedToday(s: RitualStatus): boolean {
+  return s.complete || s.performedToday;
 }

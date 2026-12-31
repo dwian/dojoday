@@ -83,10 +83,10 @@ export function applyReset(data: EventPayloads["game.reset"], g: ResetTarget): v
     }
     r.streak = 0;
     r.bestStreak = 0;
-    r.lastCountedDay = null;
-    r.lastAnyDay = null;
-    r.countDay = null;
-    r.countOnDay = 0;
+    r.lastMetPeriod = null;
+    r.period = null;
+    r.countInPeriod = 0;
+    r.periodDays = [];
     r.lastAcceptedAt = null;
     r.xp = 0;
     r.checked = new Set();

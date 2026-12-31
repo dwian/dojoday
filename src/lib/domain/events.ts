@@ -138,11 +138,15 @@ export const FREQUENCIES: readonly Frequency[] = ["daily", "weekly", "monthly"];
 /** Default attribute for new rituals ("body", as in the Obsidian plugin). */
 export const DEFAULT_RITUAL_ATTRIBUTE: Attribute = "body";
 
-/** Daily targets offered by RitualForm. */
-export const TIMES_PER_DAY_OPTIONS: readonly number[] = [1, 2, 3, 5, 10];
-
-/** Larger values from (possibly foreign) events are clamped to this. */
-export const MAX_TIMES_PER_DAY = 10;
+/**
+ * Targets per period offered by RitualForm. Larger values from (possibly foreign) events are
+ * clamped to the last option.
+ */
+export const TIMES_OPTIONS: Readonly<Record<Frequency, readonly number[]>> = {
+  daily: [1, 2, 3, 5, 10],
+  weekly: [1, 2, 3, 4, 5],
+  monthly: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+};
 
 /** Checklist item of a ritual */
 export interface RitualStep {
@@ -232,11 +236,17 @@ export interface EventPayloads {
   /** Changed fields only. */
   "profile.updated": Partial<ProfileFields>;
   /**
-   * `timesPerDay`: daily target, daily rituals only (default 1).
+   * Target per period (default 1): `timesPerDay` for daily, `timesPerPeriod` for weekly and
+   * monthly rituals.
    * `steps`: checklist items, unordered.
    */
-  "ritual.created": RitualFields & { frequency: Frequency; timesPerDay?: number; steps?: RitualStep[] };
-  /** Changed fields only. Frequency and daily target cannot change. */
+  "ritual.created": RitualFields & {
+    frequency: Frequency;
+    timesPerDay?: number;
+    timesPerPeriod?: number;
+    steps?: RitualStep[];
+  };
+  /** Changed fields only. Frequency and target cannot change. */
   "ritual.updated": Partial<RitualFields>;
   /** Ritual day of the execution (see days.ts), determined on the performing device. */
   "ritual.performed": { day: string };
